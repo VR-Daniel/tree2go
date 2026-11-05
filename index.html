@@ -1049,6 +1049,7 @@ function serialize(n) {
   if (n.hyb && n.hyb.length) o.hy = n.hyb;
   if (n.poly) o.py = n.poly;   // the branches a polytomy replaced, to restore them
   if (n._unrooted) o.ur = 1; if (n._rooted) o.rr = 1;   // [&U] or [&R] of the file
+  if (n._rerooted) o.rer = 1;
   if (n.ghost && n.ghost.length) o.gh = n.ghost;   // tips deleted below this node
   if (n.don && n.don.length) o.dn = n.don;
   if (n.children.length) o.k = n.children.map(serialize);
@@ -1064,7 +1065,7 @@ function deserialize(o, parent = null) {
   if (o.m) n.meta = o.m;
   if (o.hy) n.hyb = JSON.parse(JSON.stringify(o.hy));
   if (o.py) n.poly = JSON.parse(JSON.stringify(o.py));
-  if (o.ur) n._unrooted = true; if (o.rr) n._rooted = true;
+  if (o.ur) n._unrooted = true; if (o.rr) n._rooted = true; if (o.rer) n._rerooted = true;
   if (o.gh) n.ghost = [...o.gh];
   if (o.dn) n.don = JSON.parse(JSON.stringify(o.dn));
   if (o.gr) n.grafts = o.gr.map(g => markGraft(deserialize(g, null), n));
@@ -1098,6 +1099,7 @@ function reroot(root, node) {
     par.children.splice(par.children.indexOf(oldRoot), 1, ch);
   }
   N.len = null;
+  N._rerooted = true;   // rooted by hand: not a tree in time, so its zero-length tips are not sampled ancestors
   return N;
 }
 
@@ -3241,6 +3243,7 @@ function isTimeTree(t) {
     if (x.meta && x.meta.height != null) hb = true;
   });
   const beast = /^STATE_\d+$/i.test(t._name || '');   // a tree of the posterior sample of BEAST: always a time tree
+  if (t._rerooted) return false;   // rooted by hand (dated trees cannot be rerooted): its zero-length tips are identical sequences, not sampled ancestors
   return mx > 0 && (sa || hb || beast);
 }
 /* Trees dated by their tips, with few tips (or one, as a dummy) at the present: a single tree cannot tell, but a sample can.
