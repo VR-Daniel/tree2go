@@ -568,6 +568,9 @@ body.hastabs .status{top:10px}
 .freeitem .freebox{fill:transparent; stroke:transparent}
 .freeitem:hover .freebox, .freeitem.focus .freebox{fill:rgba(39,64,139,.05); stroke:#27408B}
 .freeitem.unlocked .freebox{cursor:move}
+.freeitem .lgh{fill:#fff; stroke:#27408B; stroke-width:1.2; pointer-events:all}
+.freeitem .lgh-nw, .freeitem .lgh-se{cursor:nwse-resize}
+.freeitem .lgh-sw{cursor:nesw-resize}
 .freeitem.key .freebox{stroke-width:2.6px; fill:rgba(39,64,139,.09)}   /* the reference for aligning */
 .freelock{cursor:pointer; opacity:0; transition:opacity .12s}
 .freeitem:hover .freelock, .freeitem.focus .freelock{opacity:1}
@@ -5367,8 +5370,8 @@ function renderOnce() {
           : elbow ? (Math.abs(bx - ax) > 12 ? [(ax + bx) / 2, ay] : [bx, (ay + by) / 2])   // full tree: on the part across, like a branch label
           : [(ax + bx) / 2, (ay + by) / 2];
         const ls = st.ls ?? S.netLabelSize, lc = st.lc || (S.netLabelByType ? netLighter(col) : S.netLabelColor), tx = mx + (st.lx ?? S.netLabelDx), ty = my - (st.ly ?? S.netLabelDy), txt = esc(fmtNetValue(lv));
-        anL.push(`<text x="${f2(tx)}" y="${f2(ty)}" font-size="${f2(ls)}" fill="${lc}" font-family="${esc(fam)}">${txt}</text>`);
-        const tw = measure(txt, ls, fam, false, false); labBox = { x: tx - 2, y: ty - ls * 0.9, w: tw + 4, h: ls * 1.15 };
+        anL.push(`<text x="${f2(tx)}" y="${f2(ty)}" font-size="${f2(ls)}" fill="${lc}" font-family="${esc(fam)}"${st.lb ? ' font-weight="bold"' : ''}${st.li ? ' font-style="italic"' : ''}>${txt}</text>`);
+        const tw = measure(txt, ls, fam, !!st.li, !!st.lb); labBox = { x: tx - 2, y: ty - ls * 0.9, w: tw + 4, h: ls * 1.15 };
         netLabHits.push(`<rect class="nethit" x="${f2(labBox.x)}" y="${f2(labBox.y)}" width="${f2(labBox.w)}" height="${f2(labBox.h)}" data-netlab="${esc(d.k)}" fill="transparent"/>`);
       }
       // the gamma of the major edge (the main parent), written on the hybrid node's own branch
@@ -5381,8 +5384,8 @@ function renderOnce() {
         // in a full network, just before the hybrid node, on the side of its line away from the minor edge
         if (S.netStyle === 'full' && L === 'rect') { qx = bx - measure(gtxt, ls, fam, false, false) - 6; qyy = (ay < by ? by + ls * 0.8 + 4 : by - 4) - mdy; }   // on the side away from the minor edge
         const mx0 = qx + mdx, mcolL = st.mlc || (S.netLabelByType ? (st.mc || col) : S.netLabelMajorColor);
-        anL.push(`<text x="${f2(mx0)}" y="${f2(qyy)}" font-size="${f2(ls)}" fill="${mcolL}" font-family="${esc(fam)}">${esc(gtxt)}</text>`);
-        const tw = measure(gtxt, ls, fam, false, false); mlabBox = { x: mx0 - 2, y: qyy - ls * 0.9, w: tw + 4, h: ls * 1.15 };
+        anL.push(`<text x="${f2(mx0)}" y="${f2(qyy)}" font-size="${f2(ls)}" fill="${mcolL}" font-family="${esc(fam)}"${st.mlb ? ' font-weight="bold"' : ''}${st.mli ? ' font-style="italic"' : ''}>${esc(gtxt)}</text>`);
+        const tw = measure(gtxt, ls, fam, !!st.mli, !!st.mlb); mlabBox = { x: mx0 - 2, y: qyy - ls * 0.9, w: tw + 4, h: ls * 1.15 };
         netLabHits.push(`<rect class="nethit" x="${f2(mlabBox.x)}" y="${f2(mlabBox.y)}" width="${f2(mlabBox.w)}" height="${f2(mlabBox.h)}" data-netlab="${esc(d.k)}" data-part="major" fill="transparent"/>`);
       }
       valHits.push(`<path class="nethit" d="${dd}" data-net="${esc(d.k)}" fill="none" stroke="transparent" stroke-width="10"/>`);
@@ -6316,7 +6319,7 @@ function renderOnce() {
     return { svg: out.join(''), w, h: Math.max(y, 1) };
   };
   legendList = blocks.map(b => ({ key: b.key, name: (LEGEND_NAMES[b.key] || 'Legend') + (b.title ? ` (${lgText(b.key, 'title', b.title)})` : '') }));   // listed in the panel, shown or hidden
-  const drawn = blocks.filter(b => !legendHidden(b.key)).map(b => ({ b, ...drawBlock(b) }));
+  const drawn = blocks.filter(b => !legendHidden(b.key)).map(b => { const r = drawBlock(b), k = legendScaleOf(b.key); return { b, svg: r.svg, w: r.w * k, h: r.h * k, k }; });
   setTimeout(syncLegendBox);
   const isFreeL = k => !!(S.legendPos && S.legendPos[k] && S.legendPos[k].free);
   const stack = drawn.filter(d => !isFreeL(d.b.key));
@@ -6335,7 +6338,7 @@ function renderOnce() {
       if (p.x == null || p.y == null) { p.x = boxL; p.y = maxY + 22; }
       d.x = p.x; d.y = p.y;
     }
-    anL.push(`<g transform="translate(${f2(d.x)},${f2(d.y)})">${d.svg}</g>`);
+    anL.push(`<g transform="translate(${f2(d.x)},${f2(d.y)})${Math.abs(d.k - 1) > 1e-6 ? ` scale(${f2(d.k)})` : ''}">${d.svg}</g>`);
     freeBoxes['legend:' + d.b.key] = { x: d.x, y: d.y, w: d.w, h: d.h };
   }
   // ---- Page sections (rectangular trees): row ranges exported as separate pages, each with a small map of the whole tree
@@ -6712,6 +6715,9 @@ const syncThemeBtn = () => { const b = $('themeBtn'); if (!b) return; const dark
   : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   b.title = dark ? 'Switch to light mode' : 'Switch to dark mode'; b.setAttribute('aria-label', b.title); };
 try { const t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { }
+/* The overall size of a legend: all of it (texts, symbols, gaps) drawn larger or smaller in proportion, so its layout
+   stays as it is. Set from the corners of a selected legend or its menu. (The scale bar has none: its length is a length.) */
+const legendScaleOf = (k, S = settings) => clamp(+(((S.legendStyle || {})[k] || {}).legendScale ?? 100) || 100, 10, 1000) / 100;
 // Whether a node lies inside a collapsed clade (not drawn).
 const hiddenByCollapse = n => { for (let x = n.parent; x; x = x.parent) if (x.collapsed) return true; return false; };
 /* Dragging a value (support, branch value, node label) moves it by hand: the move is split into the part along its
@@ -9142,7 +9148,7 @@ function openImage(cx, cy, keep) {
       <div class="kv"><span>Top</span>${box('y', m.y, 'px', 'Top')}</div>
       <div class="kv"><span>Width</span>${box('w', m.w, 'px', 'Width')}</div>
       <div class="kv"><span>Height</span>${box('h', m.h, 'px', 'Height')}</div>
-      <div class="btns"><button class="btn small" data-ia="natural">Original proportions</button></div></div>
+      ${m.kde || m.ltt ? '' : '<div class="btns"><button class="btn small" data-ia="natural">Original proportions</button></div>'}</div>
     <div class="part"><b>Look</b>
       <div class="kv"><span>Opacity</span>${box('op', m.op * 100, '%', 'Opacity')}</div>
       <div class="kv"><span>Rotation</span>${box('rot', m.rot, '°', 'Rotation')}</div>
@@ -9678,10 +9684,32 @@ function freeItemsSvg() {
     const focus = focusFree === key || freeSel.has(key);
     out.push(`<g class="freeitem${open ? ' unlocked' : ''}${focus ? ' focus' : ''}${freeKey === key ? ' key' : ''}" data-free="${key}">
       <rect class="freebox" x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" rx="${f2(3 / k)}" stroke-width="${f2(1.2 / k)}" stroke-dasharray="${f2(4 / k)} ${f2(3 / k)}"/>
+      ${focus && key.startsWith('legend:') ? [['nw', x, y], ['sw', x, y + h], ['se', x + w, y + h]].map(([c, cx, cy]) => `<rect class="lgh lgh-${c}" data-lgh="${c}" data-lgk="${key}" x="${f2(cx - 4)}" y="${f2(cy - 4)}" width="8" height="8" rx="1.5"><title>Drag to make the whole legend larger or smaller</title></rect>`).join('') : ''}
       <g class="freelock" data-lock="${key}" transform="translate(${f2(x + w)},${f2(y)}) scale(${f2(s)})"><title>${open ? 'Lock it back in its automatic place' : 'Unlock to move it by hand'}</title><circle r="10"/><rect x="-4" y="-1.2" width="8" height="6.2" rx="1"/><path d="${open ? LOCK_OPEN : LOCK_CLOSED}"/></g></g>`);
   }
   return out.join('');
 }
+// Dragging a corner of a selected legend: its overall size, the opposite corner kept where it is (when it is unlocked)
+svg.addEventListener('pointerdown', e => {
+  const hnd = e.target.closest && e.target.closest('[data-lgh]'); if (!hnd || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const key = hnd.dataset.lgk, lk = key.slice(7), c = hnd.dataset.lgh, sx = c === 'se' ? 1 : -1, sy = c === 'nw' ? -1 : 1;
+  const b0 = { ...freeBoxes[key] }, p0pct = legendScaleOf(lk) * 100, inv = content.getScreenCTM().inverse(), at = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(inv), p0 = at(e);
+  let moved = false, raf = 0;
+  const move = ev => {
+    if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 3) return;
+    if (!moved) { moved = true; pushUndo(true); }
+    const q = at(ev), f = ((b0.w + sx * (q.x - p0.x)) / b0.w + (b0.h + sy * (q.y - p0.y)) / b0.h) / 2;
+    const pct = Math.round(clamp(p0pct * f, 10, 1000)), r = pct / p0pct;
+    settings.legendStyle = { ...(settings.legendStyle || {}) }; settings.legendStyle[lk] = { ...(settings.legendStyle[lk] || {}), legendScale: pct };
+    const pos = settings.legendPos && settings.legendPos[lk];
+    if (pos && pos.free) { pos.x = sx < 0 ? b0.x + b0.w - b0.w * r : b0.x; pos.y = sy < 0 ? b0.y + b0.h - b0.h * r : b0.y; }
+    if (pop.classList.contains('on')) { const fld = pop.querySelector('[data-ck="legendScale"]'); if (fld) fld.value = pct; }
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
+  };
+  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); if (moved) { render(); persist(); } };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}, true);
 // Lock and unlock, drag when unlocked
 svg.addEventListener('pointerdown', e => {
   const lock = e.target.closest && e.target.closest('[data-lock]');
@@ -9776,6 +9804,7 @@ const LEGEND_SPEC = [
   { k: 'legendGap', label: 'Symbol to text', unit: 'px' },
   { k: 'legendRowGap', label: 'Space between rows', unit: 'px' },
   { k: 'legendColor', label: 'Text color', type: 'color' },
+  { k: 'legendScale', label: 'Overall size', type: 'numb', ph: '100', unit: '%' },   // everything in the legend, in proportion
   { k: 'legendSymBw', label: 'Symbol border width', type: 'numb', ph: 'Auto', unit: 'px' }   // empty: as the elements they stand for; 0: none
 ];
 // Decimals of the numbers of one legend (gradient ends, sizes): only offered when it shows numbers.
@@ -10967,6 +10996,8 @@ const NETLAB_SPEC = [
   { k: 'lc', label: 'Color', type: 'color' },
   { k: 'lx', label: 'Horizontal offset', type: 'num', unit: 'px' },
   { k: 'ly', label: 'Vertical offset', type: 'num', unit: 'px' },
+  { k: 'lb', label: 'Bold', type: 'sel', opts: [[false, 'No'], [true, 'Yes']] },
+  { k: 'li', label: 'Italic', type: 'sel', opts: [[false, 'No'], [true, 'Yes']] },
 ];
 // The value of the minor edge (keys ls, lc, lx, ly) or of the major edge (mls, mlc, mlx, mly), each with its own style.
 function openNetLabelMenu(k, cx, cy, keep, major) {
@@ -10974,7 +11005,7 @@ function openNetLabelMenu(k, cx, cy, keep, major) {
   const S = settings, st = e.d.st = e.d.st || {}, keepScroll = keep ? pop.scrollTop : 0, pre = major ? 'm' : '';
   const T = netTargets().get(k), typeCol = st.c || netTypeColor(k);
   const base = { ls: major ? S.netLabelMajorSize : S.netLabelSize, lx: major ? S.netLabelMajorDx : S.netLabelDx, ly: major ? S.netLabelMajorDy : S.netLabelDy,
-    lc: major ? (S.netLabelByType ? (st.mc || typeCol) : S.netLabelMajorColor) : (S.netLabelByType ? netLighter(typeCol) : S.netLabelColor) };
+    lc: major ? (S.netLabelByType ? (st.mc || typeCol) : S.netLabelMajorColor) : (S.netLabelByType ? netLighter(typeCol) : S.netLabelColor), lb: false, li: false };
   const get = key => ({ v: st[pre + key] ?? base[key], own: st[pre + key] != null });
   pop.innerHTML = `
     <button class="close" aria-label="Close">×</button>
@@ -10983,7 +11014,7 @@ function openNetLabelMenu(k, cx, cy, keep, major) {
       <div class="btns"><button class="btn small danger" data-netlreset>Reset style</button></div></div>`;
   pop.classList.add('on'); placePop(cx, cy, keep); pop.scrollTop = keepScroll;
   wireCtl(NETLAB_SPEC, (key, v) => { pushUndo(); if (v == null) delete st[pre + key]; else st[pre + key] = v; render(); persist(); openNetLabelMenu(k, cx, cy, true, major); });
-  pop.querySelector('[data-netlreset]').onclick = () => { pushUndo(); for (const key of ['ls', 'lc', 'lx', 'ly']) delete st[pre + key]; render(); persist(); openNetLabelMenu(k, cx, cy, true, major); };
+  pop.querySelector('[data-netlreset]').onclick = () => { pushUndo(); for (const key of ['ls', 'lc', 'lx', 'ly', 'lb', 'li']) delete st[pre + key]; render(); persist(); openNetLabelMenu(k, cx, cy, true, major); };
   pop.querySelector('.close').onclick = closePop;
 }
 // The major edge of a hybrid node (Full network style): its own colour and width.
@@ -11005,6 +11036,28 @@ function openNetMajorMenu(k, cx, cy, keep) {
 }
 // Selecting a reticulation or its gamma label: a click shows it highlighted, a right-click opens its menu.
 let selNet = null;
+svg.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+  const h = e.target.closest && e.target.closest('[data-netlab]'); if (!h) return;
+  const k = h.dataset.netlab, major = h.dataset.part === 'major', part = major ? 'mlabel' : 'label';
+  if (!selNet || selNet.k !== k || selNet.part !== part) return;   // selected first: a click selects it, then it can be dragged
+  const ed = netEdges().find(x => x.d.k === k); if (!ed) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const S = settings, st = ed.d.st = ed.d.st || {}, pre = major ? 'm' : '';
+  const x0 = st[pre + 'lx'] ?? (major ? S.netLabelMajorDx : S.netLabelDx), y0 = st[pre + 'ly'] ?? (major ? S.netLabelMajorDy : S.netLabelDy);
+  const inv = content.getScreenCTM().inverse(), at = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(inv), p0 = at(e);
+  let moved = false, raf = 0;
+  const move = ev => {
+    if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 3) return;
+    if (!moved) { moved = true; pushUndo(); }
+    const q = at(ev);
+    st[pre + 'lx'] = Math.round((x0 + q.x - p0.x) * 10) / 10; st[pre + 'ly'] = Math.round((y0 - (q.y - p0.y)) * 10) / 10;   // a positive vertical offset moves it up
+    if (pop.classList.contains('on')) for (const key of ['lx', 'ly']) { const f = pop.querySelector(`[data-ck="${key}"]`); if (f) f.value = st[pre + key]; }
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
+  };
+  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); if (moved) { render(); persist(); } };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}, true);
 const netHit = e => {
   const t = e.target.closest && e.target.closest('[data-net], [data-netlab], [data-netmaj]'); if (!t) return null;
   if (t.dataset.netmaj) return { k: t.dataset.netmaj, part: 'major' };
