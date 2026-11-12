@@ -19,13 +19,13 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#15171A; --panel:#1D2025; --panel2:#24282E; --ink:#E6E8EB; --muted:#9AA1AB; --line:#30353C;
-    --accent:#7FA8F2; --accent-ink:#0F1522; --accent-soft:#1F2B40; --danger:#E4896F; --focus:#7FA8F2; --line-strong:#4A515A;
+    --accent:#5B86D6; --accent-ink:#FFFFFF; --accent-soft:#1F2B40; --danger:#E4896F; --focus:#5B86D6; --line-strong:#4A515A;
     --hdr:#101215; --hdr2:#1B1E22; --hdr-line:#2E3238;
   }
 }
 :root[data-theme="dark"]{
   --bg:#15171A; --panel:#1D2025; --panel2:#24282E; --ink:#E6E8EB; --muted:#9AA1AB; --line:#30353C;
-  --accent:#7FA8F2; --accent-ink:#0F1522; --accent-soft:#1F2B40; --danger:#E4896F; --focus:#7FA8F2; --line-strong:#4A515A;
+  --accent:#5B86D6; --accent-ink:#FFFFFF; --accent-soft:#1F2B40; --danger:#E4896F; --focus:#5B86D6; --line-strong:#4A515A;
   --hdr:#101215; --hdr2:#1B1E22; --hdr-line:#2E3238;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -43,6 +43,8 @@ header{min-height:58px; background:var(--hdr) !important; color:var(--hdr-ink); 
 .brand .beta{color:var(--mustard); font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:.06em; vertical-align:sub; margin-left:2px}
 header .btn{background:transparent; color:var(--hdr-ink); border-color:var(--hdr-line); font-size:13px; padding:5px 10px}
 header .about-btn{margin-left:14px}
+header .themebtn{margin-left:14px; width:32px; min-width:32px; padding:0; display:inline-flex; align-items:center; justify-content:center}
+header .themebtn + .about-btn{margin-left:6px}   /* the theme button sits by About */
 .expwrap{position:relative}
 .expmenu{position:absolute; top:calc(100% + 6px); left:0; z-index:60; width:320px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:10px; box-shadow:0 12px 30px rgba(20,25,35,.25); padding:6px; display:flex; flex-direction:column; gap:2px}
 .expmenu[hidden]{display:none}
@@ -248,6 +250,10 @@ html:has(body.refpage), body.refpage{height:auto; overflow:auto}   /* on its own
    with a choice of language, and the figures and notes of the vignettes */
 .tutpage #helpModal .box{max-width:min(1160px, 96vw)}
 .tutpage #helpPdf{display:none}
+/* the bar of italics and bold is always dark: it sits over the canvas, which is always white */
+.inlinefmt{position:fixed; z-index:61; display:flex; gap:2px; padding:3px; background:#24272c; border:1px solid #3a3e45; border-radius:7px; box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.inlinefmt button{width:26px; height:24px; border:0; border-radius:5px; background:transparent; color:#f1f2f4; font:14px/1 Georgia, 'Times New Roman', serif; cursor:pointer}
+.inlinefmt button:hover{background:#3a3e45}
 .inlineedit{box-sizing:border-box; padding:0 6px; border:1.5px solid var(--accent); border-radius:6px; background:var(--panel); color:var(--ink); font-family:inherit; box-shadow:0 4px 14px rgba(0,0,0,.18); outline:none}
 .tutlang{height:32px; padding:0 10px; font:inherit; font-size:13px; flex:none; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); cursor:pointer}
 .tutlang:focus{outline:none; border-color:var(--accent)}
@@ -341,7 +347,11 @@ body:not(.refpage) .helpBody details.refgroup > summary::after{display:none}   /
 .helpBody pre code{display:block; background:none; padding:0; border-radius:0; white-space:pre}   /* one box for the whole block, so trees of folders join line to line */
 .helpBody img[align=absmiddle]{vertical-align:middle}
 .helpBody ul,.helpBody ol{margin:0 0 10px; padding-left:22px}
+#mrcaNote:empty{display:none}
 .helpBody a{color:var(--accent)}
+/* links in the app: the accent of the theme, also once visited (the browser's dark blue and purple are hard to read in dark mode) */
+a, a:visited{color:var(--accent)}
+a:hover{color:var(--accent); opacity:.85}
 .modal .close{position:absolute; top:12px; right:12px; border:0; background:transparent; font-size:20px; cursor:pointer; color:var(--muted); width:32px; height:32px; border-radius:6px}
 .modal .close:hover{background:var(--panel2)}
 .modal input[type=text]{flex:1; padding:7px 9px; border:1px solid var(--line-strong); border-radius:6px; background:var(--bg)}
@@ -352,7 +362,10 @@ body:not(.refpage) .helpBody details.refgroup > summary::after{display:none}   /
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=true]{background:var(--accent); color:var(--accent-ink)}
 textarea{width:100%; min-height:120px; resize:vertical; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--bg); font:12px/1.4 var(--mono)}
-.btns{display:flex; flex-wrap:wrap; gap:6px}
+.btns{display:flex; flex-wrap:wrap; gap:8px 6px}   /* buttons that wrap keep 8 px between their lines */
+/* buttons and a hint next to each other: the same room wherever they meet */
+.btns + .hint{margin-top:10px}
+.hint + .btns{margin-top:10px}
 .hint{font-size:12px; color:var(--muted); margin:0}
 .err{font-size:12.5px; color:var(--danger); margin:0}
 .inline{display:flex; gap:6px; align-items:center; flex-wrap:wrap}
@@ -447,7 +460,7 @@ body.hastabs .status{top:10px}
 .pop .grp > span{font-size:12px; color:var(--muted)}
 .pop .part{border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:8px}
 .pop .part > b{font-size:12.5px; font-weight:600}
-.pop .fos{border:1px solid var(--line); border-radius:8px; padding:8px; display:flex; flex-direction:column; gap:6px}
+.pop .fos{border:1px solid var(--line); border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:10px}
 .pop .fos-new{border-style:dashed}
 .pop .hint.warn{color:var(--danger)}
 .pop .kv{display:grid; grid-template-columns:1fr auto; gap:6px 8px; align-items:center; font-size:13px}
@@ -520,6 +533,24 @@ body.hastabs .status{top:10px}
 .pop .kv > select.psel{margin-right:0; width:100px; height:28px}
 .pop .row{grid-template-columns:minmax(0,1fr) auto auto}
 .pop .inline input[type=text]{height:28px; border-color:var(--line-strong); background:var(--panel)}
+/* a field with its arrow to go back inside it, on the right: the room is always kept, so the field never changes size */
+.fieldrst{position:relative; flex:1; min-width:90px; display:flex}
+/* the cards of the time highlights: as those of the support categories, with a head to drag them by */
+.thl .catlist{position:relative}
+.thl .crow.thlhead{display:flex; align-items:center; gap:8px; grid-template-columns:none}
+.thl .thlhead .thlfold{margin-left:auto; flex:none; width:28px; min-width:28px; height:26px; padding:0; display:inline-flex; align-items:center; justify-content:center; color:var(--muted)}
+.thl .thlhead .thlfold svg{transition:transform .15s}
+.thl .thlcard.folded .thlfold svg{transform:rotate(-90deg)}
+.thl .thlcard.folded > :not(.thlhead){display:none}   /* folded: only its head */
+.thl .thlhead .eye{margin-left:0; flex:none; width:34px; min-width:34px; height:26px; padding:0; display:inline-flex; align-items:center; justify-content:center}
+.thl .thlgrip{display:inline-flex; align-items:center; color:var(--muted); cursor:grab; padding:2px}
+.thl .thlgrip:active{cursor:grabbing}
+.thl .thltitle{flex:1; font-weight:600; text-align:left}
+.thl .thlcard.off > .crow:not(.thlhead), .thl .thlcard.off > .cfoot{opacity:.55}
+.thl .thlcard.dragging{opacity:.5}
+.thl .btns{margin-top:8px}
+.fieldrst > input[type=text]{flex:1; min-width:0; padding-right:28px}
+.fieldrst > .rst{position:absolute; right:3px; top:50%; transform:translateY(-50%)}
 .pop .inline .btn.small{height:28px}
 .inline .numwrap input.num{background:transparent; border:0; padding:0 2px; width:auto; height:100%}
 .sec .inline .btn.small{height:28px}
@@ -715,9 +746,10 @@ header .selmode #mrcaBtn[aria-expanded=true]{background:var(--accent); border-co
       <div class="selmode" role="group" aria-label="Selection mode" title="What a click selects">
         <span class="hint">Select mode</span>
         <button type="button" data-m="element" aria-pressed="true">Element</button><button type="button" data-m="clade" aria-pressed="false">Clade</button><div class="mrcawrap"><button type="button" id="mrcaBtn" aria-haspopup="true" aria-expanded="false" title="Select the clade that contains two tips">MRCA</button>
-        <div class="mrcapop" id="mrcaPop" hidden><input type="search" id="mrcaFind" placeholder="Type to filter the tips" aria-label="Filter the tips"><div class="mrcalist" id="mrcaList"></div><p class="hint" id="mrcaNote">Pick two tips: the smallest clade that contains both is selected.</p></div></div>
+        <div class="mrcapop" id="mrcaPop" hidden><input type="search" id="mrcaFind" placeholder="Type to filter the tips" aria-label="Filter the tips"><div class="mrcalist" id="mrcaList"></div><p class="hint" id="mrcaNote"></p></div></div>
       </div>
       <input id="search" type="search" placeholder="Find tips" aria-label="Find tips" title="Type a name, or a pattern with * and ?. Enter selects the matches, Shift+Enter selects their clade.">
+      <button class="btn icon themebtn" id="themeBtn" type="button" title="Switch between light and dark" aria-label="Switch between light and dark"></button>
       <button class="btn about-btn" id="aboutBtn" title="What tree2go is and how to use it">About</button>
     </div>
     <input type="file" id="fileIn" multiple hidden>
@@ -1049,6 +1081,7 @@ function serialize(n) {
   if (n.hyb && n.hyb.length) o.hy = n.hyb;
   if (n.poly) o.py = n.poly;   // the branches a polytomy replaced, to restore them
   if (n._unrooted) o.ur = 1; if (n._rooted) o.rr = 1;   // [&U] or [&R] of the file
+  if (n.len0 !== undefined) o.l0 = n.len0;   // the length in the file, before it was changed by hand
   if (n._rerooted) o.rer = 1;
   if (n.ghost && n.ghost.length) o.gh = n.ghost;   // tips deleted below this node
   if (n.don && n.don.length) o.dn = n.don;
@@ -1065,7 +1098,7 @@ function deserialize(o, parent = null) {
   if (o.m) n.meta = o.m;
   if (o.hy) n.hyb = JSON.parse(JSON.stringify(o.hy));
   if (o.py) n.poly = JSON.parse(JSON.stringify(o.py));
-  if (o.ur) n._unrooted = true; if (o.rr) n._rooted = true; if (o.rer) n._rerooted = true;
+  if (o.ur) n._unrooted = true; if (o.rr) n._rooted = true; if ('l0' in o) n.len0 = o.l0; if (o.rer) n._rerooted = true;
   if (o.gh) n.ghost = [...o.gh];
   if (o.dn) n.don = JSON.parse(JSON.stringify(o.dn));
   if (o.gr) n.grafts = o.gr.map(g => markGraft(deserialize(g, null), n));
@@ -1349,7 +1382,7 @@ const DEFAULTS = {
   align: false, alignStyle: 'dotted', labelsFollowClade: true, showInternal: false,
   showLengths: false, lengthDecimals: 3, lengthSize: 8, lengthColor: '#666666', lengthAlign: 'center', lengthMargin: 0, lengthDy: 2,
   supportMode: 'none', supportScaleDots: false, supportThreshold: 0, supportSize: 9, supportColor: '#6a6a6a', supportAlign: 'left', supportMargin: 3, supAlignV: 2, supportDy: 2,
-  triSlots: 2, triFill: true, triCount: true, cladeOpacity: 0.55, hlStart: 'node', hlEnd: 'tree', hoverInfo: false, hlGradient: 'none', hlRadius: 0,
+  triSlots: 2, triFill: true, triCount: true, cladeOpacity: 0.55, hlStart: 'node', hlEnd: 'tree', hoverInfo: false, hlGradient: 'none', hlRadius: 0, hlFill: true, hlBorder: 'none', hlBorderColorBy: 'same', hlBorderColor: '#1F1F1F', hlBorderWidth: 1.2, hlBorderPos: 'center', barPlace: 'bar',
   barAlign: true, barShowName: true, barTextMode: 'radial', barTextAlign: 'center', labelOrient: 'readable', barWidth: 3, barColorBy: 'branch', barColor: '#1F1F1F', barGap: 6, barTextGap: 6, barFontSize: 13, barBold: true, barItalic: true,
   dotFill: true, dotBorderStyle: 'none', dotBorderColor: '#1f1f1f', dotBorderWidth: 1, dotBorderCount: 12,
   supportScheme: 'threshold', supportLegend: true, projectName: '',
@@ -1372,9 +1405,9 @@ const DEFAULTS = {
   bg: '#ffffff', exportDpi: 300, exportSizeMode: 'natural', exportUnit: 'px', exportWidthVal: 0, title: '', titleSize: 18, titleH: 'left', titleV: 'top', titleDx: 0, titleDy: 0, titleColor: '#1f1f1f', titleBold: true, titleItalic: false,
   dataTables: [], dataActive: null, dataCols: [], dataColors: {}, dataWidth: 150, dataGap: 12, dataThick: 70, dataProp: false, dataValues: false, dataValSize: 9, dataAxis: true, dataLegend: true,
   dataOpacity: 100, dataByClade: false, dataPropFmt: 'fraction', dataMax: null, dataLog: false, dataAxisLabGap: 2, dataAxisW: 0.8, dataAxisTick: 4, dataAxisFs: 9, dataAxisGap: 4, dataAxisColor: '#333333',
-  catTable: null, catCols: [], catStyle: {}, catShape: 'square', catSize: 10, catGap: 3, catDist: 12, catOrder: 'after', catAbsent: '#E2E2E2', catAbsentStyle: 'fill', catLegend: true, ancShow: true, ancPieBorder: 'nodes', ancPieBorderColor: '#1f1f1f', ancPieBorderWidth: 1, supportDotBorder: 'none', supportDotBorderColor: '#1f1f1f', supportDotBorderWidth: 1, catCircFit: true, catCircW: null, catCell: {}, catBorderStyle: 'none', catBorderColor: '#1f1f1f', catBorderWidth: 1, catBorderCount: 12,
+  catTable: null, catCols: [], catStyle: {}, catShape: 'square', catSize: 10, catGap: 3, catDist: 12, catOrder: 'after', catAbsent: '#E2E2E2', catAbsentStyle: 'fill', catLegend: true, thlAxis: false, thlTop: false, tip2Table: '', tip2Col: '', tip2Sep: '', alnDots: false, alnDotColor: '#6b6b6b', ancShow: true, ancPieBorder: 'nodes', ancPieBorderColor: '#1f1f1f', ancPieBorderWidth: 1, supportDotBorder: 'none', supportDotBorderColor: '#1f1f1f', supportDotBorderWidth: 1, catCircFit: true, catCircW: null, catCell: {}, catBorderStyle: 'none', catBorderColor: '#1f1f1f', catBorderWidth: 1, catBorderCount: 12,
   catInvert: false, ancOn: true, ancWhere: 'internal', ancColors: {}, ancCollapse: false, ancCollapsePct: 10, ancOtherColor: '#D9D9D9', ancBranch: 'none', ancMinRun: 10, ancDom: 50, ancExcl: 25, ancStripe: 3, ancLegend: true,
-  ancLabelOn: false, ancLabelDec: 2, ancLabelSize: 9, ancLabelColor: '#6a6a6a', ancLabelAlign: 'left', ancLabelMargin: 3, ancLabelDy: 2,   /* the same look as the support values */ supportSource: 'tree', dotOpacity: 100, nbarStyle: 'violin', nbarHpdIn: false, nbarHpdLevel: 95, nbarMedian: false, nbarHpdColor: '#1f1f1f', nbarHpdH: 3, nbarMedColor: '#1f1f1f', nbarMedW: 1.5, nbarMedStyle: 'solid', bwdSrc: '', bwdCol: '', bwdMin: 0.5, bwdMax: 5, bwdLog: false, bwdLegend: true, heatTable: '', heatCols: [], heatScale: 'column', heatLow: '#2C7BB6', heatMidOn: true, heatMid: '#FFFFBF', heatHigh: '#D7191C', heatNA: '#E5E5E5', heatNAOff: false, heatCellW: 14, heatH: 0.9, heatColGap: 1, heatGap: 10, heatTitles: true, heatTitleAngle: 60, heatTitleSize: 9, heatTitleColor: '#333333', heatLegend: true, labelSrcTable: '', labelSrcCol: '', paletteName: 'default', cvdSim: 'none', lengthSrc: '', lengthCol: '', saOn: true, saDot: 3, saColor: '#1F1F1F', dotDataSrc: '', dotDataCol: '', dotDataColor: true, dotLow: '#2C7BB6', dotHigh: '#D7191C', dotDataSize: false, dotSizeMin: 2, dotSizeMax: 7, dotDataLegend: true, sup2Src: '', sup2Pos: 'below', sup2Color: '#6a6a6a', saLabelPos: 'above', saLabelAlign: 'right', saLabelDy: 0, nlabStack: 'none', nlabShow: 'number', nlabColorBy: true, nlabLow: '#2C7BB6', nlabHigh: '#D7191C', nlabSizeBy: false, nlabDot: 3.5, nlabSizeMin: 2, nlabSizeMax: 7, nlabLegend: true, netOn: true, netColor: '#C8553D', netWidthBy: true, netWidth: 1.5, netWMin: 0.6, netWMax: 4, netDash: 4, netGap: 3, netArrow: 'end', netShape: 'curved', netCurve: 40, netPos: 'center', netPosT: 50, netLabel: false, netLabelSize: 9, netColorLGT: '#2F5D8C', netColorR: '#7A4E9A', netHead: 8, netLabelColor: '#6a6a6a', netLabelDx: 4, netLabelDy: 3, netLabelSrc: 'gamma', netLabelDec: 2, netStyle: 'major', netLabelMajor: false, netLabelMajorColor: '#6a6a6a', netLabelMajorSize: 9, netLabelMajorDx: 0, netLabelMajorDy: 0, netLabelByType: true, rectOrient: 'horizontal', vertText: 'vertical', scaleTurn: 'tree', arrows: [], supportDec: 'auto', lengthColorBy: 'fixed', supportColorBy: 'fixed', ancLabelColorBy: 'fixed', brcPalette: 'custom', brcRev: false, brcHue: 0, dotPalette: 'custom', dotRev: false, dotHue: 0, nbarMean: false, nbarMeanW: 1.2, nbarMeanStyle: 'dashed', nbarMeanColor: '#C8553D', labelSrcBoth: false, labelSrcDec: 2, tipDotShape: 'circle', nodeDotShape: 'circle', lengthVSrc: '__len', lengthVCol: 'Branch length', lengthVPal: 'viridis', lengthVRev: false, lengthVLow: '#2C7BB6', lengthVMidOn: true, lengthVMid: '#FFFFBF', lengthVHigh: '#D7191C', lengthVLegend: true, supportVSrc: '__len', supportVCol: 'Branch length', supportVPal: 'viridis', supportVRev: false, supportVLow: '#2C7BB6', supportVMidOn: true, supportVMid: '#FFFFBF', supportVHigh: '#D7191C', supportVLegend: true, ancLabelVSrc: '__len', ancLabelVCol: 'Branch length', ancLabelVPal: 'viridis', ancLabelVRev: false, ancLabelVLow: '#2C7BB6', ancLabelVMidOn: true, ancLabelVMid: '#FFFFBF', ancLabelVHigh: '#D7191C', ancLabelVLegend: true, rectAngle: 0, dtOn: false, dtN: 300, dtColor: '#2F5D8C', dtOp: 6, dtW: 0.8, dtPlace: 'back', pieData: null, pieColors: {}, pieOn: false, pieR: 5, pieBorder: 0.5, pieBorderColor: '#333333', pieLegend: true, pieTitle: '', dtMode: 'count', dtPct: 10, dtPick: 'even', dtSeed: 123, alnOn: false, alnFrom: 1, alnTo: 0, alnWidth: 300, alnCell: 100, alnGap: 10, alnBars: 'after', alnRuler: true, alnLetters: true, alnColA: '#5CB85C', alnColC: '#4A86C5', alnColG: '#F0AD4E', alnColT: '#D9534F', alnColN: '#B0B0B0', alnColGap: '#F2F2F2', alnSame: '#C8C8C8', alnDiff: '#1F1F1F', alnRulerPos: 'top', alnRulerStep: 0, alnRulerFs: 8, alnRulerGap: 2, alnRulerTick: 4, alnRulerColor: '#555555', piePos: 'node', ancPos: 'node', alnPick: '', sideOrder: [], sideHidden: {}, alnAaHyd: '#80A0F0', alnAaPos: '#F01505', alnAaNeg: '#C048C0', alnAaPol: '#15C015', alnAaCys: '#F08080', alnAaGly: '#F09048', alnAaPro: '#C0C000', alnAaAro: '#15A4A4', gmProj: 'equalearth', gmTable: '', gmLon: '', gmLat: '', gmShape: 'circle', gmSizeBy: 'fixed', gmSize: 3.5, gmSizeMin: 2.5, gmSizeMax: 12, gmColorBy: 'single', gmColor: '#C8553D', gmColorVar: '', gmSizeVar: '', gmPts: {}, gmPal: 'viridis', gmRev: false, gmOp: 85, gmBorder: '#ffffff', gmBorderW: 0.6, gmCluster: 0, gmCount: true, gmMixColor: '#9AA0A6', gmLines: false, gmLineFrom: 'tip', gmLineColor: '#8A8F98', gmLineW: 0.6, gmLineOp: 70, gmLineStyle: 'solid', gmLegend: true, gmLegendTitle: '', gmLineColorBy: 'single', gmLife: 'all', gmPaleo: false, gmAge: 50, gmModel: 'PALEOMAP', gmMap: '', neRes: '110m', neLayers: ['land'], gpAge: 50, gpModel: 'PALEOMAP', axisShow: true, axisPos: 'bottom', geoPos: 'bottom', ax2On: false, ax2Pos: 'top', ax2Interval: 0, ax2Minor: 0, ax2Decimals: -1, ax2Title: '', ax2Gap: 8, geoTitle: true, copyParts: {}, lightMode: false, tgOn: false, tgTab: 0, tgFrom: 'label', tgColorBy: 'single', tgColor: '#8A8F98', tgMismatch: 'blend', tgGrey: '#C8CCD2', tgW: 0.8, tgOp: 80, tgStyle: 'solid', tgCurve: 0, tgGap: 140, tgWidth: 0, tgLabels: true, tgLines: {}, tgBridge: true, screenLines: 'visible', renderOpt: true, brcTable: '', brcCol: '', brcLow: '#2C7BB6', brcMidOn: true, brcMid: '#FFFFBF', brcHigh: '#D7191C', brcLog: false, brcMin: null, brcMax: null, brcLegend: true, nlabSrc: '', nbarSrc: '', nbarH: 6, nbarColor: '#5B8DEF', nbarOpacity: 45, nbarBorder: 'none', nbarBorderColor: '#2F5D8C', nbarBorderW: 0.8, nbarMirror: true, nbarBw: 1, nbarSupW: 40, catTitles: true, catTitleAngle: '45', catTitleSize: 10, catTitleGap: 6, catTitleColor: '#333333', catTitleFont: '', catTitleBold: false, catTitleItalic: false
+  ancLabelOn: false, ancLabelDec: 2, ancLabelSize: 9, ancLabelColor: '#6a6a6a', ancLabelAlign: 'left', ancLabelMargin: 3, ancLabelDy: 2,   /* the same look as the support values */ supportSource: 'tree', dotOpacity: 100, nbarStyle: 'violin', nbarHpdIn: false, nbarHpdLevel: 95, nbarMedian: false, nbarHpdColor: '#1f1f1f', nbarHpdH: 3, nbarMedColor: '#1f1f1f', nbarMedW: 1.5, nbarMedStyle: 'solid', bwdSrc: '', bwdCol: '', bwdMin: 0.5, bwdMax: 5, bwdLog: false, bwdLegend: true, heatTable: '', heatCols: [], heatScale: 'column', heatLow: '#2C7BB6', heatMidOn: true, heatMid: '#FFFFBF', heatHigh: '#D7191C', heatNA: '#E5E5E5', heatNAOff: false, heatCellW: 14, heatH: 0.9, heatColGap: 1, heatGap: 10, heatTitles: true, heatTitleAngle: 45, heatTitleSize: 9, heatTitleColor: '#333333', heatLegend: true, labelSrcTable: '', labelSrcCol: '', paletteName: 'default', cvdSim: 'none', lengthSrc: '', lengthCol: '', saOn: true, saDot: 3, saColor: '#1F1F1F', dotDataSrc: '', dotDataCol: '', dotDataColor: true, dotLow: '#2C7BB6', dotHigh: '#D7191C', dotDataSize: false, dotSizeMin: 2, dotSizeMax: 7, dotDataLegend: true, sup2Src: '', sup2Pos: 'below', sup2Color: '#6a6a6a', saLabelPos: 'above', saLabelAlign: 'right', saLabelDy: 0, nlabStack: 'none', nlabShow: 'number', nlabColorBy: true, nlabLow: '#2C7BB6', nlabHigh: '#D7191C', nlabSizeBy: false, nlabDot: 3.5, nlabSizeMin: 2, nlabSizeMax: 7, nlabLegend: true, netOn: true, netColor: '#C8553D', netWidthBy: true, netWidth: 1.5, netWMin: 0.6, netWMax: 4, netDash: 4, netGap: 3, netArrow: 'end', netShape: 'curved', netCurve: 40, netPos: 'center', netPosT: 50, netLabel: false, netLabelSize: 9, netColorLGT: '#2F5D8C', netColorR: '#7A4E9A', netHead: 8, netLabelColor: '#6a6a6a', netLabelDx: 4, netLabelDy: 3, netLabelSrc: 'gamma', netLabelDec: 2, netStyle: 'major', netLabelMajor: false, netLabelMajorColor: '#6a6a6a', netLabelMajorSize: 9, netLabelMajorDx: 0, netLabelMajorDy: 0, netLabelByType: true, rectOrient: 'horizontal', vertText: 'vertical', scaleTurn: 'tree', arrows: [], supportDec: 'auto', lengthColorBy: 'fixed', supportColorBy: 'fixed', ancLabelColorBy: 'fixed', brcPalette: 'custom', brcRev: false, brcHue: 0, dotPalette: 'custom', dotRev: false, dotHue: 0, nbarMean: false, nbarMeanW: 1.2, nbarMeanStyle: 'dashed', nbarMeanColor: '#C8553D', labelSrcBoth: false, labelSrcDec: 2, tipDotShape: 'circle', nodeDotShape: 'circle', lengthVSrc: '__len', lengthVCol: 'Branch length', lengthVPal: 'viridis', lengthVRev: false, lengthVLow: '#2C7BB6', lengthVMidOn: true, lengthVMid: '#FFFFBF', lengthVHigh: '#D7191C', lengthVLegend: true, supportVSrc: '__len', supportVCol: 'Branch length', supportVPal: 'viridis', supportVRev: false, supportVLow: '#2C7BB6', supportVMidOn: true, supportVMid: '#FFFFBF', supportVHigh: '#D7191C', supportVLegend: true, ancLabelVSrc: '__len', ancLabelVCol: 'Branch length', ancLabelVPal: 'viridis', ancLabelVRev: false, ancLabelVLow: '#2C7BB6', ancLabelVMidOn: true, ancLabelVMid: '#FFFFBF', ancLabelVHigh: '#D7191C', ancLabelVLegend: true, rectAngle: 0, dtOn: false, dtN: 300, dtColor: '#2F5D8C', dtOp: 6, dtW: 0.8, dtPlace: 'back', pieData: null, pieColors: {}, pieOn: false, pieR: 5, pieBorder: 0.5, pieBorderColor: '#333333', pieLegend: true, pieTitle: '', dtMode: 'count', dtPct: 10, dtPick: 'even', dtSeed: 123, alnOn: false, alnFrom: 1, alnTo: 0, alnWidth: 300, alnCell: 100, alnGap: 10, alnBars: 'after', alnRuler: true, alnLetters: true, alnColA: '#5CB85C', alnColC: '#4A86C5', alnColG: '#F0AD4E', alnColT: '#D9534F', alnColN: '#B0B0B0', alnColGap: '#F2F2F2', alnSame: '#C8C8C8', alnDiff: '#1F1F1F', alnRulerPos: 'top', alnRulerStep: 0, alnRulerFs: 8, alnRulerGap: 2, alnRulerTick: 4, alnRulerColor: '#555555', piePos: 'node', ancPos: 'node', alnPick: '', sideOrder: [], sideHidden: {}, alnAaHyd: '#80A0F0', alnAaPos: '#F01505', alnAaNeg: '#C048C0', alnAaPol: '#15C015', alnAaCys: '#F08080', alnAaGly: '#F09048', alnAaPro: '#C0C000', alnAaAro: '#15A4A4', gmProj: 'equalearth', gmTable: '', gmLon: '', gmLat: '', gmShape: 'circle', gmSizeBy: 'fixed', gmSize: 3.5, gmSizeMin: 2.5, gmSizeMax: 12, gmColorBy: 'single', gmColor: '#C8553D', gmColorVar: '', gmSizeVar: '', gmPts: {}, gmPal: 'viridis', gmRev: false, gmOp: 85, gmBorder: '#ffffff', gmBorderW: 0.6, gmCluster: 0, gmCount: true, gmMixColor: '#9AA0A6', gmLines: false, gmLineFrom: 'tip', gmLineColor: '#8A8F98', gmLineW: 0.6, gmLineOp: 70, gmLineStyle: 'solid', gmLegend: true, gmLegendTitle: '', gmLineColorBy: 'single', gmLife: 'all', gmPaleo: false, gmAge: 50, gmModel: 'PALEOMAP', gmMap: '', neRes: '110m', neLayers: ['land'], gpAge: 50, gpModel: 'PALEOMAP', axisShow: true, axisPos: 'bottom', geoPos: 'bottom', ax2On: false, ax2Pos: 'top', ax2Interval: 0, ax2Minor: 0, ax2Decimals: -1, ax2Title: '', ax2Gap: 8, geoTitle: true, copyParts: {}, lightMode: false, tgOn: false, tgTab: 0, tgFrom: 'label', tgColorBy: 'single', tgColor: '#8A8F98', tgMismatch: 'blend', tgGrey: '#C8CCD2', tgW: 0.8, tgOp: 80, tgStyle: 'solid', tgCurve: 0, tgGap: 140, tgWidth: 0, tgLabels: true, tgLines: {}, tgBridge: true, screenLines: 'visible', renderOpt: true, brcTable: '', brcCol: '', brcLow: '#2C7BB6', brcMidOn: true, brcMid: '#FFFFBF', brcHigh: '#D7191C', brcLog: false, brcMin: null, brcMax: null, brcLegend: true, nlabSrc: '', nbarSrc: '', nbarH: 6, nbarColor: '#5B8DEF', nbarOpacity: 45, nbarBorder: 'none', nbarBorderColor: '#2F5D8C', nbarBorderW: 0.8, nbarMirror: true, nbarBw: 1, nbarSupW: 40, catTitles: true, catTitleAngle: '45', catTitleSize: 10, catTitleGap: 6, catTitleColor: '#333333', catTitleFont: '', catTitleBold: false, catTitleItalic: false
 };
 
 // Default settings merged with saved ones, with the migrations that keep older sessions and projects working.
@@ -1698,6 +1731,11 @@ const SECTIONS_RAW = [
     { k: 'align', type: 'check', label: 'Align labels to the right', show: s => s.layout !== 'unrooted' },
     { k: 'alignStyle', type: 'seg', label: 'Alignment guide', opts: [['dotted', 'Dotted'], ['solid', 'Solid'], ['none', 'None']], show: s => s.layout !== 'unrooted', enable: s => s.align, sub: true },
 
+    { type: 'head', label: 'Second label' },
+    { k: 'tip2Table', type: 'srcpick', srcK: 'tip2Table', colK: 'tip2Col', label: 'Show', none: 'None', enable: s => s.showTips,
+      list: (S, SEP) => [['calc' + SEP + 'len', 'Branch length (raw)'], ['calc' + SEP + 'age', 'Age'], ...tipMetaKeys().map(k => ['meta' + SEP + k, k]),
+        ...(S.dataTables || []).flatMap(t => allCols(t).map(c => [t.id + SEP + c, `${c} (${t.name})`]))] },
+    { k: 'tip2Sep', type: 'text', label: 'Separator', enable: s => s.showTips && !!s.tip2Table, sub: true },
   ]},
   { title: 'Clades', items: [
     { type: 'head', label: 'Highlights' },
@@ -1708,6 +1746,12 @@ const SECTIONS_RAW = [
     { k: 'hlEnd', type: 'seg', label: 'Ends at', opts: [['tree', 'The tree edge'], ['labels', 'The clade labels']] },
     { k: 'hlGradient', type: 'seg', label: 'Gradient', opts: [['none', 'None'], ['right', 'Fade out'], ['left', 'Fade in']] },
     { k: 'hlRadius', type: 'range', label: 'Corner rounding', min: 0, max: 20, step: 1, hmax: 500, unit: 'px', show: s => isRectish(s) },
+    { k: 'hlFill', type: 'check', label: 'Fill the highlight' },
+    { k: 'hlBorder', type: 'seg', label: 'Highlight border', opts: [['none', 'None'], ['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']] },
+    { k: 'hlBorderColorBy', type: 'seg', label: 'Border color', opts: [['same', 'As the highlight'], ['own', 'Own']], enable: s => s.hlBorder !== 'none', sub: true },
+    { k: 'hlBorderColor', type: 'color', label: 'Color', enable: s => s.hlBorder !== 'none' && s.hlBorderColorBy === 'own', sub: true },
+    { k: 'hlBorderWidth', type: 'number', label: 'Border width', min: 0.1, max: 20, step: 0.1, unit: 'px', enable: s => s.hlBorder !== 'none', sub: true },
+    { k: 'hlBorderPos', type: 'seg', label: 'Border on the edge', opts: [['inside', 'Inside'], ['center', 'Centred'], ['outside', 'Outside']], enable: s => s.hlBorder !== 'none', sub: true },
     { type: 'custom', build: cladeHlBox },
     { type: 'head', label: 'Collapsed clades' },
     { k: 'triSlots', type: 'range', label: 'Triangle height', min: 1, max: 10, step: 0.5, hmin: 0.2, hmax: 100, unit: 'rows' },
@@ -1715,6 +1759,8 @@ const SECTIONS_RAW = [
     { k: 'triCount', type: 'check', label: 'Show tip count on collapsed clades' },
     { type: 'head', label: 'Clade name bars' },
     { k: 'barShowName', type: 'check', label: 'Show the names next to the bars' },
+    { k: 'barPlace', type: 'seg', label: 'Where the names go', opts: [['bar', 'Next to the bar'], ['inside', 'Inside the highlight']], enable: s => s.barShowName && s.layout === 'rect' },
+    { type: 'hint', text: s => s.barPlace === 'inside' && s.layout === 'rect' ? 'Inside the highlight, at its top left, for the clades that have one. The others keep the name next to the bar.' : '' },
     { k: 'barTextMode', type: 'seg', label: 'Names on circular and fan trees', opts: [['radial', 'Radial'], ['curved', 'Curved along the arc']], enable: s => s.barShowName && isCirc(s) },
     { k: 'barTextAlign', type: 'seg', label: 'Position along the arc', opts: [['start', 'Start'], ['center', 'Center'], ['end', 'End']], enable: s => s.barShowName && isCirc(s) && s.barTextMode === 'curved' },
     { k: 'barWidth', type: 'range', label: 'Clade bar width', min: 1, max: 12, step: 0.5, hmin: 0.1, hmax: 100, unit: 'px' },
@@ -1724,7 +1770,7 @@ const SECTIONS_RAW = [
     { k: 'barAlign', type: 'check', label: 'Line up the clade bars in one column' },
     { type: 'hint', text: () => 'When off, each bar sits right after the labels of its own clade.' },
     { k: 'barGap', type: 'range', label: 'Clade bar distance from the previous element', min: -200, max: 200, step: 1, hmin: -5000, hmax: 5000, unit: 'px' },
-    { k: 'barTextGap', type: 'range', label: 'Clade name distance from bar', min: 0, max: 60, step: 1, hmin: -500, hmax: 1000, unit: 'px' },
+    { k: 'barTextGap', type: 'range', label: 'Clade name distance from bar', min: 0, max: 60, step: 1, hmin: -500, hmax: 1000, unit: 'px', show: s => !(s.barPlace === 'inside' && s.layout === 'rect') },
     { k: 'barFontSize', type: 'number', label: 'Clade name size', min: 1, max: 200, step: 0.5, unit: 'px' },
     { k: 'barBold', type: 'check', label: 'Clade names in bold' },
     { k: 'barItalic', type: 'check', label: 'Clade names in italic' },
@@ -1883,6 +1929,10 @@ const SECTIONS_RAW = [
     { k: 'ax2Decimals', type: 'number', label: 'Decimals (−1 for automatic)', min: -1, max: 6, step: 1, enable: s => s.axisOn && s.ax2On && s.layout === 'rect', sub: true },
     { k: 'ax2Title', type: 'text', label: 'Title', enable: s => s.axisOn && s.ax2On && s.layout === 'rect', sub: true },
     { k: 'ax2Gap', type: 'number', label: 'Distance from the previous element', min: 0, max: 200, step: 1, unit: 'px', enable: s => s.axisOn && s.ax2On && s.layout === 'rect', sub: true },
+    { type: 'head', label: 'Time highlights' },
+    { k: 'thlAxis', type: 'check', label: 'Reach down to the axis' },
+    { k: 'thlTop', type: 'check', label: 'Reach up to the top of the highlights of clades' },
+    { type: 'custom', build: timeHlBox },
   ]},
   { title: 'Ancestral reconstructions', items: [
     { type: 'custom', build: ancBox },
@@ -1960,7 +2010,7 @@ const SECTIONS_RAW = [
     { type: 'hint', text: s => 'The tree goes to the outside and its labels, bars and categories fill the middle, with the clade name bars around the outside.' + (isCirc(s) ? '' : ' It takes effect when the layout is circular or fan.') },
     { k: 'catLegend', type: 'check', label: 'Show a legend', enable: s => hasCat(s) },
     { k: 'catTitles', type: 'check', label: 'Show the column titles', enable: s => hasCat(s) && isRectish(s) },
-    { k: 'catTitleAngle', type: 'seg', label: 'Title angle', opts: [['45', '45°'], ['90', 'Vertical']], enable: s => hasCat(s) && isRectish(s) && s.catTitles && !isVertical(s), sub: true },   // on a vertical tree the titles are always straight
+    { k: 'catTitleAngle', type: 'range', label: 'Title angle', min: 0, max: 90, step: 5, unit: '°', enable: s => hasCat(s) && isRectish(s) && s.catTitles && !isVertical(s), sub: true },   // on a vertical tree the titles are always straight
     { k: 'catTitleFont', type: 'select', label: 'Title typeface', opts: [['', 'Same as the labels'], ...FONTS], enable: s => hasCat(s) && isRectish(s) && s.catTitles, sub: true },
     { k: 'catTitleBold', type: 'check', label: 'Titles in bold', enable: s => hasCat(s) && isRectish(s) && s.catTitles, sub: true },
     { k: 'catTitleItalic', type: 'check', label: 'Titles in italic', enable: s => hasCat(s) && isRectish(s) && s.catTitles, sub: true },
@@ -2004,6 +2054,8 @@ const SECTIONS_RAW = [
     { k: 'alnRulerTick', type: 'number', label: 'Tick length', min: 0, max: 30, step: 0.5, unit: 'px', enable: s => !!alnData && s.alnRuler, sub: true },
     { k: 'alnRulerColor', type: 'color', label: 'Color of numbers and ticks', enable: s => !!alnData && s.alnRuler, sub: true },
     { k: 'alnLetters', type: 'check', label: 'Letters in the cells (when large enough)', enable: s => !!alnData, sub: true },
+    { k: 'alnDots', type: 'check', label: 'Show bases like the most common as dots', enable: s => alnFitsSquares(s), sub: true },
+    { k: 'alnDotColor', type: 'color', label: 'Color of the dots', enable: s => alnFitsSquares(s) && s.alnDots, sub: true },
     { k: 'alnColA', type: 'color', label: 'Adenine (A)', show: s => !alnData || alnData.type === 'dna', enable: s => !!alnData, sub: true },
     { k: 'alnColC', type: 'color', label: 'Cytosine (C)', show: s => !alnData || alnData.type === 'dna', enable: s => !!alnData, sub: true },
     { k: 'alnColG', type: 'color', label: 'Guanine (G)', show: s => !alnData || alnData.type === 'dna', enable: s => !!alnData, sub: true },
@@ -2248,10 +2300,10 @@ const OVERRIDES = {
   showLengths: ['st:lv'], lengthAlign: ['st:la'], lengthMargin: ['st:lm'], lengthDy: ['st:ldy'], lengthSize: ['st:ls'], lengthColor: ['st:lcol'],
   supportMode: ['st:svm'], supportAlign: ['st:sa'], supportMargin: ['st:sm'], supportDy: ['st:sdy'], supportSize: ['st:ss'], supportColor: ['st:sc'],
   ancLabelOn: ['st:nlv'], ancLabelAlign: ['st:na'], ancLabelMargin: ['st:nm'], ancLabelDy: ['st:ndy'], ancLabelSize: ['st:ns'], ancLabelColor: ['st:nc'],
-  cladeOpacity: ['st:bgOp'], hlStart: ['st:bgS'], hlEnd: ['st:bgE'], hlGradient: ['st:bgG'], hlRadius: ['st:bgR'],
+  cladeOpacity: ['st:bgOp'], hlStart: ['st:bgS'], hlEnd: ['st:bgE'], hlGradient: ['st:bgG'], hlRadius: ['st:bgR'], hlFill: ['st:bgFi'], hlBorder: ['st:bgBs'], hlBorderColorBy: ['st:bgBc'], hlBorderColor: ['st:bgBc'], hlBorderWidth: ['st:bgBw'], hlBorderPos: ['st:bgBp'],
   triSlots: ['st:triH'], triFill: ['st:triF'],
   barWidth: ['st:barW'], barGap: ['st:barOff'], barTextGap: ['st:barTO'], barFontSize: ['st:barFs'], barBold: ['st:barB'], barItalic: ['st:barI'],
-  barShowName: ['st:barNH'], barTextMode: ['st:barTM'], barTextAlign: ['st:barTA']
+  barShowName: ['st:barNH'], barPlace: ['st:barIn'], barTextMode: ['st:barTM'], barTextAlign: ['st:barTA']
 };
 /* The color of a named clade, the same wherever the app colors by clade (bars, map points, their legends): the color
    given to its name bar, else its highlight, else the color of its branches, else one from the palette by its place
@@ -4340,6 +4392,9 @@ function computeLayout() {
   (function walk(n, d) {
     n._d = useLen ? d : H - n._vh;
     vis.push(n);
+    // empty rows above a clade, for its name inside its highlight: the highlight starts where they start
+    const padRows = n.children.length && nameInside(n, S) ? insideRows(n, S) : 0;   // as many as the name needs, where it was moved to
+    n._hlTop = padRows ? slot : undefined; slot += padRows;
     const fStart = slot;
     if (useLen && n.parent && n.grafts && n.grafts.length) for (const G of n.grafts) {
       (function gw(x) { if (!x.children.length) x._y = slot++; else { x.children.forEach(gw); x._y = (x.children[0]._y + x.children[x.children.length - 1]._y) / 2; } })(G);
@@ -4403,32 +4458,37 @@ function hasQualifier(txt) { return nameParts(txt).some(p => p.q); }
    italics (italic in upright text, upright in italic text), and a backslash keeps the next character as it is (\* an
    asterisk, \_ an underscore that is not turned into a space). An asterisk with no pair is written as it is. */
 const hasMarks = s => /[*\\]/.test(String(s ?? ''));
-function markParts(txt, italic) {
-  const s = String(txt ?? ''), stars = [];
-  for (let i = 0; i < s.length; i++) { if (s[i] === '\\') { i++; continue; } if (s[i] === '*') stars.push(i); }
-  const toggles = new Set(stars.slice(0, stars.length - (stars.length % 2)));   // the last one alone is a plain asterisk
-  const out = []; let it = italic, cur = '';
-  for (let i = 0; i < s.length; i++) {
-    const ch = s[i];
-    if (ch === '\\' && i + 1 < s.length) { cur += s[++i]; continue; }
-    if (ch === '*' && toggles.has(i)) { if (cur) out.push({ t: cur, it }); cur = ''; it = !it; continue; }
+function markParts(txt, italic, bold = false) {
+  // the marks: ** switches bold and * switches italics; a backslash keeps the next character; a mark with no pair is plain
+  const t = String(txt ?? ''), marks = [];
+  for (let i = 0; i < t.length; i++) { if (t[i] === '\\') { i++; continue; } if (t[i] === '*') { if (t[i + 1] === '*') { marks.push({ i, b: true }); i++; } else marks.push({ i, b: false }); } }
+  const bm = marks.filter(m => m.b), im = marks.filter(m => !m.b);
+  const on = new Set([...bm.slice(0, bm.length - (bm.length % 2)), ...im.slice(0, im.length - (im.length % 2))].map(m => m.i));
+  const out = []; let it = italic, bd = bold, cur = '';
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (ch === '\\' && i + 1 < t.length) { cur += t[++i]; continue; }
+    if (ch === '*' && on.has(i)) { if (cur) out.push({ t: cur, it, b: bd }); cur = ''; if (t[i + 1] === '*' && marks.some(m => m.i === i && m.b)) { bd = !bd; i++; } else it = !it; continue; }
     cur += ch;
   }
-  if (cur) out.push({ t: cur, it });
+  if (cur) out.push({ t: cur, it, b: bd });
   return out;
 }
 /* How a text is set on its line: dominant-baseline, as the app writes plain texts, or, when the text holds marks, a shift
    of the alphabetic baseline that comes to the same place (0.72em for hanging, 0.35em for central, as tip names are set).
    Some browsers do not pass dominant-baseline on to the tspans of the marked parts, which then sat lower. */
 const vAlign = (txt, mode) => hasMarks(txt) ? ` dy="${mode === 'hanging' ? '0.72em' : '0.35em'}"` : ` dominant-baseline="${mode}"`;
+// A text with its marks as HTML, in italics and bold where they say (for titles of menus; the fields keep the marks).
+const markHtml = (t, it0 = false, b0 = false) => hasMarks(t) || it0 ? markParts(t, it0, b0).map(g => { const st = (g.it ? 'font-style:italic;' : '') + (g.b ? 'font-weight:700;' : 'font-weight:400;'); return `<span style="${st}">${esc(g.t)}</span>`; }).join('') : esc(t);
 // The text as it reads, without its marks (for widths of plain texts, searching, titles).
 const plainText = s => hasMarks(s) ? markParts(s, false).map(p => p.t).join('') : String(s ?? '');
 // A text as SVG: its marked parts in the other style, and in italic parts the qualifiers upright when asked (keepUp).
-function nameSvg(txt, italic, keepUp) {
+function nameSvg(txt, italic, keepUp, bold = false) {
   if (!hasMarks(txt)) { if (!italic || !keepUp) return esc(txt); return nameParts(txt).map(p => p.q ? `<tspan font-style="normal">${esc(p.t)}</tspan>` : esc(p.t)).join(''); }
-  return markParts(txt, italic).map(seg => {
+  return markParts(txt, italic, !!bold).map(seg => {
     const body = seg.it && keepUp ? nameParts(seg.t).map(p => p.q ? `<tspan font-style="normal">${esc(p.t)}</tspan>` : esc(p.t)).join('') : esc(seg.t);
-    return seg.it === !!italic ? body : `<tspan font-style="${seg.it ? 'italic' : 'normal'}">${body}</tspan>`;
+    const a = (seg.it !== !!italic ? ` font-style="${seg.it ? 'italic' : 'normal'}"` : '') + (seg.b !== !!bold ? ` font-weight="${seg.b ? 'bold' : 'normal'}"` : '');
+    return a ? `<tspan${a}>${body}</tspan>` : body;
   }).join('');
 }
 // Width of a text, mixing italic and upright parts.
@@ -4437,7 +4497,7 @@ function nameWidth(txt, fs, fam, italic, bold, keepUp) {
     if (!italic || !keepUp || !hasQualifier(txt)) return measure(txt, fs, fam, italic, bold);
     return nameParts(txt).reduce((w, p) => w + measure(p.t, fs, fam, !p.q, bold), 0);
   }
-  return markParts(txt, italic).reduce((w, seg) => w + (seg.it && keepUp ? nameParts(seg.t).reduce((v, p) => v + measure(p.t, fs, fam, !p.q, bold), 0) : measure(seg.t, fs, fam, seg.it, bold)), 0);
+  return markParts(txt, italic, !!bold).reduce((w, seg) => w + (seg.it && keepUp ? nameParts(seg.t).reduce((v, p) => v + measure(p.t, fs, fam, !p.q, seg.b), 0) : measure(seg.t, fs, fam, seg.it, seg.b)), 0);
 }
 const DAGGER = '<tspan dy="-0.4em" font-size="0.7em" font-style="normal">†</tspan>';
 // SVG dash pattern for solid, dashed or dotted lines.
@@ -4659,15 +4719,17 @@ function renderOnce() {
   const extLine = new Set(), allFossil = vis.filter(n => !n.children.length).every(isExt);
   lastAllFossil = allFossil;   // for the dagger shown by default
   (function ex(n) { if (!n.children.length || n._tri) { const e = !n.children.length ? isExt(n) : leaves(n).every(isExt); if (e) extLine.add(n); return e; } let all = true; for (const c of n.children) if (!ex(c)) all = false; if (all) extLine.add(n); return all; })(tree);
-  const altN = altNames(S);
-  const tipText = n => n._tri ? (stv(n, 'tl') ? disp(stv(n, 'tl')) + (S.triCount ? ` (${leafCount(n)})` : '') : n.name && !isSupport(n.name) ? disp(nm(n)) + (S.triCount ? ` (${leafCount(n)})` : '') : (S.triCount ? leafCount(n) + ' tips' : '')) : disp(n.label || (altN.get(n) ?? n.name));   // a name given by hand, then the column of names chosen, then the original
+  const altN = altNames(S), tip2 = S.tip2Table ? altNames(S, S.tip2Table, S.tip2Col, false) : null;
+  const markEsc = t => String(t).replace(/[\\*]/g, '\\$&');   // kept as written, whatever asterisks it has
+  const withSecond = (n, t) => { const v = tip2 && tip2.get(n); if (!v) return t; const sep = String(S.tip2Sep || '').trim(), add = (sep ? ' ' + sep + ' ' : ' ') + v, it = stv(n, 'it') ?? S.italic; return t + SECOND + (it ? '*' + markEsc(add) + '*' : markEsc(add)); };   // upright, after the name (and after its dagger)
+  const tipText = n => n._tri ? (stv(n, 'tl') ? disp(stv(n, 'tl')) + (S.triCount ? ` (${leafCount(n)})` : '') : n.name && !isSupport(n.name) ? disp(nm(n)) + (S.triCount ? ` (${leafCount(n)})` : '') : (S.triCount ? leafCount(n) + ' tips' : '')) : withSecond(n, disp(n.label || (altN.get(n) ?? n.name)));   // a name given by hand, then the column of names chosen, then the original, and the second label
   let maxLW = 0;
   for (const n of tips) {
     n._fs = stv(n, 'fs') ?? S.fontSize;
     n._it = (stv(n, 'it') ?? S.italic) && !n._tri;
     n._q = !n._tri && (stv(n, 'onq') ?? S.openNom);
     n._fwt = stv(n, 'fw') ?? S.bold;
-    n._lw = S.showTips ? nameWidth(tipText(n), n._fs, fam, n._it, n._fwt, n._q) : 0;
+    n._lw = S.showTips ? nameWidth(tipText(n).replace(SECOND, ''), n._fs, fam, n._it, n._fwt, n._q) : 0;
     n._dag = !!(isExt(n) && !n._tri && (stv(n, 'dg') ?? daggerOn(S)));
     if (S.showTips && n._dag) n._lw += measure('†', n._fs * 0.7, fam, false, false) + 1;
     maxLW = Math.max(maxLW, n._lw);
@@ -4824,15 +4886,20 @@ function renderOnce() {
     return m;
   };
   const split8 = c => /^#[0-9a-f]{8}$/i.test(c) ? [c.slice(0, 7), parseInt(c.slice(7), 16) / 255] : [c, 1];
-  const gradDefs = []; hlBoxes = [];   // where each highlight is drawn (the tanglegram joins them across)
+  const gradDefs = []; hlBoxes = []; hlRect.clear();   // where each highlight is drawn (the tanglegram joins them across)
   for (let n of vis) {
     if (!n.bg) continue;
+    const hlOwner = n;   // (the crown may draw it from another node)
     const op = stv(n, 'bgOp') ?? S.cladeOpacity;
     const from0 = stv(n, 'bgS') ?? S.hlStart, to = stv(n, 'bgE') ?? S.hlEnd, gr = stv(n, 'bgG') ?? S.hlGradient, rr = stv(n, 'bgR') ?? S.hlRadius;
     // the crown starts at the common ancestor of the living tips of the clade
     let from = from0; const hlBg = n.bg;
     if (from0 === 'crown') { from = 'node'; const live = leaves(n).filter(l => !isExt(l) && l._px != null); const c = live.length ? (live.length === 1 ? live[0] : mrca(live)) : null; if (c && c !== n && c._px != null) n = c; }
     const [bc, ba] = split8(hlBg);
+    // filled or not, and a border (its own color or that of the highlight), drawn opaque over the fill
+    const fillOn = !!(stv(n, 'bgFi') ?? S.hlFill), bStyle = stv(n, 'bgBs') ?? S.hlBorder;
+    const bw = +(stv(n, 'bgBw') ?? S.hlBorderWidth) || 1, bcol = stv(n, 'bgBc') || (S.hlBorderColorBy === 'own' ? S.hlBorderColor : bc), bp = stv(n, 'bgBp') ?? S.hlBorderPos, bPos = bp === 'inside' ? -1 : bp === 'outside' ? 1 : 0;
+    const hlBorder = !bStyle || bStyle === 'none' ? '' : ` stroke="${bcol}" stroke-width="${f2(bw)}"` + (bStyle === 'dashed' ? ` stroke-dasharray="${f2(bw * 5)} ${f2(bw * 3)}"` : bStyle === 'dotted' ? ` stroke-dasharray="0.001 ${f2(bw * 2.6)}" stroke-linecap="round"` : '');   // dashes in proportion to the width, as on the branches
     const stops = (t0, fadeRight) => fadeRight
       ? `<stop offset="${f2(t0)}" stop-color="${bc}" stop-opacity="${f2(ba)}"/><stop offset="1" stop-color="${bc}" stop-opacity="0"/>`
       : `<stop offset="${f2(t0)}" stop-color="${bc}" stop-opacity="0"/><stop offset="1" stop-color="${bc}" stop-opacity="${f2(ba)}"/>`;
@@ -4847,16 +4914,19 @@ function renderOnce() {
       const r0 = from === 'root' ? 0 : from === 'stem' && n.parent ? rOf(n.parent._d) : Math.max(0, rOf(n._d) - (n.parent ? 4 : 0));
       const r1 = to === 'labels' ? Math.max(r0 + 4, hlTipEnd(n, from === 'stem' || from === 'root') + 6) : outerR + 6;
       let fill = hlBg;
-      if (gr !== 'none') { const id = 'hg' + n.id, R0 = Math.min(realR(r0), realR(r1)), R1 = Math.max(realR(r0), realR(r1)); gradDefs.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${f2(R1)}">${stops(R0 / R1, (gr === 'right') === (radFlip == null))}</radialGradient>`); fill = `url(#${id})`; }
-      bgL.push(`<path d="${sector(r0, r1, a0, a1)}" fill="${fill}" opacity="${op}" data-sec="${f2(r0)} ${f2(r1)} ${f2(a0)} ${f2(a1)}"/>`);
+      if (gr !== 'none') { const id = 'hg' + n.id, R0 = Math.min(realR(r0), realR(r1)), R1 = Math.max(realR(r0), realR(r1)); gradDefs.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${f2(R1)}"${fadeBgAttr(S)}>${stops(R0 / R1, (gr === 'right') === (radFlip == null))}</radialGradient>`); fill = `url(#${id})`; }
+      bgL.push(`<path d="${sector(r0, r1, a0, a1)}" fill="${fillOn ? fill : 'none'}" fill-opacity="${op}"${bPos === 0 ? hlBorder : ''} data-sec="${f2(r0)} ${f2(r1)} ${f2(a0)} ${f2(a1)}"/>`);
+      if (hlBorder && bPos) { const h = bPos * bw / 2, rm = Math.max(1, (r0 + r1) / 2), da = h / rm * 180 / Math.PI; bgL.push(`<path d="${sector(Math.max(0, r0 - h), r1 + h, a0 - da, a1 + da)}" fill="none"${hlBorder}/>`); }   // the border inside or outside its edge
     } else {
       const x0 = from === 'root' ? Math.min(0, -stub) - 4 : from === 'stem' && n.parent ? n.parent._px : n._px - 4;
       const x1 = to === 'labels' ? Math.max(x0 + 4, hlTipEnd(n, from === 'stem' || from === 'root') + 6) : labelsEnd + 6;
-      const y0 = (from === 'stem' || from === 'root' ? n._yMinO : n._yMin) * sp - sp / 2, y1 = n._yMax * sp + sp / 2;
+      const y0 = Math.min(from === 'stem' || from === 'root' ? n._yMinO : n._yMin, hlOwner._hlTop ?? Infinity) * sp - sp / 2, y1 = n._yMax * sp + sp / 2;
+      hlRect.set(hlOwner.id, { x0, y0, x1, y1 });
       let fill = hlBg;
-      if (gr !== 'none') { const id = 'hg' + n.id; gradDefs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f2(x0)}" y1="0" x2="${f2(x1)}" y2="0">${stops(0, gr === 'right')}</linearGradient>`); fill = `url(#${id})`; }
-      bgL.push(`<rect x="${f2(x0)}" y="${f2(y0)}" width="${f2(x1 - x0)}" height="${f2(y1 - y0)}"${rr > 0 ? ` rx="${rr}"` : ''} fill="${fill}" opacity="${op}"/>`);
-      hlBoxes.push({ tips: new Set(leaves(n).map(l => normTip(l.name))), x1, y0, y1, c: bc, a: (gr === 'right' ? 0 : ba) * op });   // its right edge, color and opacity there
+      if (gr !== 'none') { const id = 'hg' + n.id; gradDefs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f2(x0)}" y1="0" x2="${f2(x1)}" y2="0"${fadeBgAttr(S)}>${stops(0, gr === 'right')}</linearGradient>`); fill = `url(#${id})`; }
+      bgL.push(`<rect x="${f2(x0)}" y="${f2(y0)}" width="${f2(x1 - x0)}" height="${f2(y1 - y0)}"${rr > 0 ? ` rx="${rr}"` : ''} fill="${fillOn ? fill : 'none'}" fill-opacity="${op}"${bPos === 0 ? hlBorder : ''}/>`);
+      if (hlBorder && bPos) { const h = bPos * bw / 2; bgL.push(`<rect x="${f2(x0 - h)}" y="${f2(y0 - h)}" width="${f2(x1 - x0 + 2 * h)}" height="${f2(y1 - y0 + 2 * h)}"${rr > 0 ? ` rx="${f2(Math.max(0, rr + h))}"` : ''} fill="none"${hlBorder}/>`); }   // the border inside or outside its edge
+      hlBoxes.push({ tips: new Set(leaves(n).map(l => normTip(l.name))), x1, y0, y1, c: bc, a: fillOn ? (gr === 'right' ? 0 : ba) * op : 0 });   // its right edge, color and opacity there
     }
   }
   if (gradDefs.length) bgL.unshift(`<defs>${gradDefs.join('')}</defs>`);
@@ -4983,7 +5053,7 @@ function renderOnce() {
       const pl = lblPlace(n._lx, n._ly, n._la, S.labelOrient === 'outward'), t = pl.t, anchor = n._saAnchor && L === 'rect' ? n._saAnchor : pl.anchor;
       const col = n.labelColor || (S.labelsFollowClade && n._ec) || S.labelColor;
       const sty = (n._tri ? ' font-style="normal"' : stv(n, 'it') != null ? ` font-style="${stv(n, 'it') ? 'italic' : 'normal'}"` : '') + (n._fwt !== S.bold ? ` font-weight="${n._fwt ? 'bold' : 'normal'}"` : '') + (n._fs !== S.fontSize ? ` font-size="${n._fs}"` : '');
-      lbL.push(`<text transform="${t}" text-anchor="${anchor}" dy="0.35em" fill="${col}"${sty}>${nameSvg(txt, n._it, n._q)}${n._dag ? DAGGER : ''}</text>`);
+      lbL.push(`<text transform="${t}" text-anchor="${anchor}" dy="0.35em" fill="${col}"${sty}>${nameAndSecond(txt, n._it, n._q, n._fwt, n._dag)}</text>`);
       const rx = anchor === 'end' ? -n._lw - 2 : anchor === 'middle' ? -n._lw / 2 - 2 : -2;
       n._lt = t; n._lrx = rx;
       hitL.push(`<rect class="hitlabel" transform="${t}" x="${f2(rx)}" y="${f2(-n._fs * 0.6)}" width="${f2(n._lw + 4)}" height="${f2(n._fs * 1.2)}" data-id="${n.id}" data-kind="label"/>`);
@@ -5019,7 +5089,7 @@ function renderOnce() {
       const { t, anchor } = lblPlace(x._lx, x._ly, x._la, S.labelOrient === 'outward');
       const lc = x.labelColor || (S.labelsFollowClade && x._ec) || S.labelColor;
       const sty = ` font-style="${x._it ? 'italic' : 'normal'}"` + (x._fwt !== S.bold ? ` font-weight="${x._fwt ? 'bold' : 'normal'}"` : '') + (x._fs !== S.fontSize ? ` font-size="${x._fs}"` : '');
-      lbL.push(`<text transform="${t}" text-anchor="${anchor}" dy="0.35em" fill="${lc}"${sty}>${nameSvg(x._txt, x._it, x._q)}${x._dag ? DAGGER : ''}</text>`);
+      lbL.push(`<text transform="${t}" text-anchor="${anchor}" dy="0.35em" fill="${lc}"${sty}>${nameSvg(x._txt, x._it, x._q, x._fwt)}${x._dag ? DAGGER : ''}</text>`);
       const rx = anchor === 'end' ? -x._lw - 2 : -2;
       x._lt = t; x._lrx = rx;
       hitL.push(`<rect class="hitlabel" transform="${t}" x="${f2(rx)}" y="${f2(-x._fs * 0.6)}" width="${f2(x._lw + 4)}" height="${f2(x._fs * 1.2)}" data-id="${x.id}" data-kind="label"/>`);
@@ -5028,7 +5098,42 @@ function renderOnce() {
 
   // Text placed along a branch (lengths and supports)
   const valGeo = new Map();
+  valFrame.clear();
   function branchText(n, kind, txt, align, margin, dy, size, color, atNode, below) {
+    const out0 = branchText0(n, kind, txt, align, margin, dy, size, color, atNode, below);
+    return out0 ? leaderOf(n, kind, atNode) + out0 : out0;
+  }
+  /* A value moved from where it was (dragged, or its place changed) can stay tied to its node by a line, from the edge
+     of the value to the node (the middle of the branch for branch values), with a dot or arrows at its ends. */
+  function leaderOf(n, kind, atNode) {
+    const p = VAL_PREFIX[kind], f = valFrame.get(skey(n.id, kind)), g = valGeo.get(skey(n.id, kind));
+    const own = { s: ['sm', 'sdy'], l: ['lm', 'ldy'], n: ['nm', 'ndy'] }[p], moved = p && (stv(n, p + 'mv') || own.some(k => stv(n, k) != null));   // dragged, or given its own place
+    if (!p || !f || !g || !moved || !(stv(n, p + 'Tie') ?? true)) return '';
+    const ax = atNode ? f.x1 : (f.x0 + f.x1) / 2, ay = atNode ? f.y1 : (f.y0 + f.y1) / 2;
+    const r = rad(f.rot), cs = Math.cos(r), sn = Math.sin(r);
+    const toL = (x, y) => { const dx = x - f.px, dy = y - f.py; return [dx * cs + dy * sn, -dx * sn + dy * cs]; };
+    const toF = (x, y) => [f.px + x * cs - y * sn, f.py + x * sn + y * cs];
+    const cx = g.x + g.w / 2, cy = g.y + g.h / 2, [lx, ly] = toL(ax, ay), dx = lx - cx, dy = ly - cy;
+    const t = Math.min(dx ? (g.w / 2) / Math.abs(dx) : Infinity, dy ? (g.h / 2) / Math.abs(dy) : Infinity);
+    if (!(t < 1)) return '';   // the node is under the value: no line
+    const [bx, by] = toF(cx + dx * t, cy + dy * t), gap = +(stv(n, p + 'Lg') ?? 2), d0 = Math.hypot(ax - bx, ay - by);
+    if (d0 - gap < 2) return '';
+    const ex = bx + (ax - bx) / d0 * gap, ey = by + (ay - by) / d0 * gap;   // a space between the value and its line
+    const col = stv(n, p + 'Lc') || '#6b6b6b', w = +(stv(n, p + 'Lw') ?? 0.8), ls = stv(n, p + 'Ls') || 'solid', arr = stv(n, p + 'La') || 'none';
+    const HL = +(stv(n, p + 'Lh')) > 0 ? +stv(n, p + 'Lh') : w * 4 + 3, HW = HL / 2 + w * 0.2;   // the arrowheads: their length, and half their width
+    const dash = ls === 'dashed' ? ` stroke-dasharray="${f2(w * 4)} ${f2(w * 3)}"` : ls === 'dotted' ? ` stroke-dasharray="0.001 ${f2(w * 2.6)}" stroke-linecap="round"` : '';
+    const head = (x, y, fx, fy) => { const L = HL, H = HW, ux = (x - fx) / (Math.hypot(x - fx, y - fy) || 1), uy = (y - fy) / (Math.hypot(x - fx, y - fy) || 1); return `<polygon points="${f2(x)},${f2(y)} ${f2(x - ux * L - uy * H)},${f2(y - uy * L + ux * H)} ${f2(x - ux * L + uy * H)},${f2(y - uy * L - ux * H)}" fill="${col}"/>`; };
+    // the line stops inside an arrowhead, so its square end never shows past the tip
+    const D = Math.hypot(ax - ex, ay - ey), vx = (ax - ex) / D, vy = (ay - ey) / D, cut = Math.min(HL * 0.7, D / 2);
+    const sx = arr === 'value' || arr === 'both' ? ex + vx * cut : ex, sy = arr === 'value' || arr === 'both' ? ey + vy * cut : ey;
+    const tx = arr === 'node' || arr === 'both' ? ax - vx * cut : ax, ty = arr === 'node' || arr === 'both' ? ay - vy * cut : ay;
+    let o = `<line x1="${f2(sx)}" y1="${f2(sy)}" x2="${f2(tx)}" y2="${f2(ty)}" stroke="${col}" stroke-width="${f2(w)}"${dash}/>`;
+    if (stv(n, p + 'Ld')) o += `<circle cx="${f2(ax)}" cy="${f2(ay)}" r="${f2(w * 1.6 + 0.8)}" fill="${col}"/>`;
+    if (arr === 'node' || arr === 'both') o += head(ax, ay, ex, ey);
+    if (arr === 'value' || arr === 'both') o += head(ex, ey, ax, ay);
+    return o;
+  }
+  function branchText0(n, kind, txt, align, margin, dy, size, color, atNode, below) {
     const p = n.parent; if (!p && !(L === 'rect' && stub > 0)) return '';
     let x0, y0, x1 = n._px, y1 = n._py;
     if (!p) { x0 = n._px - stub; y0 = n._py; }   // the root branch
@@ -5049,6 +5154,7 @@ function renderOnce() {
     else if (align === 'right') { px = x1 - ux * margin; py = y1 - uy * margin; anchor = flip ? 'start' : 'end'; }
     else { px = (x0 + x1) / 2; py = (y0 + y1) / 2; anchor = 'middle'; }
     const tr = Math.abs(rot) > 0.01 ? `translate(${f2(px)},${f2(py)}) rotate(${f2(rot)})` : `translate(${f2(px)},${f2(py)})`;
+    valFrame.set(skey(n.id, kind), { x0, y0, x1, y1, px, py, rot, ux, uy, len, atNode: !!atNode, below: !!below, align, margin, dy });   // for dragging it
     const yy = below ? widthOf(n) / 2 + 1 + dy + size * 0.8 : -(widthOf(n) / 2 + 1 + dy);
     const tw = measure(txt, size, fam, false, false);
     if (isVertical(S) && S.vertText === 'horizontal' && L === 'rect') {
@@ -5069,6 +5175,18 @@ function renderOnce() {
     valGeo.set(skey(n.id, kind), geo);
     valHits.push(`<rect class="hitlabel" transform="${tr}" x="${f2(geo.x)}" y="${f2(geo.y)}" width="${f2(geo.w)}" height="${f2(geo.h)}" data-id="${n.id}" data-kind="${kind}"/>`);
     return `<text transform="${tr}" y="${f2(yy)}" text-anchor="${anchor}" font-size="${size}" fill="${color}" font-family="${esc(fam)}">${esc(txt)}</text>`;
+  }
+
+  // Branches shown as cut: a gap across the middle of the branch, in the color of the background, between two strokes
+  for (const n of vis) {
+    if (!n.parent || !stv(n, 'cut') || n._sa) continue;
+    let mx, my, ang;
+    if (L === 'rect') { mx = (n.parent._px + n._px) / 2; my = n._py; ang = 0; }
+    else if (circ) { const r = (rOf(n.parent._d) + rOf(n._d)) / 2; [mx, my] = polar(r, n._a); ang = n._a; }
+    else { mx = (n.parent._px + n._px) / 2; my = (n.parent._py + n._py) / 2; ang = Math.atan2(n._py - n.parent._py, n._px - n.parent._px) * 180 / Math.PI; }
+    const bw = widthOf(n), g = Math.max(3, bw * 2), h = Math.max(7, bw * 4.5), sk = h * 0.35, col = strokeOf(n);
+    anL.push(`<g transform="translate(${f2(mx)},${f2(my)}) rotate(${f2(ang)})"><rect x="${f2(-g / 2)}" y="${f2(-bw / 2 - 0.6)}" width="${f2(g)}" height="${f2(bw + 1.2)}" fill="${S.bg || '#ffffff'}"/>`
+      + `<path d="M${f2(-g / 2 - sk)},${f2(h / 2)}L${f2(-g / 2 + sk)},${f2(-h / 2)}M${f2(g / 2 - sk)},${f2(h / 2)}L${f2(g / 2 + sk)},${f2(-h / 2)}" stroke="${col}" stroke-width="${f2(Math.max(0.8, bw * 0.8))}" fill="none" stroke-linecap="round"/></g>`);
   }
 
   // Ancestral states from the SIMMAP: state probabilities for each node of this tree
@@ -5670,10 +5788,10 @@ function renderOnce() {
       else {
         catGeo.set(c.name, { x: cx - half - 3, y: yTop - half - 3, w: sz + 6, h: yBot - yTop + sz + 6 });
         if (S.catTitles) {
-          const tfs = S.catTitleSize, ang = S.catTitleAngle === '90' ? 90 : 45, ty = yTop - half - S.catTitleGap;
+          const tfs = S.catTitleSize, ang = clamp(isFinite(+S.catTitleAngle) ? +S.catTitleAngle : 45, 0, 90), ty = yTop - half - S.catTitleGap;
           const tfam = S.catTitleFont || fam, tb = !!S.catTitleBold, ti = !!S.catTitleItalic;
-          const tw = measure(c.label, tfs, tfam, ti, tb), tr = `translate(${f2(cx)},${f2(ty)}) rotate(${-ang})`;
-          catL.push(`<text data-up="title" transform="${tr}" dominant-baseline="central" font-size="${f2(tfs)}"${tb ? ' font-weight="bold"' : ''}${ti ? ' font-style="italic"' : ''} fill="${S.catTitleColor}" font-family="${esc(tfam)}">${esc(c.label)}</text>`);
+          const tw = nameWidth(c.label, tfs, tfam, ti, tb, false), tr = `translate(${f2(cx)},${f2(ty)}) rotate(${-ang})`;
+          catL.push(`<text data-up="title" transform="${tr}"${vAlign(c.label, 'central')} font-size="${f2(tfs)}"${tb ? ' font-weight="bold"' : ''}${ti ? ' font-style="italic"' : ''} fill="${S.catTitleColor}" font-family="${esc(tfam)}">${nameSvg(c.label, ti, false, tb)}</text>`);
           hitL.push(`<rect data-up="title" class="hitlabel" transform="${tr}" x="-2" y="${f2(-tfs * 0.65)}" width="${f2(tw + 4)}" height="${f2(tfs * 1.3)}" data-catcol="${esc(c.name)}"/>`);
           const top = ty - tw * Math.sin(rad(ang)) - tfs * 0.6;
           cTop = cTop == null ? top : Math.min(cTop, top);
@@ -5761,7 +5879,7 @@ function renderOnce() {
     };
     const aligned = S.barAlign !== false;
     const barPos = new Map();
-    const textExt = n => { const o = opts.get(n), hide = stv(n, 'barNH') ?? !S.barShowName, curvedT = circ && (stv(n, 'barTM') ?? S.barTextMode) === 'curved'; return o.w / 2 + (hide ? 0 : Math.max(0, o.tgap) + (curvedT ? o.fs : o.tw)); };
+    const textExt = n => { const o = opts.get(n), hide = (stv(n, 'barNH') ?? !S.barShowName) || nameInside(n, S), curvedT = circ && (stv(n, 'barTM') ?? S.barTextMode) === 'curved'; return o.w / 2 + (hide ? 0 : Math.max(0, o.tgap) + (curvedT ? o.fs : o.tw)); };
     const barExtent = n => posOf(n) + textExt(n);
     // Lined up: every bar sits in a common column past the widest content and they move together.
     // Not lined up: each bar follows its own clade's labels (and the named clades inside it).
@@ -5817,6 +5935,15 @@ function renderOnce() {
       anL.push(`<path d="${d}" stroke="${o.bc}" stroke-width="${o.w}" fill="none" stroke-linecap="butt"/>`);
       const barHit = `<path class="hit" d="${d}" stroke-width="${f2(Math.max(10, o.w + 8))}" data-id="${n.id}" data-kind="bar"/>`;
       if (hideName) { barGeo.set(n.id, { d, w: o.w }); valHits.push(barHit); continue; }
+      const box = nameInside(n, S) && hlRect.get(n.id);
+      if (box) {   // at the top left of its highlight, as far in as set for it
+        const ix = insidePad(n) + Math.min(insideX(n), Math.max(0, box.x1 - box.x0 - 2 * insidePad(n) - o.tw)), iy = insidePad(n) + insideY(n), ti = `translate(${f2(box.x0 + ix)},${f2(box.y0 + iy)})`;   // nor out by the right
+        insideTW.set(n.id, o.tw);
+        anL.push(`<text transform="${ti}" text-anchor="start"${vAlign(n.cladeLabel, 'hanging')} ${sty}>${nameSvg(n.cladeLabel, !!o.it, false, !!o.bold)}</text>`);
+        barGeo.set(n.id, { d, w: o.w, t: ti, x: -2, y: -2, tw: o.tw + 4, h: o.fs * 1.3 });
+        valHits.push(barHit + `<rect class="hitlabel" transform="${ti}" x="-2" y="-2" width="${f2(o.tw + 4)}" height="${f2(o.fs * 1.3)}" data-id="${n.id}" data-kind="bar" data-inside="1"/>`);
+        continue;
+      }
       if (curved) {
         // one glyph at a time along the arc, so every program shows the same result
         const c = curved, deg = 180 / Math.PI, parts = [];
@@ -5834,7 +5961,7 @@ function renderOnce() {
         barGeo.set(n.id, { d, w: o.w, td, th: o.fs * 1.3 });
         valHits.push(barHit + `<path class="hit" d="${td}" stroke-width="${f2(o.fs * 1.3)}" data-id="${n.id}" data-kind="bar"/>`);
       } else {
-        anL.push(`<text transform="${t}" text-anchor="${anchor}"${vAlign(n.cladeLabel, 'central')} ${sty}>${nameSvg(n.cladeLabel, !!opts.get(n).it, false)}</text>`);
+        anL.push(`<text transform="${t}" text-anchor="${anchor}"${vAlign(n.cladeLabel, 'central')} ${sty}>${nameSvg(n.cladeLabel, !!opts.get(n).it, false, !!opts.get(n).bold)}</text>`);
         const rx = anchor === 'end' ? -o.tw - 2 : -2;
         barGeo.set(n.id, { d, w: o.w, t, x: rx, y: -o.fs * 0.65, tw: o.tw + 4, h: o.fs * 1.3 });
         valHits.push(barHit + `<rect class="hitlabel" transform="${t}" x="${f2(rx)}" y="${f2(-o.fs * 0.65)}" width="${f2(o.tw + 4)}" height="${f2(o.fs * 1.3)}" data-id="${n.id}" data-kind="bar"/>`);
@@ -5939,6 +6066,13 @@ function renderOnce() {
         }
       }
       if (S.axisGrid) for (const a of majors) bgL.push(`<line x1="${f2(X(a))}" y1="${f2(bgTop)}" x2="${f2(X(a))}" y2="${f2(bgBottom)}"${gridSty}/>`);   // the grid follows the main axis
+      // time highlights: in front of the rest of the axis, behind the tree; down to the axis and up to the highlights of the
+      // clades when asked (all of them at once)
+      const tTop = S.thlTop ? Math.min(bgTop, ...[...hlRect.values()].map(r => r.y0)) : bgTop, tBot = S.thlAxis ? Math.max(bgBottom, bottom + S.axisGap) : bgBottom;
+      for (const H of timeHls(S).reverse()) {   // the first of the list is drawn last, in front
+        if (H.kind === 'line') bgL.push(`<line x1="${f2(X(H.at))}" y1="${f2(tTop)}" x2="${f2(X(H.at))}" y2="${f2(tBot)}" stroke="${H.color}" stroke-width="${f2(H.w)}"${thlDash(H)} opacity="${f2(H.op)}"/>`);
+        else { const x0 = X(Math.max(H.from, H.to)), x1 = X(Math.min(H.from, H.to)); bgL.push(`<rect x="${f2(Math.min(x0, x1))}" y="${f2(tTop)}" width="${f2(Math.abs(x1 - x0))}" height="${f2(tBot - tTop)}"${fillA(H.color)}/>`); }
+      }
       // Each side (1 below the tree, -1 above it) keeps where its next element goes: the geologic scale, the main axis
       // and the second axis stack outwards from the tree on the side each one is set to.
       const xL = X(rootAge), xR = X(off), edge = { 1: bottom + S.axisGap, [-1]: top - S.axisGap }, used = { 1: false, [-1]: false };
@@ -6012,6 +6146,10 @@ function renderOnce() {
       const ringSty = S.axisGrid ? ` stroke="${S.axisGridColor}" stroke-width="${S.axisGridW}"${dashFor(S.axisGridStyle, S.axisGridW, S.axisGridDash, S.axisGridGap)}` : ` stroke="${col}" stroke-width="${S.axisLineW}"`;
       for (const a of minors) { const r = Rr(a); if (realR(r) > 0.5) bgL.push(`<path d="${arcPath(r, a0, Math.min(a1, a0 + 359.99))}" fill="none" stroke="${S.axisGridColor}" stroke-width="${f2(S.axisLineW * 0.5)}" opacity=".6"/>`); }
       for (const a of majors) { const r = Rr(a); if (realR(r) > 0.5) bgL.push(`<path d="${arcPath(r, a0, Math.min(a1, a0 + 359.99))}" fill="none"${ringSty} opacity=".8"/>`); }
+      for (const H of timeHls(S).reverse()) {   // time highlights: rings and bands, in front of the rest of the axis, behind the tree (the first of the list in front)
+        if (H.kind === 'line') { const r = Rr(H.at); if (realR(r) > 0.5) bgL.push(`<path d="${arcPath(r, a0, Math.min(a1, a0 + 359.99))}" fill="none" stroke="${H.color}" stroke-width="${f2(H.w)}"${thlDash(H)} opacity="${f2(H.op)}"/>`); }
+        else { const r0 = Rr(H.from), r1 = Rr(H.to); bgL.push(`<path d="${sector(Math.min(r0, r1), Math.max(r0, r1), a0, a1)}"${fillA(H.color)}/>`); }
+      }
       const slotA = span / N;
       const la = span >= 359 ? base + Math.round((((270 - base) % 360) + 360) % 360 / slotA) * slotA : base + span + (360 - span) / 2;
       const youngest = majors.length ? minOf(majors) : null;
@@ -6148,7 +6286,7 @@ function renderOnce() {
     let y = 0, w = 0;
     const title = lgText(b.key, 'title', b.title);
     legendAuto[b.key] = { title: b.title, entries: (b.entries || []).map(e => e.text), gradient: !!b.gradient };
-    if (title) { out.push(`<text x="0" y="0"${vAlign(title, 'hanging')} font-size="${f2(tfs)}"${tbold ? ' font-weight="bold"' : ''}${ff}>${nameSvg(title, false, false)}</text>`); w = Math.max(w, nameWidth(title, tfs, fam, false, tbold, false)); y += tfs * 1.25 + rg; }
+    if (title) { out.push(`<text x="0" y="0"${vAlign(title, 'hanging')} font-size="${f2(tfs)}"${tbold ? ' font-weight="bold"' : ''}${ff}>${nameSvg(title, false, false, tbold)}</text>`); w = Math.max(w, nameWidth(title, tfs, fam, false, tbold, false)); y += tfs * 1.25 + rg; }
     if (b.gradient) {
       const g = b.gradient, W = 140 * sc, H = 10 * sc, id = 'lgGrad_' + b.key;
       const stops = g.stops.map((c, i) => `<stop offset="${f2(i / (g.stops.length - 1))}" stop-color="${c}"/>`).join('');
@@ -6467,7 +6605,7 @@ svg.addEventListener('wheel', e => {
 }, { passive: false });
 
 // On a Mac, Control-click means right-click: keep it from also counting as a click
-svg.addEventListener('pointerdown', e => { if (e.ctrlKey && e.pointerType === 'mouse' && e.button === 0) e.stopImmediatePropagation(); }, true);
+svg.addEventListener('pointerdown', e => { if (e.ctrlKey && !e.shiftKey && e.pointerType === 'mouse' && e.button === 0) e.stopImmediatePropagation(); }, true);   // (with Shift it selects a run: Ctrl + Shift, or Cmd + Shift on a Mac)
 const ptrs = new Map(); let panMoved = false, downTarget = null, pinch = null, downPos = null, lpTimer = null, lpFired = false, lastCtx = 0;
 // Element under the pointer: node id and kind.
 const targetInfo = el => el && el.dataset && el.dataset.id ? { id: +el.dataset.id, kind: el.dataset.kind || 'node' } : null;
@@ -6505,7 +6643,7 @@ function endPtr(e) {
   ptrs.delete(e.pointerId); clearTimeout(lpTimer);
   if (ptrs.size < 2) pinch = null;
   if (!ptrs.size) $('stage').classList.remove('panning');
-  if (wasSingle && !panMoved && !lpFired && e.type === 'pointerup') clickOn(downTarget, e.clientX, e.clientY, e.shiftKey);
+  if (wasSingle && !panMoved && !lpFired && e.type === 'pointerup') clickOn(downTarget, e.clientX, e.clientY, e.shiftKey, e.ctrlKey || e.metaKey);
 }
 svg.addEventListener('pointerup', endPtr); svg.addEventListener('pointercancel', endPtr);
 svg.addEventListener('contextmenu', e => {
@@ -6517,7 +6655,7 @@ svg.addEventListener('contextmenu', e => {
 // Kind of element a click selects (in Clade mode, the whole clade).
 function kindFor(t) { return selMode === 'clade' && !VALUE_KINDS.has(t.kind) ? 'clade' : t.kind; }
 // Selects what was clicked (Shift adds to the selection).
-function clickOn(target, cx, cy, shift) {
+function clickOn(target, cx, cy, shift, ctrl) {
   const hc = target && target.closest ? target.closest('[data-heatcol]') : null;
   if (hc) { selHeat = hc.dataset.heatcol; selCat = selCell = null; sel.clear(); closePop(); render(); return; }
   const cc = target && target.closest ? target.closest('[data-catcol]') : null;
@@ -6526,11 +6664,122 @@ function clickOn(target, cx, cy, shift) {
   const t = targetInfo(target);
   if (!t) { if (!shift) { sel.clear(); closePop(); render(); } return; }
   const kind = kindFor(t), k = skey(t.id, kind);
+  // Ctrl + Shift: a run from the last element of the same kind selected: the tip names in between, as drawn, or every
+  // branch of the clade of the two, down from their most recent common ancestor
+  if (shift && ctrl && (kind === 'label' || kind === 'branch')) {
+    const last = [...sel.values()].reverse().find(v => v.kind === kind && nodeById.has(v.id)), a = last && nodeById.get(last.id), b = nodeById.get(t.id);
+    if (a && b && a !== b) {
+      if (kind === 'label') {
+        const tips = leaves(tree).filter(l => !hiddenByCollapse(l)), i = tips.indexOf(a), j = tips.indexOf(b);
+        if (i >= 0 && j >= 0) for (let q = Math.min(i, j); q <= Math.max(i, j); q++) sel.set(skey(tips[q].id, 'label'), { id: tips[q].id, kind: 'label' });
+      } else {
+        const up = new Set(); for (let x = a; x; x = x.parent) up.add(x);
+        let m = b; while (m && !up.has(m)) m = m.parent;
+        if (m) walkAll(m, x => { if (!hiddenByCollapse(x)) sel.set(skey(x.id, 'branch'), { id: x.id, kind: 'branch' }); });   // with the ancestor, whose branch holds the bar joining its children
+      }
+      closePop(); render(); return;
+    }
+  }
   if (shift && kind === 'clade') { toggleClade(t.id); closePop(); render(); return; }
   if (shift) { if (sel.has(k)) sel.delete(k); else sel.set(k, { id: t.id, kind }); }
   else selOne(t.id, kind);
   closePop(); render();
 }
+// Where each value of a node was drawn (its branch, alignment, margin and offset), to drag it; and the prefix of the keys
+// of its line to the node (support s, branch value l, node label n).
+const valFrame = new Map(), VAL_PREFIX = { support: 's', length: 'l', nlab: 'n' };
+// Whether a clade's name goes inside its highlight (rectangular trees, clades with a highlight and a name shown).
+const nameInside = (n, S = settings) => !!(n.cladeLabel && n.bg && S.layout === 'rect' && !(stv(n, 'barNH') ?? !S.barShowName) && (stv(n, 'barIn') ?? S.barPlace) === 'inside');
+const hlRect = new Map();   // node id -> its rectangular highlight, for a name inside it
+const insideTW = new Map(), opts0TW = n => insideTW.get(n.id) || 0;   // the width of a clade name drawn inside its highlight
+/* A name inside a highlight sits at its padding from the top left corner, plus where it was dragged to; the clade gets
+   as many empty rows above it as the name needs, with the padding below it too, so the highlight grows to hold it. */
+const insidePad = n => Math.max(0, +(stv(n, 'barPad') ?? 4) || 0), insideX = n => Math.max(0, +(stv(n, 'barIx') ?? 0) || 0), insideY = n => Math.max(0, +(stv(n, 'barIy') ?? 0) || 0);   // never out by the top or the left
+const insideRows = (n, S) => { const fs = +(stv(n, 'barFs') ?? S.barFontSize) || 12, sp = +S.spacing || 20; return Math.max(1, Math.ceil((2 * insidePad(n) + insideY(n) + fs * 1.2) / sp)); };
+/* A highlight that fades lies on the background, so in PDF it can fade into the colour of the background instead of into
+   transparency: it looks the same, and needs no soft mask, which Illustrator drops (it then shows the edges). Given only
+   when the background is a solid colour. */
+const fadeBgAttr = S => { const m = /^#[0-9a-f]{6}(ff)?$/i.exec(String(S.bg || '').trim()); return m ? ` data-fadebg="${String(S.bg).slice(0, 7)}"` : ''; };
+// Between a tip name and its second label, so the dagger of a fossil goes right after the name.
+const SECOND = '\u0001';
+const nameAndSecond = (txt, it, q, fw, dag) => { const i = String(txt).indexOf(SECOND); return i < 0 ? nameSvg(txt, it, q, fw) + (dag ? DAGGER : '') : nameSvg(txt.slice(0, i), it, q, fw) + (dag ? DAGGER : '') + nameSvg(txt.slice(i + 1), it, q, fw); };
+/* Light or dark: as the browser at first, then as chosen with the button next to the search box (remembered). The
+   canvas stays white either way. */
+const THEME_KEY = 'tree2go-theme';
+const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const syncThemeBtn = () => { const b = $('themeBtn'); if (!b) return; const dark = themeNow() === 'dark'; b.innerHTML = dark
+  ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+  : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  b.title = dark ? 'Switch to light mode' : 'Switch to dark mode'; b.setAttribute('aria-label', b.title); };
+try { const t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { }
+// Whether a node lies inside a collapsed clade (not drawn).
+const hiddenByCollapse = n => { for (let x = n.parent; x; x = x.parent) if (x.collapsed) return true; return false; };
+/* Dragging a value (support, branch value, node label) moves it by hand: the move is split into the part along its
+   branch (its margin) and the part across it (its offset), so the fields of its right-click menu show where it is now.
+   A centred value, which has no margin, is first set to the alignment that keeps it where it is. A click with no drag
+   still selects it. */
+svg.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+  const h = e.target.closest && e.target.closest('.hitlabel[data-kind="support"], .hitlabel[data-kind="length"], .hitlabel[data-kind="nlab"]'); if (!h) return;
+  const n = nodeById.get(+h.dataset.id), kind = h.dataset.kind, f = valFrame.get(skey(+h.dataset.id, kind)); if (!n || !f) return;
+  if (!sel.has(skey(n.id, kind))) return;   // selected first: a click selects it, then it can be dragged
+  if (isVertical(settings) && settings.vertText === 'horizontal' && settings.layout === 'rect') return;   // values beside a turned branch: by the menu
+  e.stopImmediatePropagation(); e.preventDefault();
+  const KK = { support: ['sa', 'sm', 'sdy'], length: ['la', 'lm', 'ldy'], nlab: ['na', 'nm', 'ndy'] }, K = KK[kind], p = VAL_PREFIX[kind];
+  const inv = content.getScreenCTM().inverse(), at = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(inv), p0 = at(e);
+  // every value selected moves with it, each by the same drag from its own place
+  const group = [...sel.values()].filter(v => KK[v.kind] && nodeById.has(v.id) && valFrame.has(skey(v.id, v.kind))).map(v => ({ n: nodeById.get(v.id), kind: v.kind, f: valFrame.get(skey(v.id, v.kind)), K: KK[v.kind], p: VAL_PREFIX[v.kind] }));
+  let moved = false, raf = 0, base = null;
+  const move = ev => {
+    if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 3) return;
+    if (!moved) {
+      moved = true; pushUndo(true);
+      for (const G of group) {
+        G.n.st = G.n.st || {};
+        let align = G.f.align, margin = G.f.margin;
+        if (align === 'center') { align = G.f.atNode ? 'right' : 'left'; margin = G.f.atNode ? -G.f.len / 2 : G.f.len / 2; G.n.st[G.K[0]] = align; }   // the same place, with a margin
+        G.base = { align, margin, dy: G.f.dy };
+        G.n.st[G.p + 'mv'] = true;
+      }
+    }
+    const q = at(ev), dX = q.x - p0.x, dY = q.y - p0.y;
+    for (const G of group) {
+      const r = rad(G.f.rot), along = dX * G.f.ux + dY * G.f.uy, across = -dX * Math.sin(r) + dY * Math.cos(r);
+      const sgn = G.f.atNode ? (G.base.align === 'right' ? 1 : -1) : (G.base.align === 'left' ? 1 : -1);
+      G.n.st[G.K[1]] = Math.round((G.base.margin + sgn * along) * 10) / 10;
+      G.n.st[G.K[2]] = Math.round((G.f.below ? G.base.dy + across : G.base.dy - across) * 10) / 10;
+    }
+    if (pop.classList.contains('on')) {   // its right-click menu, if open, shows the new place as it moves
+      const fld = k => pop.querySelector(`[data-k="${k}"]`); if (fld(K[1])) fld(K[1]).value = n.st[K[1]]; if (fld(K[2])) fld(K[2]).value = n.st[K[2]];
+      const al = pop.querySelector(`[data-ek="${K[0]}"]`); if (al && n.st[K[0]]) al.value = n.st[K[0]];
+    }
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
+  };
+  const up = ev => {
+    window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+    if (moved) { render(); persist(); } else clickOn(h, ev.clientX, ev.clientY, false, false);   // a click: it selects, as before
+  };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}, true);
+svg.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+  const h = e.target.closest && e.target.closest('.hitlabel[data-inside="1"]'); if (!h) return;
+  const n = nodeById.get(+h.dataset.id); if (!n || !sel.has(skey(n.id, 'bar'))) return;   // selected first, as the values
+  e.stopImmediatePropagation(); e.preventDefault();
+  const inv = content.getScreenCTM().inverse(), at = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(inv), p0 = at(e), x0 = insideX(n), y0 = insideY(n);
+  let moved = false, raf = 0;
+  const move = ev => {
+    if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 3) return;
+    if (!moved) { moved = true; pushUndo(true); n.st = n.st || {}; }
+    const q = at(ev);
+    const box = hlRect.get(n.id), room = box ? Math.max(0, box.x1 - box.x0 - 2 * insidePad(n) - (opts0TW(n) || 0)) : Infinity;   // as far as the highlight allows
+    n.st.barIx = clamp(Math.round((x0 + q.x - p0.x) * 10) / 10, 0, room); n.st.barIy = Math.max(0, Math.round((y0 + q.y - p0.y) * 10) / 10);
+    if (pop.classList.contains('on')) for (const k of ['barIx', 'barIy']) { const f = pop.querySelector(`[data-k="${k}"]`); if (f) f.value = n.st[k]; }
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
+  };
+  const up = ev => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); if (moved) { render(); persist(); } else clickOn(h, ev.clientX, ev.clientY, false, false); };
+  window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}, true);
 // Opens the right-click menu for the element under the pointer.
 function contextOn(target, cx, cy) {
   const t = targetInfo(target);
@@ -6618,9 +6867,9 @@ function swatches(key, pal, cur, dis) {
      dot      dot size, df fill, dc color, dbs / dbc / dbw / dbn border style, color, width and dashes, dto / dtc
      clade    bgOp opacity, bgS start, bgE end, bgG gradient, bgR corners, triH / triF height and fill when collapsed
      bar      barW, barC, barFs, barNH, barTM, barTA, barTD, barTO, barTC, barOff, barI, barB: clade name bars */
-const BR_KEYS = ['bc', 'bw', 'bs', 'bdl', 'bdg'], LEN_KEYS = ['lv', 'la', 'lm', 'ldy', 'ls', 'lcol'], TIP_KEYS = ['fs', 'it', 'fw', 'onq', 'dg', 'xb'],
-  DOT_KEYS = ['dot', 'dsh', 'df', 'dc', 'dbs', 'dbc', 'dbw', 'dbn'], SUP_KEYS = ['svm', 'sa', 'sm', 'sdy', 'ss', 'sc'], NLAB_KEYS = ['nlv', 'na', 'nm', 'ndy', 'ns', 'nc'], NBAR_KEYS = ['nbv', 'nbh', 'nbc', 'nbo', 'nbbc', 'nbbw'], CLADE_KEYS = ['bgOp', 'triF', 'triH', 'bgS', 'bgE', 'bgG', 'bgR'],
-  BAR_KEYS = ['barC', 'barTC', 'barOff', 'barTO', 'barW', 'barFs', 'barB', 'barI', 'barNH', 'barTM', 'barTA', 'barTD'], DATA_KEYS = ['dtc', 'dto'];
+const BR_KEYS = ['bc', 'bw', 'bs', 'bdl', 'bdg'], LEN_KEYS = ['lv', 'la', 'lm', 'ldy', 'ls', 'lcol', 'lmv', 'lTie', 'lLc', 'lLw', 'lLs', 'lLd', 'lLa', 'lLh', 'lLg'], TIP_KEYS = ['fs', 'it', 'fw', 'onq', 'dg', 'xb'],
+  DOT_KEYS = ['dot', 'dsh', 'df', 'dc', 'dbs', 'dbc', 'dbw', 'dbn'], SUP_KEYS = ['svm', 'sa', 'sm', 'sdy', 'ss', 'sc', 'smv', 'sTie', 'sLc', 'sLw', 'sLs', 'sLd', 'sLa', 'sLh', 'sLg'], NLAB_KEYS = ['nlv', 'na', 'nm', 'ndy', 'ns', 'nc', 'nmv', 'nTie', 'nLc', 'nLw', 'nLs', 'nLd', 'nLa', 'nLh', 'nLg'], NBAR_KEYS = ['nbv', 'nbh', 'nbc', 'nbo', 'nbbc', 'nbbw'], CLADE_KEYS = ['bgOp', 'triF', 'triH', 'bgS', 'bgE', 'bgG', 'bgR'],
+  BAR_KEYS = ['barC', 'barTC', 'barOff', 'barTO', 'barW', 'barFs', 'barB', 'barI', 'barNH', 'barTM', 'barTA', 'barTD', 'barIn', 'barIx', 'barIy', 'barPad'], DATA_KEYS = ['dtc', 'dto'];
 // Short name of a node for messages (its name, or its tips).
 const nodeLabel = n => (n.name && !(n.children.length && isSupport(n.name))) ? disp(nm(n)) : (n.parent ? 'internal node' : 'root');
 // First letter in upper case.
@@ -6768,7 +7017,7 @@ function copyStyleFor(e, n) {
   if (!same(nodes, 'node')) return { why: 'The nodes in this clade do not all look the same.' };
   if (!same(tips, 'label')) return { why: 'The tip labels in this clade do not all look the same.' };
   // the clade itself: its colour, its highlight and the look of its name bar (not the name)
-  const clade = { color: n.color ?? null, bg: n.bg ?? null, ...Object.fromEntries(['bgOp', 'bgS', 'bgE', 'bgG', 'bgR', 'triH', 'triF', ...BAR_KEYS].map(k => [k, stv(n, k)])) };
+  const clade = { color: n.color ?? null, bg: n.bg ?? null, ...Object.fromEntries(['bgOp', 'bgS', 'bgE', 'bgG', 'bgR', 'bgFi', 'bgBs', 'bgBc', 'bgBw', 'bgBp', 'triH', 'triF', ...BAR_KEYS].map(k => [k, stv(n, k)])) };
   return { clip: { kind: 'clade', clade, branch: br.length ? styleOf('branch', br[0]) : null, node: styleOf('node', nodes[0]), label: tips.length ? styleOf('label', tips[0]) : null } };
 }
 // Groups the selection by kind of element, to paste a style on each.
@@ -6906,7 +7155,7 @@ function openEdit(cx, cy, keep) {
     const cur = selVal(T[arr].length ? (stv(T[arr][0], k) ?? globalVal) : globalVal);
     return rs(k, arr) + `<select class="psel" data-ek="${k}" data-t="${arr}">${opts.map(([a, b]) => `<option value="${a}" ${a === cur ? 'selected' : ''}>${b}</option>`).join('')}</select>`;
   };
-  const EFF_GLOBAL = { fw: S.bold, onq: S.openNom, bgS: S.hlStart, bgE: S.hlEnd, bgG: S.hlGradient, barNH: !S.barShowName, barTM: S.barTextMode, barTA: S.barTextAlign, dg: daggerOn(S), xb: S.extinctBranch, bs: S.lineStyle, barB: S.barBold, barI: S.barItalic, it: S.italic, df: S.dotFill, dbs: S.dotBorderStyle, triF: S.triFill };
+  const EFF_GLOBAL = { fw: S.bold, onq: S.openNom, bgS: S.hlStart, bgE: S.hlEnd, bgG: S.hlGradient, bgFi: S.hlFill, bgBs: S.hlBorder, barNH: !S.barShowName, barTM: S.barTextMode, barTA: S.barTextAlign, dg: daggerOn(S), xb: S.extinctBranch, bs: S.lineStyle, barB: S.barBold, barI: S.barItalic, it: S.italic, df: S.dotFill, dbs: S.dotBorderStyle, triF: S.triFill };
 
   const parts = [];
   // ---- Clade and structure
@@ -6921,13 +7170,20 @@ function openEdit(cx, cy, keep) {
       ${single.bg ? `<div class="kv"><span>Starts at</span>${esel('bgS', 'roots', [['root', 'Root'], ['stem', 'Stem'], ['node', 'Node'], ['crown', 'Crown']], S.hlStart)}</div>
       <div class="kv"><span>Ends at</span>${esel('bgE', 'roots', [['tree', 'Tree edge'], ['labels', 'Labels']], S.hlEnd)}</div>
       <div class="kv"><span>Gradient</span>${esel('bgG', 'roots', [['none', 'None'], ['right', 'Fade out'], ['left', 'Fade in']], S.hlGradient)}</div>
+      <div class="kv"><span>Fill</span>${esel('bgFi', 'roots', [['1', 'Shown'], ['0', 'None']], S.hlFill)}</div>
+      <div class="kv"><span>Border</span>${esel('bgBs', 'roots', [['none', 'None'], ['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']], S.hlBorder)}</div>
+      ${(stv(single, 'bgBs') ?? S.hlBorder) !== 'none' ? `<div class="grp"><span>Border color</span>${sw('bgBc', 'roots', stv(single, 'bgBc') || (S.hlBorderColorBy === 'own' ? S.hlBorderColor : String(single.bg).slice(0, 7)))}</div>
+      <div class="kv"><span>Border width</span>${num('bgBw', 'roots', S.hlBorderWidth, 'px')}</div>
+      <div class="kv"><span>Border on the edge</span>${esel('bgBp', 'roots', [['inside', 'Inside'], ['center', 'Centred'], ['outside', 'Outside']], S.hlBorderPos)}</div>` : ''}
       ${isRectish(S) ? `<div class="kv"><span>Corner rounding</span>${num('bgR', 'roots', S.hlRadius, 'px')}</div>` : ''}` : ''}`;
     if (T.internalReal.length) h += `<div class="kv"><span>Height when collapsed</span>${num('triH', 'internalReal', S.triSlots, 'rows')}</div>`;
     if (T.internalReal.length) h += `<div class="kv"><span>Fill when collapsed</span>${esel('triF', 'internalReal', [['1', 'Filled'], ['0', 'Empty']], S.triFill)}</div>`;
     if (single && single.children.length) h += `<div class="grp"><span>Name when collapsed</span><div class="inline"><input type="text" id="pTriName" value="${esc(stv(single, 'tl') || '')}" placeholder="${esc(leafCount(single) + ' tips')}"><button class="btn small" data-a="triname">Apply</button></div></div>`;
     if (single) {
-      if (e0.kind !== 'clade') h += `<div class="grp"><span>${single.children.length ? 'Name or support' : 'Name'}</span><div class="inline"><input type="text" id="pName" value="${esc(single.children.length ? single.name : nm(single))}"><button class="btn small" data-a="rename">Apply</button></div></div>
-      ${single.parent && !isGraft(single) ? `<div class="grp"><span>Branch length</span><div class="inline"><input type="text" id="pLen" value="${single.len ?? ''}" inputmode="decimal" placeholder="none"><button class="btn small" data-a="setlen">Apply</button></div></div>` : ''}`;
+      if (e0.kind !== 'clade') h += `<div class="grp"><span>${single.children.length ? 'Name or support' : 'Name'}</span><div class="inline">${!single.children.length ? `<span class="fieldrst"><input type="text" id="pName" value="${esc(nm(single))}"><button type="button" class="rst${single.label != null ? '' : ' hide'}" data-a="resetname" title="Back to the name in the file" aria-label="Back to the name in the file">↶</button></span>` : `<input type="text" id="pName" value="${esc(single.name)}">`}<button class="btn small" data-a="rename">Apply</button></div></div>
+      ${single.parent && !isGraft(single) ? `<div class="grp"><span>Branch length</span><div class="inline"><span class="fieldrst"><input type="text" id="pLen" value="${single.len == null ? '' : +single.len.toPrecision(10)}" inputmode="decimal" placeholder="none"><button type="button" class="rst${single.len0 !== undefined ? '' : ' hide'}" data-a="resetlen" title="Back to the length in the file" aria-label="Back to the length in the file">↶</button></span><button class="btn small" data-a="setlen">Apply</button></div></div>
+      <label class="row check"><input type="checkbox" id="pCut" ${stv(single, 'cut') ? 'checked' : ''}><span style="font-size:13px">Show the branch as cut (—//—)</span></label>
+      ${stv(single, 'cut') ? '<span class="hint">The length of a cut branch no longer means anything: use it only for the look of the figure, for example to shorten a very long branch.</span>' : ''}` : ''}`;
       if (!isGraft(single)) h += `<div class="grp"><span>Clade name (side bar)</span><div class="inline"><input type="text" id="pClade" value="${esc(single.cladeLabel || '')}" placeholder="e.g. Primates"><button class="btn small" data-a="cladename">Apply</button></div></div>`;
       if (single.cladeLabel) h += `<span class="hint">Right-click the clade name bar to style it.</span>`;
     }
@@ -6992,6 +7248,14 @@ function openEdit(cx, cy, keep) {
       <div class="grp${hidden ? ' off' : ''}"><span>Position on branch</span>${seg('la', 'len', ALIGN_OPTS, hidden, S.lengthAlign)}</div>
       <div class="kv"><span>Margin from branch end</span>${num('lm', 'len', S.lengthMargin, 'px', hidden || center)}</div>
       <div class="kv"><span>Vertical offset</span>${num('ldy', 'len', S.lengthDy, 'px', hidden)}</div>
+      <div class="kv"><span>Tie to its node with a line</span>${esel('lTie', 'len', [['1', 'Yes'], ['0', 'No']], true)}</div>
+      <div class="grp"><span>Line color</span>${sw('lLc', 'len', (T['len'][0] && stv(T['len'][0], 'lLc')) || '#6b6b6b')}</div>
+      <div class="kv"><span>Line width</span>${num('lLw', 'len', 0.8, 'px')}</div>
+      <div class="kv"><span>Line style</span>${esel('lLs', 'len', [['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']], 'solid')}</div>
+      <div class="kv"><span>Dot at the node</span>${esel('lLd', 'len', [['0', 'No'], ['1', 'Yes']], false)}</div>
+      <div class="kv"><span>Arrows</span>${esel('lLa', 'len', [['none', 'None'], ['node', 'To the node'], ['value', 'To the value'], ['both', 'Both ends']], 'none')}</div>
+      <div class="kv"><span>Arrowhead size</span>${num('lLh', 'len', 'Auto', 'px')}</div>
+      <div class="kv"><span>Space from the value</span>${num('lLg', 'len', 2, 'px')}</div>
       <div class="kv"><span>Text size</span>${num('ls', 'len', S.lengthSize, 'px', hidden)}</div>
       <div class="grp${hidden ? ' off' : ''}"><span>Color</span>${sw('lcol', 'len', g('len', 'lcol'), PALETTE, hidden)}</div></div>`);
   }
@@ -7047,7 +7311,15 @@ function openEdit(cx, cy, keep) {
       <div class="grp${notText ? ' off' : ''}"><span>Position</span>${seg('sa', 'sup', SIDE_OPTS, notText, S.supportAlign)}</div>
       <div class="kv"><span>Distance from the node</span>${num('sm', 'sup', S.supportMargin, 'px', notText)}</div>
       <div class="kv"><span>Vertical offset</span>${num('sdy', 'sup', S.supportDy, 'px', notText)}</div>
-      <div class="kv"><span>Size</span>${num('ss', 'sup', S.supportSize, 'px', hidden)}</div>
+      <div class="kv"><span>Tie to its node with a line</span>${esel('sTie', 'sup', [['1', 'Yes'], ['0', 'No']], true)}</div>
+      <div class="grp"><span>Line color</span>${sw('sLc', 'sup', (T['sup'][0] && stv(T['sup'][0], 'sLc')) || '#6b6b6b')}</div>
+      <div class="kv"><span>Line width</span>${num('sLw', 'sup', 0.8, 'px')}</div>
+      <div class="kv"><span>Line style</span>${esel('sLs', 'sup', [['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']], 'solid')}</div>
+      <div class="kv"><span>Dot at the node</span>${esel('sLd', 'sup', [['0', 'No'], ['1', 'Yes']], false)}</div>
+      <div class="kv"><span>Arrows</span>${esel('sLa', 'sup', [['none', 'None'], ['node', 'To the node'], ['value', 'To the value'], ['both', 'Both ends']], 'none')}</div>
+      <div class="kv"><span>Arrowhead size</span>${num('sLh', 'sup', 'Auto', 'px')}</div>
+      <div class="kv"><span>Space from the value</span>${num('sLg', 'sup', 2, 'px')}</div>
+      <div class="kv"><span>Text size</span>${num('ss', 'sup', S.supportSize, 'px', hidden)}</div>
       <div class="grp${hidden ? ' off' : ''}"><span>Color</span>${sw('sc', 'sup', g('sup', 'sc'), PALETTE, hidden)}</div></div>`);
   }
   // ---- Node bars
@@ -7070,6 +7342,14 @@ function openEdit(cx, cy, keep) {
       <div class="grp${hidden ? ' off' : ''}"><span>Position</span>${seg('na', 'nlab', SIDE_OPTS, hidden, S.ancLabelAlign)}</div>
       <div class="kv"><span>Distance from the node</span>${num('nm', 'nlab', S.ancLabelMargin, 'px', hidden)}</div>
       <div class="kv"><span>Vertical offset</span>${num('ndy', 'nlab', S.ancLabelDy, 'px', hidden)}</div>
+      <div class="kv"><span>Tie to its node with a line</span>${esel('nTie', 'nlab', [['1', 'Yes'], ['0', 'No']], true)}</div>
+      <div class="grp"><span>Line color</span>${sw('nLc', 'nlab', (T['nlab'][0] && stv(T['nlab'][0], 'nLc')) || '#6b6b6b')}</div>
+      <div class="kv"><span>Line width</span>${num('nLw', 'nlab', 0.8, 'px')}</div>
+      <div class="kv"><span>Line style</span>${esel('nLs', 'nlab', [['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']], 'solid')}</div>
+      <div class="kv"><span>Dot at the node</span>${esel('nLd', 'nlab', [['0', 'No'], ['1', 'Yes']], false)}</div>
+      <div class="kv"><span>Arrows</span>${esel('nLa', 'nlab', [['none', 'None'], ['node', 'To the node'], ['value', 'To the value'], ['both', 'Both ends']], 'none')}</div>
+      <div class="kv"><span>Arrowhead size</span>${num('nLh', 'nlab', 'Auto', 'px')}</div>
+      <div class="kv"><span>Space from the value</span>${num('nLg', 'nlab', 2, 'px')}</div>
       <div class="kv"><span>Text size</span>${num('ns', 'nlab', S.ancLabelSize, 'px', hidden)}</div>
       <div class="grp${hidden ? ' off' : ''}"><span>Color</span>${sw('nc', 'nlab', g('nlab', 'nc'), PALETTE, hidden)}</div></div>`);
   }
@@ -7086,19 +7366,25 @@ function openEdit(cx, cy, keep) {
     parts.push(`<div class="part"><b>${T.bar.length === 1 ? 'Clade name bar' : 'Clade name bars'}</b>
       ${T.bar.length === 1 ? `<div class="grp"><span>Name</span><div class="inline"><input type="text" id="pBarName" value="${esc(b1.cladeLabel || '')}"><button class="btn small" data-a="barname">Apply</button></div></div>` : ''}
       <div class="kv"><span>Show name</span>${esel('barNH', 'bar', [['0', 'Shown'], ['1', 'Hidden']], !S.barShowName)}</div>
+      ${S.layout === 'rect' ? `<div class="kv${T.bar.every(x => x.bg) ? '' : ' off'}"><span>Where the name goes</span>${esel('barIn', 'bar', [['bar', 'Next to the bar'], ['inside', 'Inside the highlight']], S.barPlace)}</div>` : ''}
+      ${T.bar.length === 1 && nameInside(b1, S) ? `<div class="kv"><span>Distance from the left</span>${num('barIx', 'bar', 0, 'px')}</div>
+      <div class="kv"><span>Distance from the top</span>${num('barIy', 'bar', 0, 'px')}</div>
+      <div class="kv"><span>Padding</span>${num('barPad', 'bar', 4, 'px')}</div>
+      <span class="hint">Drag the name to move it: the highlight grows to hold it, keeping the padding around it.</span>` : ''}
       ${(() => {
         const circNow = isCirc(S);
         const curvedAll = circNow && T.bar.every(n => (stv(n, 'barTM') ?? S.barTextMode) === 'curved');
         const rg = barRange.get(T.bar[0].id) || [0, 0];
-        return `${circNow ? '' : '<span class="hint">The options below apply on circular and fan trees.</span>'}
-        <div class="kv keep${circNow ? '' : ' off'}"><span>Name on the circle</span>${esel('barTM', 'bar', [['radial', 'Radial'], ['curved', 'Curved']], S.barTextMode)}</div>
+        if (!circNow) return '';   // only on circular and fan trees
+        return `
+        <div class="kv keep"><span>Name on the circle</span>${esel('barTM', 'bar', [['radial', 'Radial'], ['curved', 'Curved']], S.barTextMode)}</div>
         <div class="kv keep${curvedAll ? '' : ' off'}"><span>Position along the arc</span>${esel('barTA', 'bar', [['start', 'Start'], ['center', 'Center'], ['end', 'End']], S.barTextAlign)}</div>
         ${slider('barTD', 'bar', 'Move along the arc', 0, Math.floor(rg[0]), Math.ceil(rg[1]), 'px', !curvedAll || rg[0] === rg[1])}`;
       })()}
       <div class="grp"><span>Bar color</span>${sw('barC', 'bar', g('bar', 'barC'))}</div>
       <div class="grp"><span>Text color</span>${sw('barTC', 'bar', g('bar', 'barTC'))}</div>
       ${slider('barOff', 'bar', 'Bar distance from labels', S.barGap, maxOf(T.bar.map(n => barLo.get(n.id) ?? -400)), 200)}
-      ${slider('barTO', 'bar', 'Text distance from bar', S.barTextGap, 0, 60)}
+      ${T.bar.every(x => nameInside(x, S)) ? '' : slider('barTO', 'bar', 'Text distance from bar', S.barTextGap, 0, 60)}
       <div class="kv"><span>Bar width</span>${num('barW', 'bar', S.barWidth, 'px')}</div>
       <div class="kv"><span>Text size</span>${num('barFs', 'bar', S.barFontSize, 'px')}</div>
       <div class="kv"><span>Font weight</span>${esel('barB', 'bar', [['1', 'Bold'], ['0', 'Regular']], S.barBold)}</div>
@@ -7130,7 +7416,7 @@ function openEdit(cx, cy, keep) {
   const keepScroll = keep ? pop.scrollTop : 0;
   pop.innerHTML = `
     <button class="close" aria-label="Close">×</button>
-    <div class="dragh" title="Drag to move"><h3>${esc(title)}</h3><div class="meta">${esc(meta)}</div></div>
+    <div class="dragh" title="Drag to move"><h3>${markHtml(title)}</h3><div class="meta">${esc(meta)}</div></div>
     ${orderParts(parts).join('')}
     <div class="part"><div class="btns">${acts.join('')}<button class="btn small danger" data-a="reset" title="Return the selection to the panel settings">Reset style</button></div>${actHint}</div>`;
   pop.classList.add('on'); placePop(cx, cy, keep); pop.scrollTop = keepScroll;
@@ -7189,6 +7475,7 @@ function openEdit(cx, cy, keep) {
     apply([gSel], x => { x[k] = v === '' ? null : +v; });
   }));
   const enter = (s, a) => { const el = pop.querySelector(s); if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') act(a); }); };
+  { const cb = pop.querySelector('#pCut'); if (cb) cb.onchange = () => apply([single], x => { x.st = x.st || {}; if (cb.checked) x.st.cut = true; else delete x.st.cut; }); }   // a branch shown as cut
   enter('#pName', 'rename'); enter('#pLen', 'setlen'); enter('#pClade', 'cladename'); enter('#pBarName', 'barname');
   pop.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a));
   function act(a) {
@@ -7203,7 +7490,9 @@ function openEdit(cx, cy, keep) {
     else if (a === 'ladder') apply(T.internal, x => ladderize(x, false));
     else if (a === 'expandSub') apply(T.internal, x => walkAll(x, y => { y.collapsed = false; }));
     else if (a === 'rename') { const nv = pop.querySelector('#pName').value.trim(); apply([n], x => { const v = nv; if (x.children.length) x.name = v; else x.label = v && v !== x.name ? v : null; }); if (!n.children.length) eggName(nv); }   // a tip keeps its original name as the key of its data
-    else if (a === 'setlen') { const v = pop.querySelector('#pLen').value.trim(); if (v !== '' && isNaN(parseFloat(v))) { toast('Enter a number, or leave it empty'); return; } apply([n], x => { x.len = v === '' ? null : parseFloat(v); }); }
+    else if (a === 'setlen') { const v = pop.querySelector('#pLen').value.trim(); if (v !== '' && isNaN(parseFloat(v))) { toast('Enter a number, or leave it empty'); return; } apply([n], x => { if (x.len0 === undefined) x.len0 = x.len ?? null; x.len = v === '' ? null : parseFloat(v); }); }   // the length of the file is kept, to go back to it
+    else if (a === 'resetlen') apply([n], x => { if (x.len0 !== undefined) { x.len = x.len0; delete x.len0; } });
+    else if (a === 'resetname') apply([n], x => { x.label = null; });
     else if (a === 'cladename') apply([n], x => { x.cladeLabel = pop.querySelector('#pClade').value.trim() || null; });
     else if (a === 'addfossil') {
       const age = pop.querySelector('#fNewAge').value.trim(), bud = pop.querySelector('#fNewBud').value.trim();
@@ -7442,6 +7731,9 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
      4. the objects (catalog, pages, contents, fonts, states, images) and the cross-reference table are written. */
   // svgStr can be one SVG, or a list of { svg, ptW } for a document with several pages
   const pageList = Array.isArray(svgStr) ? svgStr : [{ svg: svgStr, ptW }];
+  const shadings = [];   // the gradients drawn as shadings, written with the resources at the end
+  let ctm = [1, 0, 0, 1, 0, 0];   // the transform from the drawing to the page, kept as the elements nest
+  const mulM = (m, t) => [m[0] * t[0] + m[1] * t[2], m[0] * t[1] + m[1] * t[3], m[2] * t[0] + m[3] * t[2], m[2] * t[1] + m[3] * t[3], m[4] * t[0] + m[5] * t[2] + t[4], m[4] * t[1] + m[5] * t[3] + t[5]];
   const usedImgs = new Set();
   const N = v => { const r = Math.round(v * 1000) / 1000; return Object.is(r, -0) ? '0' : String(r); };
   let doc, root, vx, vy, vw, vh, k, Wp, Hp, out;
@@ -7452,6 +7744,7 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
     const longest = Math.max(vw, vh) * k; if (longest > 14400) k *= 14400 / longest;   // Acrobat cuts pages over 200 inches: scaled to fit, still vector
     Wp = vw * k; Hp = vh * k;
     out = [`${N(k)} 0 0 ${N(-k)} ${N(-vx * k)} ${N((vy + vh) * k)} cm`];
+    ctm = [k, 0, 0, -k, -vx * k, (vy + vh) * k];
   };
   const fonts = new Map(), gstates = new Map();
   const NAMED = { white: '#ffffff', black: '#000000' };
@@ -7565,6 +7858,25 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
     }
     return ops.join('\n');
   }
+  /* A gradient fill as a real PDF shading (axial, or radial for the rings of circular trees), clipped to its shape, so
+     programs such as Illustrator read one shape with a gradient, not many strips. When its opacity changes along it (a
+     highlight that fades), a soft mask made of the same gradient in grey gives it that opacity, as Illustrator itself
+     writes it. */
+  function shadeFill(g, geom, st, coords, radial) {
+    if (!g || !g.stops.length) return false;
+    if (g.fadeBg && g.stops.some(x => x.a < 0.999)) {   // fading into the background colour: opaque stops, no soft mask
+      const B = hexRgb(g.fadeBg), mixC = (c, a) => '#' + hexRgb(c).map((v, j) => Math.round(B[j] + (v - B[j]) * a).toString(16).padStart(2, '0')).join('');
+      g = { ...g, stops: g.stops.map(x => ({ ...x, c: mixC(x.c, x.a), a: 1 })) };
+    }
+    const fa = st.fo * st.op, al = g.stops.map(x => x.a), varying = al.some(a => Math.abs(a - al[0]) > 1e-3);
+    const sh = { name: 'Sh' + shadings.length, pat: 'P' + shadings.length, coords, radial, stops: g.stops, varying, ca: fa, ctm: ctm.slice() };
+    shadings.push(sh);
+    out.push('q');
+    if (varying) { sh.gsName = 'GSm' + (shadings.length - 1); out.push(`/${sh.gsName} gs`); }
+    else out.push(`/${gsName(fa * al[0], 1)} gs`);
+    out.push(`/Pattern cs /${sh.pat} scn`, geom, 'f', 'Q');   // the shape filled with the gradient
+    return true;
+  }
   function paint(st, geom) {
     const f = col(st.fill), s = col(st.stroke), fa = st.fo * st.op, sa = st.so * st.op;
     const doF = !!f && fa > 0, doS = !!s && sa > 0 && st.sw > 0;
@@ -7608,7 +7920,8 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
     const stops = [...g.querySelectorAll('stop')].map(x => ({ o: parseFloat(x.getAttribute('offset')) || 0, a: parseFloat(x.getAttribute('stop-opacity') ?? 1), c: x.getAttribute('stop-color') })).sort((p, q) => p.o - q.o);
     const frac = v => v == null ? null : /%$/.test(v) ? parseFloat(v) / 100 : parseFloat(v);
     for (const st of stops) { if (st.o > 1) st.o /= 100; }
-    grads.set(g.id, { radial: g.tagName.toLowerCase() === 'radialgradient', user: g.getAttribute('gradientUnits') === 'userSpaceOnUse', x1: frac(g.getAttribute('x1')) ?? 0, x2: frac(g.getAttribute('x2')) ?? 1, r: frac(g.getAttribute('r')) ?? 1, stops, color: stops.length ? stops[0].c : '#000' });
+    const fadeBg = g.getAttribute('data-fadebg');
+    grads.set(g.id, { fadeBg, radial: g.tagName.toLowerCase() === 'radialgradient', user: g.getAttribute('gradientUnits') === 'userSpaceOnUse', x1: frac(g.getAttribute('x1')) ?? 0, x2: frac(g.getAttribute('x2')) ?? 1, r: frac(g.getAttribute('r')) ?? 1, stops, color: stops.length ? stops[0].c : '#000' });
   } };
   const gradOf = f => { const m = /^url\(#([^)]+)\)/.exec(f || ''); return m ? grads.get(m[1]) : null; };
   // colour along the gradient, mixing the two nearest stops
@@ -7631,7 +7944,8 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
     const tag = el.tagName.toLowerCase();
     if (['defs', 'title', 'desc', 'style', 'metadata'].includes(tag)) return;
     const s = inherit(st, el), tf = el.getAttribute('transform');
-    if (tf) out.push('q', ...tfOps(tf));
+    const ctm0 = ctm;
+    if (tf) { const ops = tfOps(tf); out.push('q', ...ops); for (const o of ops) ctm = mulM(o.split(' ').slice(0, 6).map(Number), ctm); }
     const a = n => parseFloat(el.getAttribute(n) || 0);
     if (tag === 'g' || tag === 'svg') {
       const cp = /^url\(#([^)]+)\)/.exec(el.getAttribute('clip-path') || ''), cr = cp && doc.getElementById(cp[1]) && doc.getElementById(cp[1]).querySelector('rect, ellipse, circle');
@@ -7653,23 +7967,20 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
     else if (tag === 'path') {
       const d = el.getAttribute('d'), g = gradOf(s.fill), sec = el.getAttribute('data-sec');
       if (g && sec) {
-        const [r0, r1, a0, a1] = sec.split(' ').map(parseFloat), n = 48, dr = (r1 - r0) / n;
-        for (let i = 0; i < n; i++) { const ri = r0 + dr * i, t = (ri + dr / 2) / g.r; paint({ ...s, fill: colorAt(g, t), stroke: 'none', fo: s.fo * opAt(g, t) }, pathOps(sector(ri, ri + dr, a0, a1))); }
-        if (s.stroke && s.stroke !== 'none') paint({ ...s, fill: 'none' }, pathOps(sector(r0, r1, a0, a1)));
+        const [r0, r1, a0, a1] = sec.split(' ').map(parseFloat), ring = pathOps(sector(r0, r1, a0, a1));
+        shadeFill(g, ring, s, [0, 0, 0, 0, 0, g.r], true);   // centred on the root, from 0 to the radius of the gradient
+        if (s.stroke && s.stroke !== 'none') paint({ ...s, fill: 'none' }, ring);
       } else if (d) paint(g ? { ...s, fill: g.color, fo: s.fo * 0.5 } : s, pathOps(d));
     }
     else if (tag === 'rect') {
       const w = a('width'), h = a('height'), g = gradOf(s.fill);
       if (w > 0 && h > 0 && g) {
-        // thin strips, each with the colour and opacity of the gradient at its middle; the outline is drawn once afterwards
-        const n = Math.max(64, Math.min(400, Math.round(w * 2))), x = a('x'), y = a('y'), dw = w / n;
-        for (let i = 0; i < n; i++) {
-          const xi = x + dw * i, xc = xi + dw / 2;
-          const t = g.radial ? 0.5 : g.user ? (xc - g.x1) / ((g.x2 - g.x1) || 1) : ((xc - x) / w - g.x1) / ((g.x2 - g.x1) || 1);
-          const op = opAt(g, t), solid = op >= 0.999 && s.fo >= 0.999 && s.op >= 0.999;
-          paint({ ...s, fill: colorAt(g, t), stroke: 'none', fo: s.fo * op }, `${N(xi)} ${N(y)} ${N(dw + (solid && i < n - 1 ? dw * 0.6 : 0))} ${N(h)} re`);
-        }
-        if (s.stroke && s.stroke !== 'none') paint({ ...s, fill: 'none' }, `${N(x)} ${N(y)} ${N(w)} ${N(h)} re`);
+        // one shading across the rectangle (in its own units when the gradient is set by its box); the outline afterwards
+        const x = a('x'), y = a('y'), box = `${N(x)} ${N(y)} ${N(w)} ${N(h)} re`;
+        const x1 = g.user ? g.x1 : x + g.x1 * w, x2 = g.user ? g.x2 : x + g.x2 * w;
+        if (g.radial) paint({ ...s, fill: colorAt(g, 0.5), stroke: 'none', fo: s.fo * opAt(g, 0.5) }, box);
+        else shadeFill(g, box, s, [x1, y, x2, y], false);
+        if (s.stroke && s.stroke !== 'none') paint({ ...s, fill: 'none' }, box);
       } else if (w > 0 && h > 0) paint(s, `${N(a('x'))} ${N(a('y'))} ${N(w)} ${N(h)} re`);
     }
     else if (tag === 'circle') {
@@ -7687,6 +7998,7 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
       if (d) { const w = a('width'), h = a('height'); usedImgs.add(href); out.push('q', `/${gsName(s.op, s.op)} gs`, `${N(w)} 0 0 ${N(-h)} ${N(a('x'))} ${N(a('y') + h)} cm`, `/${d.name} Do`, 'Q'); }
     }
     if (tf) out.push('Q');
+    ctm = ctm0;
   }
   const done = [];
   for (const pg of pageList) {
@@ -7703,7 +8015,22 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
   const imgObjs = []; let nextNum = base + fontObjs.length + gsObjs.length;
   for (const href of usedImgs) { const d = imgData.get(href); const imNum = nextNum++; const smNum = d.alpha ? nextNum++ : null; imgObjs.push({ d, imNum, smNum }); }
   const xobj = imgObjs.length ? ` /XObject << ${imgObjs.map(o => `/${o.d.name} ${o.imNum} 0 R`).join(' ')} >>` : '';
-  const resources = `/Resources << /Font << ${fontObjs.map(o => `/${o.res} ${o.num} 0 R`).join(' ')} >> /ExtGState << ${gsObjs.map(o => `/${o.res} ${o.num} 0 R`).join(' ')} >>${xobj} >>`;
+  // a gradient as a function of its stops: one segment between two stops, or several joined (stitching)
+  const rgbOf = c => hexRgb(c).map(v => N(v / 255)).join(' ');
+  const fnOf = (stops, val) => {
+    let st = stops.map(x => ({ o: Math.max(0, Math.min(1, x.o)), v: val(x) }));
+    if (st[0].o > 0) st.unshift({ o: 0, v: st[0].v }); if (st[st.length - 1].o < 1) st.push({ o: 1, v: st[st.length - 1].v });
+    const seg = (A, B) => `<< /FunctionType 2 /Domain [0 1] /C0 [${A}] /C1 [${B}] /N 1 >>`;
+    // (always stitched, also with two colors: Illustrator reads a gradient only in this form)
+    const fns = [], bounds = []; for (let i = 0; i < st.length - 1; i++) { fns.push(seg(st[i].v, st[i + 1].v)); if (i > 0) bounds.push(Math.min(0.9999, Math.max(1e-4, st[i].o + i * 1e-6))); }
+    return `<< /FunctionType 3 /Domain [0 1] /Functions [${fns.join(' ')}] /Bounds [${bounds.map(N).join(' ')}] /Encode [${fns.map(() => '0 1').join(' ')}] >>`;
+  };
+  const shDict = (sh, gray) => `<< /ShadingType ${sh.radial ? 3 : 2} /ColorSpace /Device${gray ? 'Gray' : 'RGB'} /Coords [${sh.coords.map(N).join(' ')}] /Function ${gray ? fnOf(sh.stops, x => N(x.a)) : fnOf(sh.stops, x => rgbOf(x.c))} /Extend [true true] >>`;
+  const smObjs = shadings.filter(sh => sh.varying).map(sh => ({ sh, num: nextNum++ }));
+  // each gradient as a pattern placed with the transform of its shape (a pattern lives in the space of the page)
+  const shRes = shadings.length ? ` /Pattern << ${shadings.map(sh => `/${sh.pat} << /PatternType 2 /Shading ${shDict(sh, false)} /Matrix [${sh.ctm.map(N).join(' ')}] >>`).join(' ')} >>` : '';
+  const smGs = smObjs.map(o => `/${o.sh.gsName} << /Type /ExtGState /ca ${N(o.sh.ca)} /CA 1 /SMask << /Type /Mask /S /Luminosity /G ${o.num} 0 R >> >>`).join(' ');
+  const resources = `/Resources << /Font << ${fontObjs.map(o => `/${o.res} ${o.num} 0 R`).join(' ')} >> /ExtGState << ${gsObjs.map(o => `/${o.res} ${o.num} 0 R`).join(' ')} ${smGs} >>${xobj}${shRes} >>`;
   const deflate = async str => {   // Flate (zlib), built into the browser: about a quarter of the size
     if (typeof CompressionStream === 'undefined') return null;
     try { const u8 = new Uint8Array(str.length); for (let i = 0; i < str.length; i++) u8[i] = str.charCodeAt(i) & 0xFF;
@@ -7720,6 +8047,8 @@ async function svgToPdf(svgStr, ptW, imgData) {   // async: the contents of each
     objs.push(`<< /Type /XObject /Subtype /Image /Width ${d.W} /Height ${d.H} /ColorSpace /DeviceRGB /BitsPerComponent 8${px.filter ? ' /Filter ' + px.filter : ''}${o.smNum ? ` /SMask ${o.smNum} 0 R` : ''} /Length ${px.data.length} >>\nstream\n${bytesToStr(px.data)}\nendstream`);
     if (o.smNum) objs.push(`<< /Type /XObject /Subtype /Image /Width ${d.W} /Height ${d.H} /ColorSpace /DeviceGray /BitsPerComponent 8${al.filter ? ' /Filter ' + al.filter : ''} /Length ${al.data.length} >>\nstream\n${bytesToStr(al.data)}\nendstream`);
   }
+  // the soft masks of the gradients that fade: a form that paints the opacity of the gradient in grey
+  for (const o of smObjs) objs.push(`<< /Type /XObject /Subtype /Form /BBox [-100000 -100000 100000 100000] /Group << /S /Transparency /CS /DeviceGray >> /Resources << /Shading << /G0 ${shDict(o.sh, true)} >> >> /Length 6 >>\nstream\n/G0 sh\nendstream`);
   let pdf = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'; const offs = [];
   objs.forEach((b, i) => { offs.push(pdf.length); pdf += `${i + 1} 0 obj\n${b}\nendobj\n`; });
   const xref = pdf.length;
@@ -8775,11 +9104,19 @@ svg.addEventListener('contextmenu', e => {
   e.preventDefault(); e.stopImmediatePropagation(); sel.clear(); selImg = null; selHeat = h.dataset.heatcol; selCat = selCell = null; render();
   openHeatPop(h.dataset.heatcol, e.clientX, e.clientY);
 }, true);
+svg.addEventListener('dblclick', e => {   // the title of a category column, as those of the heatmap
+  const at = document.elementFromPoint(e.clientX, e.clientY), h = at && at.closest && at.closest('[data-catcol][data-up="title"]'); if (!h) return;
+  e.preventDefault(); e.stopImmediatePropagation(); closePop();
+  const name = h.dataset.catcol, cp0 = catPlot(settings), c = cp0 && cp0.cols.find(x => x.name === name); if (!c) return;
+  const M = h.getScreenCTM(), sc = Math.hypot(M.a, M.b), ang = Math.atan2(M.b, M.a) * 180 / Math.PI, w = +h.getAttribute('width') * sc;
+  inlineEditText(h, c.label, v => { if (tree) pushUndo(true); catStyleSet(name, st => { st.name = v && v !== name ? v : null; }); render(); persist(); refreshAttach(); },
+    { x: M.e, y: M.f, fs: (settings.catTitleSize || 10) * sc, ang, w, mid: false }, true);
+}, true);
 svg.addEventListener('dblclick', e => {
   const at = document.elementFromPoint(e.clientX, e.clientY), h = at && at.closest && at.closest('[data-heatcol]'); if (!h) return;
   e.preventDefault(); e.stopImmediatePropagation(); closePop();
   const c = h.dataset.heatcol, M = h.getScreenCTM(), sc = Math.hypot(M.a, M.b), ang = Math.atan2(M.b, M.a) * 180 / Math.PI, w = +h.getAttribute('width') * sc;
-  inlineEditText(h, heatName(settings, c), v => setHeatName(c, v), { x: M.e, y: M.f, fs: (settings.heatTitleSize || 10) * sc, ang, w, mid: Math.abs(ang) < 0.5 });
+  inlineEditText(h, heatName(settings, c), v => setHeatName(c, v), { x: M.e, y: M.f, fs: (settings.heatTitleSize || 10) * sc, ang, w, mid: Math.abs(ang) < 0.5 }, true);
 }, true);
 svg.addEventListener('contextmenu', e => {
   const t = e.target.closest && e.target.closest('[data-catcol]'); if (!t) return;
@@ -9407,6 +9744,7 @@ function ctlRows(spec, get) {
     const rs = `<button type="button" class="rst${own ? '' : ' hide'}" data-crs="${o.k}" title="Use the panel setting" aria-label="Use the panel setting">↶</button>`;
     if (o.type === 'color') return `<div class="kv"><span>${o.label}</span>${rs}<input type="color" data-ck="${o.k}" ${colorAttrs(v)} aria-label="${o.label}"></div>`;
     if (o.type === 'sel') return `<div class="kv"><span>${o.label}</span>${rs}<select class="psel" data-ck="${o.k}" aria-label="${o.label}">${o.opts.map(([a, b]) => `<option value="${a}" ${String(a) === String(v) ? 'selected' : ''}>${b}</option>`).join('')}</select></div>`;
+    if (o.type === 'text') return `<div class="kv"><span>${o.label}</span>${rs}<input type="text" class="lgtext" data-ck="${o.k}" value="${esc(v ?? '')}" placeholder="${o.ph || ''}" aria-label="${o.label}"></div>`;
     if (o.type === 'numb') return `<div class="kv"><span>${o.label}</span>${rs}<span class="numwrap"><input class="num boxed" type="number" step="any" data-ck="${o.k}" value="${v ?? ''}" placeholder="${o.ph || ''}" aria-label="${o.label}"><span>${o.unit || ''}</span></span></div>`;
     return `<div class="kv"><span>${o.label}</span>${rs}<span class="numwrap"><input class="num boxed" type="number" step="any" data-ck="${o.k}" value="${v}" aria-label="${o.label}"><span>${o.unit || ''}</span></span></div>`;
   }).join('');
@@ -9421,6 +9759,7 @@ function wireCtl(spec, set) {
       if (t === 'color') v = colorVal(el);
       else if (t === 'sel') { v = el.value; if (v === 'true' || v === 'false') v = v === 'true'; else if (v !== '' && !isNaN(+v) && /^-?[\d.]+$/.test(v)) v = +v; }
       else if (t === 'numb') { if (el.value.trim() === '') v = null; else { v = parseFloat(el.value); if (isNaN(v)) return; } }
+      else if (t === 'text') v = el.value.trim();
       else { v = parseFloat(el.value); if (isNaN(v)) return; }
       set(k, v);
     };
@@ -9752,7 +10091,8 @@ svg.addEventListener('pointermove', e => {
   const pie = t.dataset.pie, key = n.id + ':' + kind + (pie || '');
   if (key !== hoverKey) {
     const i = nodeInfo(n);
-    hoverTip.innerHTML = pie ? `<b>${esc(i.title)}</b>${pieInfo(n, pie).map(l => `<span>${esc(l)}</span>`).join('')}` : `<b>${esc(i.title)}</b><span>${esc(i.meta)}</span>`;   // a pie: only its proportions
+    const tt = n.children.length ? esc(i.title) : markHtml(i.title, !!(stv(n, 'it') ?? settings.italic), !!(stv(n, 'fw') ?? settings.bold));   // a tip: its name as it looks, without its second label
+    hoverTip.innerHTML = pie ? `<b>${tt}</b>${pieInfo(n, pie).map(l => `<span>${esc(l)}</span>`).join('')}` : `<b>${tt}</b><span>${esc(i.meta)}</span>`;   // a pie: only its proportions
     hoverKey = key; hoverTip.hidden = false;
   }
   }
@@ -9768,7 +10108,7 @@ svg.addEventListener('wheel', hideHover, { passive: true });
    The texts that the right-click menu renames (tip names, the name of a collapsed clade, the name or support of a node,
    a branch length, a clade name) can also be written right where they are: a double click opens a box over the text,
    and Enter or clicking elsewhere keeps the change, as the menu would; Esc leaves it as it was. */
-function inlineEditText(el, value, commit, at) {
+function inlineEditText(el, value, commit, at, fmt) {
   const r = el.getBoundingClientRect(), box = document.createElement('input');
   box.type = 'text'; box.value = value; box.className = 'inlineedit';
   if (at) {   // a turned text: the box starts where the text starts and follows its angle
@@ -9779,8 +10119,35 @@ function inlineEditText(el, value, commit, at) {
   Object.assign(box.style, { position: 'fixed', left: `${Math.round(r.left) - 3}px`, top: `${Math.round(r.top + r.height / 2 - fs * 0.85)}px`, width: `${Math.round(Math.max(r.width + 60, 120))}px`, height: `${Math.round(fs * 1.7)}px`, fontSize: `${Math.round(fs)}px`, zIndex: 60 });
   }
   document.body.appendChild(box); box.focus(); box.select();
+  // texts (not numbers): a small bar above the box, or beside a turned box, to set a selection in italics or bold. It
+  // writes the same marks as by hand (*italic*, **bold**), so the name in the right-click menu shows them too.
+  let bar = null;
+  if (fmt) {
+    bar = document.createElement('div'); bar.className = 'inlinefmt';
+    bar.innerHTML = '<button type="button" data-m="*" title="Italic (the same as writing it between *)"><i>I</i></button><button type="button" data-m="**" title="Bold (the same as writing it between **)"><b>B</b></button>';
+    document.body.appendChild(bar);
+    const br = bar.getBoundingClientRect(), bx = box.getBoundingClientRect();
+    if (at && Math.abs(at.ang) > 0.5) Object.assign(bar.style, { left: `${Math.round(Math.max(4, at.x - br.width - 10))}px`, top: `${Math.round(at.y - br.height - 4)}px` });   // beside a turned text, upright
+    else Object.assign(bar.style, { left: `${Math.round(bx.left)}px`, top: `${Math.round(Math.max(4, bx.top - br.height - 4))}px` });
+    const runL = (v, i) => { let n = 0; while (i - n - 1 >= 0 && v[i - n - 1] === '*') n++; return n; }, runR = (v, i) => { let n = 0; while (v[i + n] === '*') n++; return n; };
+    const apply = m => {
+      let v = box.value, a = box.selectionStart, b = box.selectionEnd, k = m.length;
+      if (a === b) { box.value = v.slice(0, a) + m + m + v.slice(a); box.setSelectionRange(a + k, a + k); return; }   // no selection: the pair, with the cursor between
+      const inner = v.slice(a, b);
+      if (inner.length > 2 * k && inner.startsWith(m) && inner.endsWith(m) && (k === 2 || (runR(inner, 0) % 2 === 1 && runL(inner, inner.length) % 2 === 1))) {   // the marks selected too: taken away
+        box.value = v.slice(0, a) + inner.slice(k, inner.length - k) + v.slice(b); box.setSelectionRange(a, b - 2 * k); return;
+      }
+      const L = runL(v, a), R = runR(v, b), has = k === 2 ? L >= 2 && R >= 2 : L % 2 === 1 && R % 2 === 1;   // already in those marks: taken away
+      if (has) { box.value = v.slice(0, a - k) + inner + v.slice(b + k); box.setSelectionRange(a - k, b - k); return; }
+      box.value = v.slice(0, a) + m + inner + m + v.slice(b); box.setSelectionRange(a + k, b + k);
+    };
+    bar.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('mousedown', e => e.preventDefault());   // keeps the box focused, with its selection
+      btn.addEventListener('click', e => { e.preventDefault(); apply(btn.dataset.m); box.focus(); });
+    });
+  }
   let done = false;
-  const finish = keep => { if (done) return; done = true; const v = box.value.trim(); box.remove(); if (keep && v !== String(value)) commit(v); };
+  const finish = keep => { if (done) return; done = true; const v = box.value.trim(); box.remove(); if (bar) bar.remove(); if (keep && v !== String(value)) commit(v); };
   box.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') { e.preventDefault(); finish(false); } });
   box.addEventListener('blur', () => finish(true));
 }
@@ -9797,14 +10164,14 @@ svg.addEventListener('dblclick', e => {
     const shown = kind === 'support' && !n.name ? treeSup(n) : null;
     value = n.name || (shown != null ? String(+shown.toPrecision(6)) : ''); set = v => { n.name = v; }; msg = 'Value changed';
   }
-  else if (kind === 'length') { value = n.len ?? ''; set = v => { n.len = v === '' ? null : parseFloat(v); }; msg = 'Branch length changed'; }
+  else if (kind === 'length') { value = n.len == null ? '' : +n.len.toPrecision(10); set = v => { if (n.len0 === undefined) n.len0 = n.len ?? null; n.len = v === '' ? null : parseFloat(v); }; msg = 'Branch length changed'; }
   else if (kind === 'bar') { value = n.cladeLabel || ''; set = v => { n.cladeLabel = v || null; }; msg = 'Clade name changed'; }
   else return;
   e.preventDefault(); e.stopPropagation(); if (typeof closePop === 'function') closePop();
   inlineEditText(h, value, v => {
     if (kind === 'length' && v !== '' && isNaN(parseFloat(v))) { toast('Enter a number, or leave it empty'); return; }
     mutate(() => set(v), msg);
-  });
+  }, null, kind === 'label' || kind === 'bar');   // names get the bar of italics and bold, values do not
 });
 /* ================= Rename tips from a file with two columns: old name, new name ================= */
 function renameFromText(text) {
@@ -9836,6 +10203,8 @@ function treeToolsBox() {
   return d;
 }
 
+$('themeBtn').onclick = () => { const t = themeNow() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem(THEME_KEY, t); } catch (e) { } syncThemeBtn(); };
+syncThemeBtn(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeBtn);
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-hover]'); if (!b) return;
   settings.hoverInfo = !settings.hoverInfo; persist(); syncHoverBtn(); if (!settings.hoverInfo) hideHover();
@@ -9905,23 +10274,23 @@ function allCols(t) { return t ? t.header.slice(1) : []; }
 // What the tips show instead of (or after) their names: a table column, an annotation of the tips (age, height,
 // rate...), or a value worked out from the tree (the age of each tip, or the length of its branch).
 const tipMetaKeys = () => { const ks = new Set(); if (tree) for (const n of leaves(tree)) if (n.meta) for (const [k, v] of Object.entries(n.meta)) if (v !== true) ks.add(k); return [...ks]; };
-function altNames(S) {
-  const out = new Map(); if (!tree || !S.labelSrcTable) return out;
+function altNames(S, src = S.labelSrcTable, col = S.labelSrcCol, both = S.labelSrcBoth) {
+  const out = new Map(); if (!tree || !src) return out;
   const dec = S.labelSrcDec ?? 3, fmt = v => v !== '' && v != null && isFinite(+v) ? String(+(+v).toFixed(dec)) : String(v).trim();
-  if (S.labelSrcTable === 'meta') {
-    const age = AGE_KEY.test(S.labelSrcCol || ''), fa = v => age && typeof v === 'number' ? fmt(setAgeOut(v, S)) : fmt(v);   // ages from the youngest tip of the annotations
-    for (const n of leaves(tree)) { const v = n.meta && n.meta[S.labelSrcCol]; if (v != null && v !== true && v !== '') out.set(n, Array.isArray(v) ? `[${v.map(fa).join(', ')}]` : fa(v)); }
-  } else if (S.labelSrcTable === 'calc') {
+  if (src === 'meta') {
+    const age = AGE_KEY.test(col || ''), fa = v => age && typeof v === 'number' ? fmt(setAgeOut(v, S)) : fmt(v);   // ages from the youngest tip of the annotations
+    for (const n of leaves(tree)) { const v = n.meta && n.meta[col]; if (v != null && v !== true && v !== '') out.set(n, Array.isArray(v) ? `[${v.map(fa).join(', ')}]` : fa(v)); }
+  } else if (src === 'calc') {
     const d = new Map(); let H = 0;
     (function g(x, acc) { d.set(x, acc); if (!x.children.length) H = Math.max(H, acc); x.children.forEach(c => g(c, acc + (c.len || 0))); })(tree, 0);
-    for (const n of leaves(tree)) { const v = S.labelSrcCol === 'len' ? n.len : ageOut(H - d.get(n), S); if (v != null && isFinite(v)) out.set(n, fmt(Math.abs(v) < 1e-9 ? 0 : v)); }   // a tip's age from the youngest tip
+    for (const n of leaves(tree)) { const v = col === 'len' ? n.len : ageOut(H - d.get(n), S); if (v != null && isFinite(v)) out.set(n, fmt(Math.abs(v) < 1e-9 ? 0 : v)); }   // a tip's age from the youngest tip
   } else {
-    const t = (S.dataTables || []).find(x => x.id === S.labelSrcTable), ci = t ? t.header.indexOf(S.labelSrcCol) : -1;
+    const t = (S.dataTables || []).find(x => x.id === src), ci = t ? t.header.indexOf(col) : -1;
     if (!t || ci < 1) return out;
     const m = tableIndex(t);
     for (const n of leaves(tree)) { const r = m.get(normTip(n.name || '')); const v = r && r[ci] != null ? String(r[ci]).trim() : ''; if (v) out.set(n, v); }
   }
-  if (S.labelSrcBoth) for (const [n, v] of out) out.set(n, `${disp(nm(n) || '')}  ${v}`);   // the name, then the value
+  if (both) for (const [n, v] of out) out.set(n, `${disp(nm(n) || '')}  ${v}`);   // the name, then the value
   return out;
 }
 
@@ -10747,10 +11116,17 @@ function kdeSvg(k) {
 }
 // Redraws every density plot from the current values and colours (called before the images are placed).
 // ---- free text labels: an image the app writes from m.txt, so they move, align and show guides like any image
-const TXT_DEF = { text: 'Label', size: 14, color: '#1f1f1f', bold: false, italic: false, font: '' };
+const TXT_DEF = { text: 'Label', size: 14, color: '#1f1f1f', bold: false, italic: false, font: '', bgOn: false, bg: '#f2f2f2', radius: 4, bd: 'none', bdW: 1, bdC: '#1f1f1f', pad: '' };
+// Padding as in CSS: one value for every side, two for top and bottom then the sides, three, or four (top, right, bottom, left).
+const padOf = (p, def) => { const v = String(p ?? '').split(/[\s,;]+/).filter(x => x !== '').map(Number).filter(Number.isFinite).map(x => Math.max(0, x)); if (!v.length) return def; const [a, b = a, c = a, d = b] = v; return [a, b, c, d]; };
 function txtSvg(t) {
-  const fam = t.font || settings.fontFamily, w = Math.max(4, nameWidth(t.text || ' ', t.size, fam, t.italic, t.bold, false)) + 4, h = t.size * 1.3;
-  return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${f2(w)}" height="${f2(h)}" viewBox="0 0 ${f2(w)} ${f2(h)}"><text x="2" y="${f2(h * 0.5)}"${vAlign(t.text || '', 'central')} font-size="${t.size}" font-family="${esc(fam)}" fill="${t.color}"${t.bold ? ' font-weight="bold"' : ''}${t.italic ? ' font-style="italic"' : ''}>${nameSvg(t.text || '', !!t.italic, false)}</text></svg>` };
+  const fam = t.font || settings.fontFamily, tw = Math.max(4, nameWidth(t.text || ' ', t.size, fam, t.italic, t.bold, false)), th = t.size * 1.3;
+  const [pt, pr, pb, pl] = padOf(t.pad, [0, 2, 0, 2]);   // (empty: as before, 2 px on the sides)
+  const bw = t.bd && t.bd !== 'none' ? Math.max(0, +t.bdW || 0) : 0, w = tw + pl + pr + 2 * bw, h = th + pt + pb + 2 * bw;
+  const dash = t.bd === 'dashed' ? ` stroke-dasharray="${f2(bw * 4)} ${f2(bw * 3)}"` : t.bd === 'dotted' ? ` stroke-dasharray="0.001 ${f2(bw * 2.6)}" stroke-linecap="round"` : '';
+  const r = Math.max(0, Math.min(+t.radius || 0, (w - bw) / 2, (h - bw) / 2));
+  const box = t.bgOn || bw ? `<rect x="${f2(bw / 2)}" y="${f2(bw / 2)}" width="${f2(w - bw)}" height="${f2(h - bw)}"${r > 0 ? ` rx="${f2(r)}"` : ''} fill="${t.bgOn ? t.bg : 'none'}"${bw ? ` stroke="${t.bdC}" stroke-width="${f2(bw)}"${dash}` : ''}/>` : '';
+  return { w, h, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${f2(w)}" height="${f2(h)}" viewBox="0 0 ${f2(w)} ${f2(h)}">${box}<text x="${f2(bw + pl)}" y="${f2(bw + pt + th * 0.5)}"${vAlign(t.text || '', 'central')} font-size="${t.size}" font-family="${esc(fam)}" fill="${t.color}"${t.bold ? ' font-weight="bold"' : ''}${t.italic ? ' font-style="italic"' : ''}>${nameSvg(t.text || '', !!t.italic, false, !!t.bold)}</text></svg>` };
 }
 // The drawing of an item the app makes itself: a density plot or a text label.
 const itemSvg = m => m.geo ? geoSvg(m) : m.kde ? kdeSvg(m.kde) : m.ltt ? lttSvg(m.ltt, m) : m.txt ? txtSvg(m.txt).svg : null;
@@ -10770,10 +11146,21 @@ function txtMenuPart(m) {
     { k: 'size', label: 'Text size', type: 'num', unit: 'px' }, { k: 'color', label: 'Color', type: 'color' },
     { k: 'bold', label: 'Bold', type: 'sel', opts: [[true, 'Yes'], [false, 'No']] }, { k: 'italic', label: 'Italic', type: 'sel', opts: [[true, 'Yes'], [false, 'No']] },
     { k: 'font', label: 'Typeface', type: 'sel', opts: [['', 'Same as the tip names'], ...FONTS] },
+    { k: 'bgOn', label: 'Background', type: 'sel', opts: [[false, 'None'], [true, 'Color']] }, ...(t.bgOn ? [{ k: 'bg', label: 'Background color', type: 'color' }] : []),
+    ...(t.bgOn || (t.bd && t.bd !== 'none') ? [{ k: 'radius', label: 'Corner rounding', type: 'num', unit: 'px' }] : []),
+    { k: 'bd', label: 'Border', type: 'sel', opts: [['none', 'None'], ['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']] },
+    ...(t.bd && t.bd !== 'none' ? [{ k: 'bdW', label: 'Border width', type: 'num', unit: 'px' }, { k: 'bdC', label: 'Border color', type: 'color' }] : []),
+    { k: 'pad', label: 'Padding', type: 'text', ph: 'top, right, bottom, left' },
   ];
-  return { spec, html: `<div class="part"><b>Label</b><div class="kv"><span>Text</span><button class="rst hide" tabindex="-1" aria-hidden="true"></button><input type="text" class="lgtext" data-txttext value="${esc(t.text || '')}" placeholder="Write the text"></div>${ctlRows(spec, k => ({ v: t[k], own: false }))}
+  return { spec, html: `<div class="part"><b>Label</b><div class="kv"><span>Text</span><button class="rst hide" tabindex="-1" aria-hidden="true"></button><input type="text" class="lgtext" data-txttext value="${esc(t.text || '')}" placeholder="Write the text"></div>${ctlRows(spec, k => ({ v: t[k] ?? TXT_DEF[k], own: false }))}
     <p class="hint">Drag the label to place it. To align it with the tree, select it, shift-click a branch, label or clade, and use Align below.</p></div>`,
-    set: (k, v) => { t[k] = v; } };
+    set: (k, v) => {
+      if (k === 'radius') {   // no more than half the shorter side: past that the corner cannot round any more
+        const d = txtSvg({ ...t, radius: 0 }), bw = t.bd && t.bd !== 'none' ? Math.max(0, +t.bdW || 0) : 0;
+        v = clamp(+v || 0, 0, Math.floor((Math.min(d.w, d.h) - bw) / 2 * 10) / 10);
+      }
+      t[k] = v;
+    } };
 }
 // In an export, each density plot is written as drawing (vector), placed and sized like its image.
 function inlineKdes(str) {
@@ -11356,6 +11743,8 @@ function alnBox() {
   };
   setTimeout(fill); return d;
 }
+// Whether the sites shown fit as one square per base (else the alignment is a barcode).
+const alnFitsSquares = s => { if (!alnData) return false; const from = clamp(Math.round(s.alnFrom || 1), 1, alnData.len), to = clamp(Math.round(s.alnTo || alnData.len), from, alnData.len); return to - from + 1 <= Math.floor(Math.max(10, s.alnWidth) / Math.max(1, s.spacing * (s.alnCell || 100) / 100)); };
 // Protein residues by their chemistry (a Clustal-like scheme).
 const AA_COL = (c, S = settings) => /[AILMFWV]/.test(c) ? S.alnAaHyd : /[KR]/.test(c) ? S.alnAaPos : /[DE]/.test(c) ? S.alnAaNeg : /[NQST]/.test(c) ? S.alnAaPol : c === 'C' ? S.alnAaCys : c === 'G' ? S.alnAaGly : c === 'P' ? S.alnAaPro : /[HY]/.test(c) ? S.alnAaAro : null;   // groups by chemistry, colours from the panel
 // Draws the alignment from x0 on the rows of the tips; returns where it ends and its drawing.
@@ -11364,21 +11753,24 @@ function alnSvg(S, rows, x0, cell, top, bottom) {
   const W = Math.max(10, S.alnWidth), fits = Math.floor(W / cell), squares = nS <= fits, sw = squares ? cell : W / nS;
   const colOf = ch => A.type === 'dna' ? ({ A: S.alnColA, C: S.alnColC, G: S.alnColG, T: S.alnColT, U: S.alnColT })[ch] || (/[-.?]/.test(ch) ? S.alnColGap : S.alnColN) : (/[-.?]/.test(ch) ? S.alnColGap : AA_COL(ch, S) || S.alnColN);
   let out = '', cons = null;
-  if (!squares) {   // the most common residue of each column, to tell what differs
+  const dots = squares && S.alnDots;   // (the option is offered only then)   // bases like the most common of their site as dots, only the others in color
+  if (!squares || dots) {   // the most common residue of each column, to tell what differs
     cons = new Array(nS);
     for (let j = 0; j < nS; j++) { const cnt = {}; for (const r of rows) { const ch = r.seq[from - 1 + j]; if (ch && !/[-.?N]/.test(ch)) cnt[ch] = (cnt[ch] || 0) + 1; } let best = null, bn = 0; for (const k in cnt) if (cnt[k] > bn) { bn = cnt[k]; best = k; } cons[j] = best; }
   }
   for (const r of rows) {
     const y = r.y - cell / 2, s = r.seq; let j = 0;
-    while (j < nS) {   // runs of the same colour become one rectangle
-      const ch = s[from - 1 + j] || '-';
-      const col = squares ? colOf(ch) : (/[-.?]/.test(ch) ? S.alnColGap : ch === cons[j] ? S.alnSame : S.alnDiff);
+    const same = q => { const ch = s[from - 1 + q] || '-'; return dots && !/[-.?]/.test(ch) && ch === cons[q]; };
+    const colAt = q => { const ch = s[from - 1 + q] || '-'; return same(q) ? null : squares ? colOf(ch) : (/[-.?]/.test(ch) ? S.alnColGap : ch === cons[q] ? S.alnSame : S.alnDiff); };
+    while (j < nS) {   // runs of the same colour become one rectangle (bases shown as dots get none)
+      const col = colAt(j);
       let k = j + 1;
-      while (k < nS) { const c2 = s[from - 1 + k] || '-'; const col2 = squares ? colOf(c2) : (/[-.?]/.test(c2) ? S.alnColGap : c2 === cons[k] ? S.alnSame : S.alnDiff); if (col2 !== col) break; k++; }
-      out += `<rect x="${f2(x0 + j * sw)}" y="${f2(y)}" width="${f2((k - j) * sw)}" height="${f2(cell)}" fill="${col}"/>`;
+      while (k < nS && colAt(k) === col) k++;
+      if (col) out += `<rect x="${f2(x0 + j * sw)}" y="${f2(y)}" width="${f2((k - j) * sw)}" height="${f2(cell)}" fill="${col}"/>`;
       j = k;
     }
-    if (squares && S.alnLetters && cell >= 7) for (let q = 0; q < nS; q++) { const ch = s[from - 1 + q]; if (ch) out += `<text x="${f2(x0 + (q + 0.5) * cell)}" y="${f2(r.y)}" text-anchor="middle" dominant-baseline="central" font-size="${f2(cell * 0.62)}" fill="#1f1f1f" font-family="ui-monospace,Menlo,Consolas,monospace">${esc(ch)}</text>`; }
+    if (dots) for (let q = 0; q < nS; q++) if (same(q)) out += `<circle cx="${f2(x0 + (q + 0.5) * cell)}" cy="${f2(r.y)}" r="${f2(Math.max(0.6, cell * 0.09))}" fill="${S.alnDotColor}"/>`;
+    if (squares && S.alnLetters && cell >= 7) for (let q = 0; q < nS; q++) { const ch = s[from - 1 + q]; if (ch && !same(q)) out += `<text x="${f2(x0 + (q + 0.5) * cell)}" y="${f2(r.y)}" text-anchor="middle" dominant-baseline="central" font-size="${f2(cell * 0.62)}" fill="#1f1f1f" font-family="ui-monospace,Menlo,Consolas,monospace">${esc(ch)}</text>`; }
   }
   const used = squares ? nS * cell : W;
   if (S.alnRuler) {   // site numbers, above or below the alignment, every so many sites
@@ -11404,6 +11796,76 @@ function sideOrderOf(S) {
 }
 // Which layers are in use (shown in the list as such; the others are listed greyed).
 const sideActive = S => ({ aln: !!alnData, cat: !!(typeof hasCat === 'function' && hasCat(S)), bar: !!(typeof hasData === 'function' && hasData(S)), heat: !!(typeof hasHeat === 'function' && hasHeat(S)), clade: !!tree && [...nodeById.values()].some(n => n.cladeLabel) });
+/* Time highlights: lines at an age, or ranges from one age to another, drawn over the rest of the time axis and behind
+   the tree, without changing the axis. Ages as the axis gives them. Later ones in the list are drawn on top. */
+const THL_DEF = { line: { color: '#D7191C', w: 1.5, style: 'dashed', op: 1 }, band: { color: '#D7191C26' } };
+// A color with its transparency (#rrggbbaa) as a fill and its opacity, for SVG and PDF.
+const fillA = c => { const m = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(String(c || '')); return m ? ` fill="#${m[1]}"${m[2] ? ` fill-opacity="${f2(parseInt(m[2], 16) / 255)}"` : ''}` : ` fill="${c}"`; };
+const timeHls = S => (S.timeHl || []).filter(H => !H.hid && (H.kind === 'line' ? Number.isFinite(+H.at) : Number.isFinite(+H.from) && Number.isFinite(+H.to))).map(H => ({ ...THL_DEF[H.kind], ...H, at: +H.at, from: +H.from, to: +H.to }));
+const thlDash = H => H.style === 'dashed' ? ` stroke-dasharray="${f2(+H.dash > 0 ? +H.dash : H.w * 4)} ${f2(+H.gap > 0 ? +H.gap : H.w * 3)}"` : H.style === 'dotted' ? ` stroke-dasharray="0.001 ${f2(+H.gap > 0 ? +H.gap : H.w * 2.6)}" stroke-linecap="round"` : '';
+const thlFold = new Set();   // the cards of time highlights folded to their head (for the panel only, not the figure)
+const GRIP_SVG = '<svg viewBox="0 0 16 12" width="14" height="11" aria-hidden="true"><path d="M2 2h12M2 6h12M2 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';   // the handle to drag a layer: three lines
+const EYE_ON = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>',
+  EYE_OFF = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8"/></svg>';
+function timeHlBox() {
+  const d = document.createElement('div'); d.className = 'treetools sidelayers thl';
+  const ageNow = () => { if (!tree) return { off: 0, root: 0 }; const unit = settings.axisUnit > 0 ? settings.axisUnit : 1, off = +settings.axisOffset || 0; return { off, root: off + (nodeHeights(tree).get(tree) || 0) * unit }; };
+  const fill = () => {
+    const list = settings.timeHl || [], A = ageNow(), r = v => +(+v).toPrecision(4);
+    const numBox = (f, v, lab, unit = '', ph = '') => `<span class="numwrap"><input class="num" type="number" step="any" data-f="${f}" value="${v ?? ''}" placeholder="${ph}" aria-label="${lab}"><span>${unit}</span></span>`;
+    let nL = 0, nR = 0;
+    d.innerHTML = `<p class="hint">Lines at an age, or ranges between two ages, over the time axis and behind the tree. The axis does not change. Drag them by their handle to change the order: higher ones are drawn in front.</p>
+      ${list.length ? `<div class="catlist layerlist">${list.map((H, i) => { const h = { ...THL_DEF[H.kind], ...H }, line = h.kind === 'line', name = line ? `Line ${++nL}` : `Range ${++nR}`; return `
+      <div class="cat thlcard${h.hid ? ' off' : ''}${thlFold.has(h.id) ? ' folded' : ''}" data-i="${i}">
+        <div class="crow thlhead"><span class="thlgrip" title="Drag to change the order">${GRIP_SVG}</span><span class="thltitle">${name}</span><button type="button" class="btn small icon thlfold" data-fold title="${thlFold.has(h.id) ? 'Show the options' : 'Fold to the name'}" aria-expanded="${!thlFold.has(h.id)}"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn small icon eye${h.hid ? ' shut' : ''}" data-thl="eye" title="${h.hid ? 'Show' : 'Hide'} ${name}" aria-pressed="${!h.hid}">${h.hid ? EYE_OFF : EYE_ON}</button></div>
+        ${line ? `<div class="crow"><span>Age</span>${numBox('at', h.at, 'Age')}</div>` : `<div class="crow"><span>Ages</span><span class="crange">${numBox('from', h.from, 'From')}<span class="hint">to</span>${numBox('to', h.to, 'To')}</span></div>`}
+        <div class="crow"><span>Color</span><input type="color" data-f="color" ${colorAttrs(h.color)} aria-label="Color"></div>
+        ${line ? `<div class="crow"><span>Width</span>${numBox('w', h.w, 'Width', 'px')}</div>
+        <div class="crow"><span>Style</span><select class="psel" data-f="style" aria-label="Style">${[['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted']].map(([a, b]) => `<option value="${a}"${a === h.style ? ' selected' : ''}>${b}</option>`).join('')}</select></div>
+        <div class="crow${h.style === 'dashed' ? '' : ' offi'}"><span>Dash length</span>${numBox('dash', h.dash, 'Dash length', 'px', 'Auto')}</div>
+        <div class="crow${h.style === 'solid' ? ' offi' : ''}"><span>Gap</span>${numBox('gap', h.gap, 'Gap', 'px', 'Auto')}</div>` : ''}
+        <div class="cfoot"><button type="button" class="btn small danger" data-thl="del">Remove ${line ? 'line' : 'range'}</button></div>
+      </div>`; }).join('')}<div class="dropline" hidden></div></div>` : ''}
+      <div class="btns"><button type="button" class="btn small" data-add="line">Add a line</button><button type="button" class="btn small" data-add="band">Add a range</button></div>`;
+    const save = (fn, keep) => { pushUndo(true); const L2 = (settings.timeHl || []).map(H => ({ ...H })); fn(L2); settings.timeHl = L2; render(); persist(); if (!keep) fill(); };
+    d.querySelectorAll('[data-add]').forEach(b => b.onclick = () => save(L2 => {
+      const mid = r((A.off + A.root) / 2), q = r((A.root - A.off) / 6);
+      L2.push(b.dataset.add === 'line' ? { id: Date.now(), kind: 'line', at: mid } : { id: Date.now(), kind: 'band', from: r(mid + q), to: r(mid - q) });
+    }));
+    d.querySelectorAll('.thlcard').forEach(row => {
+      const i = +row.dataset.i;
+      row.querySelectorAll('[data-f]').forEach(el => el.addEventListener(el.type === 'color' ? 'input' : 'change', () => {
+        const f = el.dataset.f; let v = el.type === 'color' ? colorVal(el) : el.tagName === 'SELECT' ? el.value : parseFloat(el.value);
+        if (el.type !== 'color' && el.tagName !== 'SELECT' && !Number.isFinite(v) && !((f => f === 'dash' || f === 'gap')(el.dataset.f) && el.value.trim() === '')) return;
+        if (f === 'w') v = Math.max(0.1, v); if ((f === 'dash' || f === 'gap') && el.value.trim() === '') v = null;
+        save(L2 => { L2[i][f] = v; }, el.type === 'color');
+      }));
+      row.querySelectorAll('[data-thl]').forEach(b => b.onclick = () => save(L2 => { if (b.dataset.thl === 'eye') L2[i].hid = !L2[i].hid; else L2.splice(i, 1); }));
+      row.querySelector('[data-fold]').onclick = () => { const id = (settings.timeHl || [])[i].id; if (thlFold.has(id)) thlFold.delete(id); else thlFold.add(id); fill(); };   // the panel only: no undo, no redraw
+      // dragged by its handle only, so the fields can still be used
+      const g = row.querySelector('.thlgrip'); g.addEventListener('pointerdown', () => { row.draggable = true; }); row.addEventListener('dragend', () => { row.draggable = false; });
+    });
+    // dragging a layer: a line shows where it goes (as in Side plots)
+    const listEl = d.querySelector('.layerlist'); if (!listEl) return;
+    const line = d.querySelector('.dropline'), rows = [...d.querySelectorAll('.thlcard')];
+    let drag = -1, at = -1;
+    const place = y => {
+      const lr = listEl.getBoundingClientRect(); let idx = rows.length;
+      for (let q = 0; q < rows.length; q++) { const rr = rows[q].getBoundingClientRect(); if (y < rr.top + rr.height / 2) { idx = q; break; } }
+      const above = rows[idx - 1] && rows[idx - 1].getBoundingClientRect(), below = rows[idx] && rows[idx].getBoundingClientRect();
+      const yy = above && below ? (above.bottom + below.top) / 2 : below ? below.top - 3 : above.bottom + 3;
+      line.style.top = (yy - lr.top - 1) + 'px'; line.hidden = false; at = idx;
+    };
+    rows.forEach(el => {
+      el.addEventListener('dragstart', e => { if (!el.draggable) { e.preventDefault(); return; } drag = +el.dataset.i; el.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', String(drag)); } catch (x) { } });
+      el.addEventListener('dragend', () => { el.classList.remove('dragging'); line.hidden = true; drag = -1; });
+    });
+    listEl.addEventListener('dragover', e => { if (drag < 0) return; e.preventDefault(); place(e.clientY); });
+    listEl.addEventListener('dragleave', e => { if (!listEl.contains(e.relatedTarget)) line.hidden = true; });
+    listEl.addEventListener('drop', e => { e.preventDefault(); line.hidden = true; if (drag < 0 || at < 0) return; const from = drag; drag = -1; save(L2 => { const [it] = L2.splice(from, 1); L2.splice(at > from ? at - 1 : at, 0, it); }); });
+  };
+  d._refresh = fill; setTimeout(fill); return d;
+}
 function sideLayersBox() {
   const d = document.createElement('div'); d.className = 'treetools sidelayers';
   sideLayersRefresh = () => { if (d.isConnected) fill(); };   // a layer starts or stops being in use (clades named, a table chosen)
@@ -11412,7 +11874,7 @@ function sideLayersBox() {
     const rectOnly = { aln: true, heat: true };   // drawn on rectangular trees only
     const note = k => !on[k] ? 'not in use' : !rect && rectOnly[k] ? 'not visible' : '';
     d.innerHTML = `<p class="hint">${rect ? 'Layers from the tips outwards. Drag them or use the arrows to change their order on the tree, and the eye to show or hide one.' : 'Layers from the tips outwards. On circular and fan trees the clade name bars always go around the outside, whatever their place in the list. The eye shows or hides each one.'}</p>
-      <div class="layerlist">${o.map((k, i) => `<div class="layer${note(k) || hid[k] ? ' off' : ''}" ${rect || k !== 'clade' ? 'draggable="true"' : ''} data-layer="${k}"><span class="grip" aria-hidden="true"${rect || k !== 'clade' ? '' : ' style="visibility:hidden"'}>⋮⋮</span><span class="lname">${SIDE_NAMES[k]}</span><span class="lnote">${note(k)}</span><button type="button" class="btn small icon eye${hid[k] ? ' shut' : ''}" data-leye title="${hid[k] ? 'Show' : 'Hide'} ${SIDE_NAMES[k]}" aria-pressed="${!hid[k]}">${hid[k] ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8"/></svg>' : '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>'}</button><button type="button" class="btn small icon" data-lmove="-1" ${i && (rect || k !== 'clade') ? '' : 'disabled'} aria-label="Move ${SIDE_NAMES[k]} closer to the tree">↑</button><button type="button" class="btn small icon" data-lmove="1" ${i < o.length - 1 && (rect || k !== 'clade') ? '' : 'disabled'} aria-label="Move ${SIDE_NAMES[k]} away from the tree">↓</button></div>`).join('')}<div class="dropline" hidden></div></div>`;
+      <div class="layerlist">${o.map((k, i) => `<div class="layer${note(k) || hid[k] ? ' off' : ''}" ${rect || k !== 'clade' ? 'draggable="true"' : ''} data-layer="${k}"><span class="grip" aria-hidden="true"${rect || k !== 'clade' ? '' : ' style="visibility:hidden"'}>${GRIP_SVG}</span><span class="lname">${SIDE_NAMES[k]}</span><span class="lnote">${note(k)}</span><button type="button" class="btn small icon eye${hid[k] ? ' shut' : ''}" data-leye title="${hid[k] ? 'Show' : 'Hide'} ${SIDE_NAMES[k]}" aria-pressed="${!hid[k]}">${hid[k] ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8"/></svg>' : '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>'}</button><button type="button" class="btn small icon" data-lmove="-1" ${i && (rect || k !== 'clade') ? '' : 'disabled'} aria-label="Move ${SIDE_NAMES[k]} closer to the tree">↑</button><button type="button" class="btn small icon" data-lmove="1" ${i < o.length - 1 && (rect || k !== 'clade') ? '' : 'disabled'} aria-label="Move ${SIDE_NAMES[k]} away from the tree">↓</button></div>`).join('')}<div class="dropline" hidden></div></div>`;
     const set = list => { pushUndo(true); settings.sideOrder = list; render(); persist(); fill(); };
     d.querySelectorAll('[data-leye]').forEach(b => b.onclick = () => { const k = b.closest('.layer').dataset.layer; pushUndo(true); settings.sideHidden = { ...(settings.sideHidden || {}), [k]: !(settings.sideHidden || {})[k] }; render(); persist(); fill(); applySubs(); });
     d.querySelectorAll('[data-lmove]').forEach(b => b.onclick = () => { const k = b.closest('.layer').dataset.layer, list = sideOrderOf(settings), i = list.indexOf(k), j = i + +b.dataset.lmove; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; set(list); });
@@ -11983,11 +12445,11 @@ function fillMrcaList() {
   const tips = []; walkAll(tree, x => { if (!x.children.length) tips.push(x); });
   tips.sort((a, b) => disp(nm(a)).localeCompare(disp(nm(b))));
   const shown = tips.filter(x => !q || normTip(nm(x)).includes(q) || normTip(x.name).includes(q)).slice(0, 400);
-  box.innerHTML = shown.length ? shown.map(x => `<label class="mrcaitem"><input type="checkbox" data-id="${x.id}"${mrcaPick.has(x.id) ? ' checked' : ''}><span>${esc(disp(nm(x)))}</span></label>`).join('') : '<p class="hint">No tip matches.</p>';
+  box.innerHTML = shown.length ? shown.map(x => `<label class="mrcaitem"><input type="checkbox" data-id="${x.id}"${mrcaPick.has(x.id) ? ' checked' : ''}><span>${esc(plainText(disp(nm(x))))}</span></label>`).join('') : '<p class="hint">No tip matches.</p>';
   box.querySelectorAll('input').forEach(cb => cb.onchange = () => {
     const id = +cb.dataset.id;
     if (cb.checked) mrcaPick.add(id); else mrcaPick.delete(id);
-    $('mrcaNote').textContent = mrcaPick.size === 1 ? 'Now pick a second tip.' : 'Pick two tips: the smallest clade that contains both is selected.';
+    $('mrcaNote').textContent = mrcaPick.size === 1 ? 'Now pick a second tip.' : '';
     if (mrcaPick.size === 2) {
       const [a, b] = [...mrcaPick].map(i => nodeById.get(i)), m = mrca([a, b]);
       mrcaPick.clear(); closeMrca();
@@ -11998,7 +12460,7 @@ function fillMrcaList() {
   });
 }
 // Opens the MRCA picker.
-function openMrca() { mrcaPick.clear(); $('mrcaFind').value = ''; $('mrcaPop').hidden = false; $('mrcaBtn').setAttribute('aria-expanded', 'true'); $('mrcaNote').textContent = 'Pick two tips: the smallest clade that contains both is selected.'; fillMrcaList(); $('mrcaFind').focus(); }
+function openMrca() { mrcaPick.clear(); $('mrcaFind').value = ''; $('mrcaPop').hidden = false; $('mrcaBtn').setAttribute('aria-expanded', 'true'); $('mrcaNote').textContent = ''; fillMrcaList(); $('mrcaFind').focus(); }
 // Closes the MRCA picker.
 function closeMrca() { $('mrcaPop').hidden = true; $('mrcaBtn').setAttribute('aria-expanded', 'false'); }
 $('mrcaBtn').onclick = e => { e.stopPropagation(); $('mrcaPop').hidden ? openMrca() : closeMrca(); };
