@@ -1,8 +1,8 @@
 # tree2go options reference guide
 
-Every tree2go option, grouped as in the app, with the left panel section by section, the header menus, the `Right-click` menus and what you can do on the canvas. Each group folds. The **Appears when** column says what an option needs before it shows up, and single elements can also be set from their `Right-click` menu.
+Every tree2go option, grouped as in the app: the left panel section by section, the header menus, the `Right-click` menus and the canvas. The **Appears when** column says what an option needs before it shows up.
 
-In the panel, sections and their subsections (marked ›) fold, and the open ones are remembered. `Collapse` closes everything, and `Expand` opens the sections and keeps their subsections as they were. Until a tree is open, every section but Tree and Attachments is grayed out.
+Until a tree is open, every section but Tree and Attachments is grayed out.
 
 ## Contents
 
@@ -46,17 +46,17 @@ In the panel, sections and their subsections (marked ›) fold, and the open one
 <details open class="refgroup">
 <summary><strong style="font-size:1.5em">Left panel</strong></summary>
 
-> The left panel sets the look of the whole tree at once. A change there applies to every element of that kind, so all the branches, all the tip labels or all the clade bars change together. This is where a figure gets its general style, section by section.
+> The left panel sets the look of the whole tree at once: a change there applies to every element of that kind.
 
 ## Tree
 
-Load or paste a tree (Newick and NEXUS are recognized from their content, whatever the file extension). A file with many trees (for example a BEAST or MrBayes posterior) opens as a tree set. A tree set can be summarized into one tree, and the notes below the table give the details of large files, several runs and damaged annotations.
+Load or paste a tree, in Newick or NEXUS. A file with many trees (for example a BEAST or MrBayes posterior) opens as a tree set, which can be summarized into one tree.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
-| `Burn-in` | Share of the first trees of the chain left out of every summary (of each run, when the trees come from several runs), applied with `Apply` (or `Enter`). Applying it rebuilds the summary tree on screen, so the tree and its age densities use the same trees. When the trees were already resampled while reading the file, the note on that resample stays, and a second note gives this second burn-in and the trees it leaves. | 0 to 99% | 0% | A file with several trees is open |
-| `Runs used`¹ | The runs whose trees are used by the summary trees, support values, age densities and ASDSF, applied with `Apply` (or `Enter`). Applying it rebuilds the summary tree on screen. The runs are numbered in the order of their file names, shown when hovering the field, and the ASDSF of the runs used is given under it. | all<br>Run numbers (1,2,4)<br>A range (1-3) | all | The trees come from several runs |
-| `Trees in time` | Whether the trees are read in time (dated with a clock, including trees dated by their tips with few or no tips at the present). Recognized automatically from the files. If tree2go gets it wrong, it can be set by hand. In dated trees, leaving it off misplaces everything that depends on node ages: summary trees then take the mean length of each branch instead of the ages of the nodes, and no longer line up with the age densities. | On<br>Off | Recognized from the trees | A file with several trees is open, with branch lengths and rooted |
+| `Burn-in` | Share of the first trees of the chain left out of every summary (of each run, with several runs). Applying it rebuilds the summary tree, so the tree and its age densities use the same trees. | 0 to 99% | 0% | A file with several trees is open |
+| `Runs used`¹ | The runs used by the summary trees, support values, age densities and ASDSF. The ASDSF of the runs used is given under it. | all<br>Run numbers (1,2,4)<br>A range (1-3) | all | The trees come from several runs |
+| `Trees in time` | Whether the trees are dated (with a clock, including trees dated by their tips). Recognized automatically from the files. In dated trees, leaving it off misplaces everything that depends on node ages, such as summary ages and age densities. | On<br>Off | Recognized from the trees | A file with several trees is open, with branch lengths and rooted |
 | `Show tree number` | Shows one sampled tree of the file, by its position. | Number | 1 | A file with several trees is open |
 | `Summary tree` | How the trees of the file are summarized into one. | Majority rule²<br>Strict consensus³<br>Maximum compatible⁴<br>Maximum clade credibility (MCC)⁵<br>Maximum a posteriori (MAP)⁶ | Majority rule | A file with several trees is open, **MAP** needs the posterior of each tree in the file (as a `.p` or `.log` file in Attachments, one for each run used when the trees come from several runs) |
 | `Clades in more than` | Clades must be found in more than this share of the trees to be kept. | 50 to 100% | 50% | `Summary tree` is **Majority rule** |
@@ -70,19 +70,19 @@ Load or paste a tree (Newick and NEXUS are recognized from their content, whatev
 ⁵ MCC (maximum clade credibility): the sampled tree whose clades have the highest product of their frequencies, as in TreeAnnotator. Each node gets the median or mean age of its clade in all the trees.  
 ⁶ MAP (maximum a posteriori): the sampled tree with the highest posterior probability, read from the trees file (BEAST) or from the attached log (`.log` of BEAST2, `.p` of MrBayes). With several runs, attach the `.p` file of each run (they can be chosen together): each is matched with its run by the file name (`analysis.run2.p` with `analysis.run2.t`) or by the run number in it, and tree2go asks which run a file belongs to when its name does not say.  
 
-> **Large files.** Before reading a file with more than 10,000 trees, or any tree file larger than 150 MB, tree2go opens a window where you set a burn-in and how many trees to keep after it (a number or a percentage, evenly spaced or at random with a seed), so only the trees you keep are read. A sample of 10,000 trees is more than enough for summary trees. If you ask for more trees than remain after the burn-in, the window says so and does not load them. You can also read all the trees, and closing the window loads nothing. The Tree set part then shows, in a red box, how the trees were resampled, from how many, and with which burn-in, so that another burn-in is not applied by mistake. MrBayes clock trees carry their branch lengths in substitutions per site, with each tree's clock rate in its header `[&clockrate = …]`, tree2go divides each tree by its own clock rate, so the ages of the summary trees are in time units, as in the MrBayes consensus. Files larger than 150 MB are read in pieces: tree2go counts their trees first, then reads only the trees kept, so a posterior of hundreds of thousands of trees can be opened with a burn-in and a resample. Reading them all at once is limited by the memory of the browser. Every tree of a set is also kept in the browser, compressed, so the set comes back whole when the app is opened again, with its burn-in and summary. Only the last set is kept, and loading a single tree or `Clear session` removes it.
+> **Large files.** For files with more than 10,000 trees, or larger than 150 MB, a window sets the burn-in and how many trees to keep (evenly spaced or at random with a seed), so only those are read. 10,000 trees are more than enough for summary trees. The Tree set part then shows how the trees were resampled, so another burn-in is not applied by mistake. MrBayes clock trees are divided by the clock rate in each tree's header, so summary ages are in time units, as in MrBayes. The last tree set is kept in the browser and comes back with its burn-in and summary.
 
-> **Several runs.** Several files of trees can be opened together, such as the `.t` files of the runs of one MrBayes analysis (`analysis.run1.t`, `analysis.run2.t`…), choosing them all at once in `Open tree` or dropping them together on the canvas. tree2go reads them as one set, numbering the runs in the order of their file names, and checks that they hold the same tips. The window always opens, whatever the number of trees: the burn-in leaves out the first trees of each run, the same number of trees is kept from each run, and the trees kept are combined. `Combine all after the burn-in` keeps every tree left after the burn-in. Each tree remembers its run, so the summary trees and the ASDSF can use only some runs (`Runs used`), and the MAP tree can find each tree in the `.p` file of its own run. Runs larger than 150 MB each are opened one at a time.
+> **Several runs.** Several files of trees, such as the `.t` files of the runs of a MrBayes analysis, can be opened together as one set. The runs are numbered in the order of their file names and must hold the same tips. The burn-in applies to each run, and the same number of trees is kept from each. Each tree remembers its run, so summary trees and the ASDSF can use only some runs (`Runs used`), and the MAP tree reads the `.p` file of each run.
 
-> **Damaged annotations.** If another program has rewritten a file's annotations in a way that breaks them, tree2go shows where and offers to repair the keys when loading it. It matches the braces and rebuilds the key names. Values that were removed from the file, such as rates, cannot be recovered. An annotation whose braces { } do not pair, as when one was lost by hand, is shown too: a missing closing brace is put back before the next key, where it was, a missing opening brace cannot be placed for sure, so the file is loaded as it is, for you to check.
+> **Damaged annotations.** If another program has broken a file's annotations, tree2go shows where and offers to repair them when loading it. Values that were removed from the file cannot be recovered. A missing closing brace is put back where it was. A missing opening brace cannot be placed for sure, so the file is loaded as it is.
 
-> **Summary trees.** With unrooted trees (no clock), the branch lengths of the majority-rule, strict and maximum compatible trees are the mean length of each branch over the trees that contain it, as in MrBayes. Every summary tree is annotated as TreeAnnotator does, using the trees that contain each clade. Each node gets its `posterior`, and the mean, median, 95% HPD and range of its height (in time trees), of its branch length and of every numeric annotation of the sampled trees. These annotations can come from BEAST, written as `[&rate=…]`, or from MrBayes, written as `[&B name value]`, such as the branch lengths of its relaxed-clock models. For an annotation such as `rate`, the summary tree gets `rate` (the mean), `rate_median`, `rate_95%_HPD` and `rate_range`. They can then be shown as node values, used to color branches or drawn as node bars.
+> **Summary trees.** In unrooted trees, the branch lengths of the majority-rule, strict and maximum compatible trees are the mean length of each branch over the trees that contain it, as in MrBayes. Every summary tree is annotated as TreeAnnotator does: each node gets its `posterior`, and the mean, median, 95% HPD and range of its height (in time trees), its branch length and every numeric annotation of the trees, such as `rate`, `rate_median`, `rate_95%_HPD` and `rate_range`.
 
-> **Test performance.** `Test performance` times tree2go on this computer with a tree of 20,000 tips, 1,000 trees of 1,000 tips and 10,000 trees of 100 tips (about 38 MB of extra data to download). Its button shows in this section when the app is opened with `?bench=manual` at the end of its address (for example `https://vr-daniel.github.io/tree2go/?bench=manual`). It measures opening the tree, zooming in, zooming out and moving it (each until the view is sharp and still), rerooting, ladderizing and exporting it (Newick, SVG, PDF), and reading each tree set and building its majority-rule consensus and MCC tree. Each result is shown next to the time on the computer tree2go was tuned on. `Copy results` copies them as text. Your work is kept and comes back as it was. The test needs an internet connection.
+> **Test performance.** Times tree2go on this computer with a tree of 20,000 tips and sets of 1,000 and 10,000 trees (about 38 MB to download), and shows each result next to the time on the computer tree2go was tuned on. It appears when the app is opened with `?bench=manual` at the end of its address. Your work is kept.
 
 ### › Reading properties
 
-For files with several trees: how tree2go keeps its copy of each tree (used to show another tree, pick the MCC or MAP tree, draw the tree cloud and export the set). They take effect with the next file opened. Supports, ages and summary trees are computed from the file at full precision.
+For files with several trees: how tree2go keeps its copy of each tree, used to show another tree, pick the MCC or MAP tree, draw the tree cloud and export the set. Supports, ages and summary trees are always computed at full precision.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -99,13 +99,13 @@ The shape of the tree and its overall size.
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
 | `Shape`¹ | Overall form of the tree. | Rectangular<br>Circular<br>Fan<br>Unrooted | Rectangular |  |
-| `Orientation` | Horizontal, with the tips on the right, vertical, with the tips on top and the root at the bottom, or custom, turned by any angle. The time axis, the scale bar and the clade names turn with the tree, legends and the title do not. Split into pages works on horizontal trees only. | Horizontal<br>Vertical<br>Custom | Horizontal | `Shape` is **Rectangular** |
+| `Orientation` | Horizontal (tips on the right), vertical (tips on top) or turned by any angle. The time axis, the scale bar and the clade names turn with the tree. Split into pages works on horizontal trees only. | Horizontal<br>Vertical<br>Custom | Horizontal | `Shape` is **Rectangular** |
 | `Angle` | Turns the tree clockwise, where 0° is horizontal and 270° is vertical with the tips on top. At other angles the text turns with the tree, and pages and alignment guides are off, as on circular trees. | 0 to 359° | 0° | `Shape` is **Rectangular**, `Orientation` is **Custom** |
-| `Scale bar on a vertical tree` | Turns with the tree, vertical like the branches it measures, or stays horizontal under the root. Both measure the same, since the figure keeps one scale in both directions. The time axis always turns with the tree. | Turns with the tree<br>Horizontal | Turns with the tree | `Shape` is **Rectangular**, `Orientation` is **Vertical**, `Show scale bar` is **On**, `Show time axis (dated trees)` is **Off** |
-| `Text on a vertical tree` | Vertical: every text reads from bottom to top. Horizontal: the tip names read at 45 degrees and the values of nodes and branches across, beside their branch. The number of the scale bar always follows its bar, and the texts of the side plots (category names, heatmap titles, bar values and bar scale) always stay upright. | Vertical<br>Horizontal | Vertical | `Shape` is **Rectangular**, `Orientation` is **Vertical** |
+| `Scale bar on a vertical tree` | Turns with the tree, vertical like the branches, or stays horizontal under the root. | Turns with the tree<br>Horizontal | Turns with the tree | `Shape` is **Rectangular**, `Orientation` is **Vertical**, `Show scale bar` is **On**, `Show time axis (dated trees)` is **Off** |
+| `Text on a vertical tree` | Vertical: every text reads from bottom to top. Horizontal: tip names read at 45 degrees and values across their branch. The texts of the side plots always stay upright. | Vertical<br>Horizontal | Vertical | `Shape` is **Rectangular**, `Orientation` is **Vertical** |
 | `Use branch lengths` | Draws branches proportional to their lengths, when **Off** the tree is a cladogram. | On<br>Off | On |  |
 | `Order nodes`² | Sorts every node by clade size, once, for the whole tree. | Increasing<br>Decreasing |  |  |
-| `Rename tips from a file…` | Renames many tips at once from a two-column file, with the current name first and the new name second. Column headers are optional. A renamed tip keeps its original name underneath, so it stays linked to its tables, alignments, plots and maps. The new name is shown everywhere. The same holds for a tip renamed from its `Right-click` menu. When a tree with renamed tips is exported as Newick or NEXUS, tree2go asks whether to write the new names, as shown in the figure, or the original ones, as in the data. | File |  |  |
+| `Rename tips from a file…` | Renames tips from a two-column file, with the current name first and the new one second. A renamed tip keeps its original name underneath, so it stays linked to its data. When exporting as Newick or NEXUS, tree2go asks whether to write the new names or the original ones. | File |  |  |
 | `Width` | Horizontal size of the tree, without labels. | 80 to 4000 px | 700 px | **Rectangular** layout |
 | `Height` | Vertical distance between neighboring tips. | 3 to 80 px | 18 px | **Rectangular** layout |
 | `Radius` |  | 40 to 3000 px | 320 px | **Circular**, **Fan** or **Unrooted** layout |
@@ -120,7 +120,7 @@ The shape of the tree and its overall size.
 
 ## Tree cloud
 
-Draws the trees of a dated posterior sample (after the burn-in) faintly behind the current tree, using its tip order and time axis. The cloud looks dense where the trees agree and spread out where they differ. It needs a file with several dated trees and a rectangular tree. Its branches follow the angle and the rounded corners of the tree, and it turns with it.
+Draws the trees of a dated posterior sample (after the burn-in) faintly behind the current tree, dense where the trees agree and spread out where they differ. It needs a rectangular tree and a file with several dated trees.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -162,7 +162,7 @@ Width, color and line style of every branch (a value given to a branch from its 
 | `Use a middle color` | Adds a third color for values in the middle of the range. | On<br>Off | On | `Value` is set, `Palette` is **Custom colors** |
 | `Middle values` |  | Color | <img src="img/colors/FFFFBF.svg" alt="#FFFFBF" align="absmiddle"> #FFFFBF | `Value` is set, `Use a middle color` is **On**, `Palette` is **Custom colors** |
 | `High values` |  | Color | <img src="img/colors/D7191C.svg" alt="#D7191C" align="absmiddle"> #D7191C | `Value` is set, `Palette` is **Custom colors** |
-| `Logarithmic scale (log₁₀)` | Uses the base-10 logarithm of the values for the colors, so each tenfold step gets the same share. The legend shows the values themselves, with the value in the middle of the scale (the geometric mean of its ends), to show how the colors are spread. | On<br>Off | Off | `Value` is set |
+| `Logarithmic scale (log₁₀)` | Uses the base-10 logarithm of the values for the colors. The legend also shows the value in the middle of the scale. | On<br>Off | Off | `Value` is set |
 | `Lowest value of the scale` | Fixes the start of the scale, empty uses the lowest value found. | −10¹² to 10¹² |  | `Value` is set |
 | `Highest value of the scale` | Fixes the end of the scale, empty uses the highest value found. | −10¹² to 10¹² |  | `Value` is set |
 | `Show a color legend` |  | On<br>Off | On | `Value` is set |
@@ -251,7 +251,7 @@ Support values, other values read from the tree (such as ages or probabilities),
 
 ### › Support values
 
-> From the tree, a support can be a node name or an annotation (`posterior`, `bootstrap`…). A node name can hold the supports of several analyses, as consensus trees of maximum likelihood and Bayesian inference write them: `98/0.95`, with the parts split by `/`, `|` or `\`, spaces around them allowed, and `-` or `?` for a clade that one analysis did not find (`98/-`, `-/0.95`). The first part is the support, and the second can be shown with *Other node labels* > `Second value`. The support of the node where a clade is collapsed is still shown, with its other node labels.
+> From the tree, a support can be a node name or an annotation (`posterior`, `bootstrap`…). A node name can hold the supports of several analyses, as consensus trees write them: `98/0.95`, split by `/`, `|` or `\`, with `-` or `?` for a clade that one analysis did not find. The first part is the support, and the second can be shown with *Other node labels* > `Second value`.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -345,7 +345,7 @@ Support values, other values read from the tree (such as ages or probabilities),
 
 ### › Pie charts
 
-Pie charts on the tips and on named internal nodes, read from a file. The file can have one pie per line as *Name | {A:0.3, B:0.7}*, as in SIMMAP files, or be a table with the names in the first column and one column per category. Internal nodes go by their names in the tree, as for the other attachments. Each pie adds up to 1, and the tip names move out to make room for it, as they also do for the SIMMAP pies on the tips.
+Pie charts on the tips and on named internal nodes, read from a file: one pie per line as *Name | {A:0.3, B:0.7}*, as in SIMMAP files, or a table with the names in the first column and one column per category.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -363,7 +363,7 @@ Pie charts on the tips and on named internal nodes, read from a file. The file c
 
 The names at the tips, with their font, size, style, color, and where they come from.
 
-> In the texts you write, such as tip names, clade names, legend texts and labels, a part between asterisks switches italics: `Homo *sapiens*` writes *sapiens* upright when the name is in italics, and in italics when it is upright. A backslash keeps the next character as it is: `\_` is an underscore that is not shown as a space, and `\*` an asterisk. An asterisk with no pair is written as it is.
+> In the texts you write, such as tip names, clade names, legend texts and labels, a part between asterisks switches italics: `Homo *sapiens*` writes *sapiens* upright when the name is in italics. Between two asterisks it switches bold: `**Homo** sapiens`, and `***both***` sets both. When a text is edited with a double click, a small bar sets the selected part in italics or bold. A backslash keeps the next character as it is: `\_` is an underscore not shown as a space, and `\*` an asterisk.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -383,6 +383,8 @@ The names at the tips, with their font, size, style, color, and where they come 
 | `Label direction on circular, fan and unrooted trees` | Easy to read flips the labels on the left half, all outward keeps them pointing away from the center. | Easy to read<br>All outward | Easy to read | **Circular**, **Fan** or **Unrooted** layout |
 | `Align labels to the right` | Lines up every name in one column, with guides back to the tips. | On<br>Off | Off | `Shape` is not **Unrooted** |
 | `Alignment guide` | Line from each tip to its aligned name. | Dotted<br>Solid<br>None | Dotted | `Shape` is not **Unrooted**, `Align labels to the right` is **On** |
+| `Second label` › `Show` | A second label after the tip names, from the annotations of the tree or a column of a table, in upright letters. | None, an annotation or a column | None | `Show tip names` is **On** |
+| `Second label` › `Separator` | Written between the name and the second label, with a space on each side. Empty, only a space. | Text | Empty | A source is chosen for the second label |
 
 ¹ Tip names use the color given to the branches of their clade.  
 
@@ -401,6 +403,10 @@ Add a highlight from the `Right-click` menu of a branch or a clade (these option
 | `Ends at` | Where the colored background of a clade ends. | The tree edge<br>The clade labels | The tree edge |  |
 | `Gradient` | Fades the background toward one end. | None<br>Fade out<br>Fade in | None |  |
 | `Corner rounding` |  | 0 to 20 px | 0 px | **Rectangular** layout |
+| `Fill the highlight` | Off leaves only its border. Each clade can also change it from its `Right-click` menu. | On<br>Off | On |  |
+| `Highlight border` | A line around the highlight, drawn opaque over its fill. Each clade can also change it from its `Right-click` menu. | None<br>Solid<br>Dashed<br>Dotted | None |  |
+| `Border color` and `Border width` | The color of the highlight or its own, and the width of the line. Each clade can also change them from its `Right-click` menu. | As the highlight<br>Own, a color, 0.1 to 20 px | As the highlight, 1.2 px | `Highlight border` is not **None** |
+| `Border on the edge` | Where the border lies on the edge of the highlight: inside (so neighboring highlights do not overlap), centred or outside. | Inside<br>Centred<br>Outside | Centred | `Highlight border` is not **None** |
 | `Highlight clades from a file…` | One group per line, as for the clade names, to highlight each group in the next color of the palette (Page settings). Each highlight can then be changed with `Right-click`, like any other. |  |  | A tree is loaded |
 
 ¹ The whole clade, from its own node.  
@@ -418,14 +424,15 @@ Add a highlight from the `Right-click` menu of a branch or a clade (these option
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
 | `Show the names next to the bars` | Off, only the bars are drawn. | On<br>Off | On |  |
+| `Where the names go` | Next to the bar, or inside the highlight of the clade, at its top left. Clades without a highlight keep it next to the bar. A name inside can be dragged within the highlight, which grows to hold it, and its menu sets its position and padding. | Next to the bar<br>Inside the highlight | Next to the bar | `Show the names next to the bars` is **On**, **Rectangular** layout |
 | `Names on circular and fan trees` | Names pointing outward, or written along the arc. | Radial<br>Curved along the arc | Radial | **Circular** or **Fan** layout, `Show the names next to the bars` is **On** |
 | `Position along the arc` | Where a curved name sits along its bar. | Start<br>Center<br>End | Center | **Circular** or **Fan** layout, `Show the names next to the bars` is **On**, `Names on circular and fan trees` is **Curved along the arc** |
 | `Clade bar width` |  | 1 to 12 px | 3 px |  |
-| `Bar color` | The color of the name bars: one color for all, whatever the color of the branches, that of the branches of each clade, or that of its highlight. With the highlight, the names and the bars of clades without a highlight take the one color, so that the names read well over a light highlight. A color given to a bar from its `Right-click` menu comes first. | One color<br>As the branches<br>As the highlight | As the branches |  |
+| `Bar color` | One color for all the name bars, that of the branches of each clade, or that of its highlight. A color given to a bar from its `Right-click` menu comes first. | One color<br>As the branches<br>As the highlight | As the branches |  |
 | `Color of the bars and names` |  | Color | <img src="img/colors/1F1F1F.svg" alt="#1F1F1F" align="absmiddle"> #1F1F1F | `Bar color` is **One color** or **As the highlight** |
 | `Line up the clade bars in one column`¹ | Puts every bar at the same distance. | On<br>Off | On |  |
-| `Clade bar distance from the previous element` | Space between the clade name bars and the layer before it in `Layers`. Changing it moves the clade name bars and every layer after it together, as one block, and making it smaller brings them back the same way. | −200 to 200 px | 6 px |  |
-| `Clade name distance from bar` |  | 0 to 60 px | 6 px |  |
+| `Clade bar distance from the previous element` | Space between the clade name bars and the layer before them. The layers after them move with them. | −200 to 200 px | 6 px |  |
+| `Clade name distance from bar` |  | 0 to 60 px | 6 px | `Where the names go` is **Next to the bar** |
 | `Clade name size` |  | 1 to 200 px | 13 px |  |
 | `Clade names in bold` |  | On<br>Off | On |  |
 | `Clade names in italic` |  | On<br>Off | On |  |
@@ -441,7 +448,7 @@ Extinct tips and grafted fossils. Mark a tip as extinct, or add a fossil lineage
 |:---|:---|:---|:---|:---|
 | `Tips that end before the present are extinct`¹ | In dated trees, marks tips that do not reach the present as fossils. | On<br>Off | On |  |
 | `Tolerance (% of the tree height)` | Tips this close to the present still count as living. At 0, only tips at the present count as living. For very recent fossils, type a smaller value in the box (0.001%, for example). | 0 to 5% (smaller values can be typed) | 0.5% | `Tips that end before the present are extinct` is **On** |
-| `Add † after the names of extinct tips and fossils` | Set by the tree: on when some tips reach the present, so the fossils stand out among the living species, and off when all the tips are fossils, where it would be on every name. It does not change with the time axis. Ticking or unticking it keeps that choice for the summary trees and trees of the same set, until another file is opened, which sets it by its tree again. | On<br>Off | On with living tips, off with fossils only |  |
+| `Add † after the names of extinct tips and fossils` | On when some tips reach the present, and off when all the tips are fossils. Ticking or unticking it keeps that choice until another file is opened. | On<br>Off | On with living tips, off with fossils only |  |
 | `Branches of extinct tips`² | Line style of extinct lineages. | Same<br>Dashed<br>Dotted | Dashed |  |
 
 ¹ In dated trees, when the youngest tip is above 0, as in a fossil-only tree, every tip is extinct (`Right-click` a tip to change it by hand).  
@@ -451,7 +458,7 @@ Extinct tips and grafted fossils. Mark a tip as extinct, or add a fossil lineage
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
-| `Show tips on zero-length branches as sampled ancestors`¹ | Draws sampled ancestors of fossilized birth-death trees as dots on their branch. A tree counts as drawn in time when several living tips end together at the present, or, for trees of fossils only, when it has tips on branches of exactly zero, the node heights of BEAST, or the names BEAST gives the trees of its posterior sample (`STATE_0`, `STATE_1000`…). In a tree of substitutions a zero-length tip is just a very short branch, so the option is greyed out. | On<br>Off | On | The tree is drawn in time |
+| `Show tips on zero-length branches as sampled ancestors`¹ | Draws the sampled ancestors of fossilized birth-death trees as dots on their branch. Available only in trees drawn in time, where a zero-length tip is a sampled ancestor and not just a very short branch. | On<br>Off | On | The tree is drawn in time |
 | `Dot size` |  | 0.5 to 10 px | 3 px | `Show tips on zero-length branches as sampled ancestors` is **On**, on a tree drawn in time |
 | `Dot color` |  | Color | <img src="img/colors/1F1F1F.svg" alt="#1F1F1F" align="absmiddle"> #1F1F1F | `Show tips on zero-length branches as sampled ancestors` is **On**, on a tree drawn in time |
 | `Names` | Side of the branch where their names go. | Above the branch<br>Below the branch | Above the branch | `Show tips on zero-length branches as sampled ancestors` is **On**, on a tree drawn in time |
@@ -463,7 +470,7 @@ Extinct tips and grafted fossils. Mark a tip as extinct, or add a fossil lineage
 
 ## Phylogenetic networks
 
-Networks written in extended Newick (eNewick), as PhyloNet, SNaQ or Dendroscope write them. A node with two parents appears twice with the same label: `#H` (hybridization), `#LGT` (lateral gene transfer) or `#R` (recombination). The occurrence with a subtree, like `(6)#H7`, is the hybrid node, the one that receives, and the bare `#H7` hangs from the donor lineage. A hybrid node has two parents. The major edge brings most of its genome (γ above 0.5) and the minor edge brings the rest, as in introgression. Without the minor edges, what remains is the major tree, drawn with solid lines. A network cannot be rerooted on or below a hybrid node, since both of its parents must stay above it. Gamma (γ), the last field of `name:length:support:γ`, is the share of the genome inherited through each line. Click a line or its value to select it, and `Right-click` it to change only that one. Save Newick writes the network back in eNewick.
+Networks written in extended Newick (eNewick), as PhyloNet, SNaQ or Dendroscope write them. A node with two parents appears twice with the same label: `#H` (hybridization), `#LGT` (lateral gene transfer) or `#R` (recombination). The occurrence with a subtree, like `(6)#H7`, is the hybrid node, and the bare `#H7` hangs from the donor lineage. The major edge brings most of the genome (γ above 0.5) and the minor edge the rest. Without the minor edges, what remains is the major tree. Gamma (γ) is the last field of `name:length:support:γ`. A network cannot be rerooted on or below a hybrid node. `Save Newick` writes it back in eNewick.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -478,7 +485,7 @@ Networks written in extended Newick (eNewick), as PhyloNet, SNaQ or Dendroscope 
 | `Thickest (γ = 1)` | Width of a line with γ = 1. With γ = 0.3, a line sits 30% of the way from the thinnest to the thickest. | 0.1 to 30 px | 4 px | `Show the reticulations` is **On**, `Width from γ` is **On** |
 | `Dash length` |  | 0.5 to 50 px | 4 px | `Show the reticulations` is **On** |
 | `Gap between dashes` |  | 0.5 to 50 px | 3 px | `Show the reticulations` is **On** |
-| `Style` | Major tree: the tree of the major edges, with each minor edge drawn from the donor to the hybrid node. Full network: each hybrid node is a point of its own, where the major edge (from its parent, in the color of its type) and the minor edge (from the donor, in a lighter shade) arrive as curves, and one branch goes on from there. | Major tree<br>Full network | Major tree | `Show the reticulations` is **On** |
+| `Style` | Major tree: the tree of the major edges, with each minor edge drawn from the donor to the hybrid node. Full network: each hybrid node is a point of its own, where the major and the minor edge arrive as curves. | Major tree<br>Full network | Major tree | `Show the reticulations` is **On** |
 | `Arrows` | Arrow heads toward the hybrid (the receiver), toward the donor, at both ends or none. | None<br>To hybrid<br>To donor<br>Both | To hybrid | `Show the reticulations` is **On** |
 | `Arrow head size` | Length of each arrow head. It is always a little wider than the line. | 1 to 80 px | 8 px | `Show the reticulations` is **On**, `Arrows` is not **None** |
 | `Line` |  | Straight<br>Curved | Curved | `Show the reticulations` is **On**, `Style` is **Major tree** |
@@ -539,9 +546,9 @@ An axis of ages for dated trees, with the geologic time scale, guide lines and s
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
-| `Age of the youngest tip`¹ | Age where the axis starts. The ages written in labels count from it too, as the axis does. This includes node and branch age annotations (height, age, and their medians, means and intervals), the ages of tree sets and the ages of the tips. Only the numbers shown change, the tree keeps its own heights. When it is older than 0, all the tips are extinct, with the axis shown or not, and the ages of the labels use it in the same way. Deleting the youngest tips of a dated tree raises it by how much older the new youngest tip is, so the axis still gives the true ages, and the age densities, HPD bars and age labels from the tree set or the annotations stay on their nodes. The clades above a deleted clade keep its tips in mind, so they still find their own clade in the tree set. A new summary tree, a tree of the set or a new file brings it back to the age given here. | −10⁶ to 10⁶ | 0 | `Show time axis (dated trees)` is **On** |
+| `Age of the youngest tip`¹ | Age where the axis starts. Ages written in labels (node ages, tree set ages, tip ages) count from it too, with the axis shown or not. When it is older than 0, all the tips are extinct. Deleting the youngest tips of a dated tree raises it, so the axis and the ages stay true. A new summary tree, a tree of the set or a new file brings it back to the age given here. | −10⁶ to 10⁶ | 0 | `Show time axis (dated trees)` is **On** |
 | `Time units per branch length unit`² | Factor that turns branch lengths into ages. | 10⁻⁹ to 10⁹ | 1 | `Show time axis (dated trees)` is **On** |
-| `Oldest age of the axis` | Stretches the axis, and the geologic time scale with it, past the root to an older age, for example to cover the age density or HPD bar of the root. Empty, the axis starts at the root. Only older ages than the root apply. | Age, in the units of the axis | Auto | `Show time axis (dated trees)` is **On**, **Rectangular** layout |
+| `Oldest age of the axis` | Stretches the axis and the geologic time scale past the root to an older age, for example to cover the age density of the root. | Age, in the units of the axis | Auto | `Show time axis (dated trees)` is **On**, **Rectangular** layout |
 | `Axis title` |  | Text | Ma | `Show time axis (dated trees)` is **On** |
 | `Show units next to the youngest value` | Writes the units after the first number of the axis. | On<br>Off | Off | `Show time axis (dated trees)` is **On** |
 | `Units` |  | Text | Ma | `Show time axis (dated trees)` is **On**, `Show units next to the youngest value` is **On** |
@@ -597,7 +604,7 @@ Boundaries follow the GSA Geologic Time Scale v. 6.0.
 | `Box border color` |  | Color | <img src="img/colors/333333.svg" alt="#333333" align="absmiddle"> #333333 | `Show time axis (dated trees)` is **On**, `Show geologic boxes with official colors` is **On**, `Box border width` is **On** |
 | `Tree background`¹ | Shades the area behind the tree by geologic interval, or marks intervals of your own. | None<br>Colors<br>Stripes<br>Custom | None | `Show time axis (dated trees)` is **On** |
 | `Background intervals` | Intervals used to shade the background. | Era<br>Period<br>Epoch<br>Age<br>Ticks | Period | `Show time axis (dated trees)` is **On**, `Tree background` is **Colors** or **Stripes** |
-| `Intervals` | Intervals of your own, each written as two ages joined by a dash and separated by commas, for example `66-56, 201.4-145`. To give one its own color, add it after a colon: `66-56:#F2A65A`. The ticks and ages of the axis stay as they are set, so a period can be marked while the axis shows another scale. | Text |  | `Show time axis (dated trees)` is **On**, `Tree background` is **Custom** |
+| `Intervals` | Intervals of your own, written as ages joined by a dash and separated by commas, as `66-56, 201.4-145`, with an optional color after a colon: `66-56:#F2A65A`. | Text |  | `Show time axis (dated trees)` is **On**, `Tree background` is **Custom** |
 | `Draw as` | A band of color over each interval, lines at its two limits, or both. | Band<br>Lines<br>Both | Band | `Show time axis (dated trees)` is **On**, `Tree background` is **Custom** |
 | `Band color` | The color of the intervals without one of their own. | Color | <img src="img/colors/8C8C8C.svg" alt="#8C8C8C" align="absmiddle"> #8C8C8C | `Show time axis (dated trees)` is **On**, `Tree background` is **Custom**, `Draw as` is not **Lines** |
 | `Background opacity` |  | 0.05 to 1 | 0.25 | `Show time axis (dated trees)` is **On**, `Tree background` is not **None** |
@@ -610,7 +617,7 @@ Boundaries follow the GSA Geologic Time Scale v. 6.0.
 
 ### › Second axis
 
-A plain second axis with the same ages but its own ticks, for example every 10 above an axis every 50. It can go on either side of the tree and starts on the side opposite the axis already there. It stacks beyond whatever is already on its side. The grid follows the main axis.
+A plain second axis with the same ages but its own ticks, for example every 10 above an axis every 50, on either side of the tree.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -622,6 +629,15 @@ A plain second axis with the same ages but its own ticks, for example every 10 a
 | `Title` |  | Text |  | `Show a second axis` is **On** |
 | `Distance from the previous element` | Space between the second axis and what is already on its side. | 0 to 200 px | 8 px | `Show a second axis` is **On** |
 
+### › Time highlights
+
+Lines at an age and ranges between two ages, drawn over the time axis and behind the tree, without changing the axis. Each has its ages (as the axis gives them) and color, and a line also its width and style. They can be hidden, reordered (higher ones in front) and removed. On circular and fan trees, a line is a ring and a range a band.
+
+| Option | Description | Values | Default | Appears when |
+|---|---|---|---|---|
+| `Reach down to the axis` | All the lines and ranges go down to the axis instead of stopping at the last tip. | On<br>Off | Off |  |
+| `Reach up to the top of the highlights of clades` | All the lines and ranges go up to the top of the highlights of clades, such as one with its name inside, instead of stopping at the first tip. | On<br>Off | Off |  |
+
 ## Ancestral reconstructions
 
 Ancestral states from a SIMMAP file, shown as pie charts on the nodes and colored branches.
@@ -629,7 +645,7 @@ Ancestral states from a SIMMAP file, shown as pie charts on the nodes and colore
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
 | `States` | Colors of the states found in the SIMMAP maps, each listed as *State: name*. The legend shows the names of the states alone. | One color per state found in the maps |  | A SIMMAP file is attached |
-| `Show the reconstructions` | Each tab keeps its own SIMMAP: a copy of the tree or an extracted clade takes the SIMMAP of its tree, another tree loaded in a new tab starts without one. Hides the pies, the branch colors, the values and the legend of the SIMMAP at once, and shows them again as they were. | On<br>Off | On | A SIMMAP is attached |
+| `Show the reconstructions` | Hides or shows the pies, branch colors, values and legend of the SIMMAP at once. Each tab keeps its own SIMMAP. | On<br>Off | On | A SIMMAP is attached |
 | `Show pies on the nodes` | Pie charts with the probability of each state. | On<br>Off | On |  |
 | `Pie border`, `Border color` and `Border width` | The border of the pies: that of the node dots (as set in **Nodes**), none, or their own. The legend takes it too. | As the node dots<br>None<br>Solid<br>Dashed<br>Dotted, a color, 0.05 to 20 px | As the node dots | `Show pies on the nodes` is **On** |
 | `Show on`¹ | Which nodes get pies. | All nodes<br>Internal<br>Tips | Internal | `Show pies on the nodes` is **On** |
@@ -657,7 +673,7 @@ Ancestral states from a SIMMAP file, shown as pie charts on the nodes and colore
 
 ## Attachments
 
-Tables (CSV or TSV) and other files that add data to the tree. Rows are matched to tips and internal nodes by name. When another tree is opened while files are attached, tree2go says how many tips of the new tree each file matches, and asks whether to keep them or remove them all. Projects can be saved with the attached files (tables, SIMMAP, MCMC log, alignments, pie charts and images), so that anyone who opens them sees the same figure, or without them, and the window shows the size of each.
+Tables (CSV or TSV) and other files that add data to the tree, matched to tips and internal nodes by name. When another tree is opened, tree2go says how many of its tips each file matches, and asks whether to keep them. Projects can be saved with or without the attached files.
 
 Attached tables are never used automatically. Every plot and every style drawn from a table starts on None until you choose it, so a table that matches a tree by chance (a tip, or support values read as names of internal nodes) changes nothing.
 
@@ -673,7 +689,7 @@ Bars, categories and a heatmap drawn next to the tips, from the attached tables.
 
 ### › Layers
 
-The side plots are layers next to the tips. The first in the list is the nearest to the tree, and each one starts where the one before it ends. Drag a layer or use its arrows to move it, and click its eye to hide it. A hidden layer keeps its table and settings but is not drawn and takes no room, and its options are grayed out until it is shown again. Layers not in use are listed grayed out as *not in use*, and layers that the layout of the tree does not draw (the alignment and the heatmap on circular and fan trees) as *not visible*. With the clade names first, their bars go right after the tip names. On circular and fan trees the clade name bars always go around the outside, whatever their place in the list.
+The side plots are layers next to the tips. The first in the list is the nearest to the tree, and each starts where the one before it ends. A hidden layer keeps its settings but takes no room. Layers that are not used, or that the layout does not draw (the alignment and the heatmap on circular and fan trees), are marked as such. On circular and fan trees the clade name bars always go around the outside.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -692,7 +708,7 @@ The side plots are layers next to the tips. The first in the list is the nearest
 | `Color the bars by named clade` | Each bar takes the color of the named clade its tip belongs to: the color given to the name bar of the clade, or else its highlight, or else the color of its branches. | On<br>Off | Off | A table is chosen for the bars |
 | `Show as proportions` | Stacks the columns as parts of a whole. | On<br>Off | Off | A table is chosen for the bars |
 | `Show them as` | Writes the parts as proportions or percentages. | Proportion<br>Percentage | Proportion | A table is chosen for the bars, `Show as proportions` is **On** |
-| `Logarithmic scale (log₁₀)` | Draws the bars on a base-10 logarithmic scale, so each tenfold step takes the same length, for values of very different sizes. The bars start one decade at or below the smallest value, the scale under the bars marks the decades, and the values shown keep the values themselves. Values of zero or below are not drawn. | On<br>Off | Off | A table is chosen for the bars, with one column, `Show as proportions` is **Off** |
+| `Logarithmic scale (log₁₀)` | Draws the bars on a base-10 logarithmic scale, for values of very different sizes. The scale marks the decades, and the values shown are the values themselves. Values of zero or below are not drawn. | On<br>Off | Off | A table is chosen for the bars, with one column, `Show as proportions` is **Off** |
 | `Show the values next to the bars` |  | On<br>Off | Off | A table is chosen for the bars, `Show as proportions` is **On** |
 | `Value size` |  | 1 to 100 px | 9 px | A table is chosen for the bars, `Show the values next to the bars` is **On**, `Show as proportions` is **On** |
 | `Upper limit of the bars` | Value at the end of the bar area, empty uses the highest value. | 0 to 10¹² |  | A table is chosen for the bars |
@@ -726,12 +742,12 @@ The side plots are layers next to the tips. The first in the list is the nearest
 | `Border color` |  | Color | <img src="img/colors/1F1F1F.svg" alt="#1F1F1F" align="absmiddle"> #1F1F1F | A table is chosen for the categories, `Shape border` is not **None** |
 | `Border width` |  | 0.05 to 50 px | 1 px | A table is chosen for the categories, `Shape border` is not **None** |
 | `Number of dashes or dots` |  | 1 to 60 | 12 | A table is chosen for the categories, `Shape border` is **Dashed** or **Dotted** |
-| `Squares follow the circle` | On circular and fan trees, draws each square as a ring sector. All the columns of a tip take the same angle, that of a square on the ring nearest the center, so the cells of a tip make one band that widens away from the center, or towards it when the tree is turned inside out. | On<br>Off | On | A table is chosen for the categories, `Shape` is **Squares**, **Circular** or **Fan** layout |
-| `Width of the bands` | The share of the space of each tip that its band takes. At 100%, the bands of neighboring tips touch, and each column becomes a ring. Empty, the bands are as wide as a square on the ring nearest the center. | 1 to 100% | Auto | A table is chosen for the categories, `Shape` is **Squares**, `Squares follow the circle` is **On**, **Circular** or **Fan** layout |
+| `Squares follow the circle` | On circular and fan trees, draws each square as a ring sector, so the cells of a tip make one band. | On<br>Off | On | A table is chosen for the categories, `Shape` is **Squares**, **Circular** or **Fan** layout |
+| `Width of the bands` | The share of the space of each tip that its band takes. At 100%, each column becomes a ring. | 1 to 100% | Auto | A table is chosen for the categories, `Shape` is **Squares**, `Squares follow the circle` is **On**, **Circular** or **Fan** layout |
 | `Turn circular and fan trees inside out` | Puts the tree outside and the categories inside the circle. | On<br>Off | Off | A table is chosen for the categories, **Circular** or **Fan** layout |
 | `Show a legend` | One entry per column, in its color and shape, and one for the absent shapes. | On<br>Off | On | A table is chosen for the categories |
 | `Show the column titles` |  | On<br>Off | On | A table is chosen for the categories, **Rectangular** layout |
-| `Title angle` |  | 45°<br>Vertical | 45° | A table is chosen for the categories, **Rectangular** layout, `Show the column titles` is **On**, `Orientation` is not **Vertical** |
+| `Title angle` | The same angle as the titles of the heatmap by default. Each title can be renamed with a double click, or from its `Right-click` menu. | 0 to 90° | 45° | A table is chosen for the categories, **Rectangular** layout, `Show the column titles` is **On**, `Orientation` is not **Vertical** |
 | `Title typeface` |  | Same as the labels |  | A table is chosen for the categories, **Rectangular** layout, `Show the column titles` is **On** |
 | `Titles in bold` |  | On<br>Off | Off | A table is chosen for the categories, **Rectangular** layout, `Show the column titles` is **On** |
 | `Titles in italic` |  | On<br>Off | Off | A table is chosen for the categories, **Rectangular** layout, `Show the column titles` is **On** |
@@ -757,14 +773,14 @@ The side plots are layers next to the tips. The first in the list is the nearest
 | `Space between columns` |  | 0 to 20 px | 1 px | A table is chosen for the heatmap |
 | `Distance from the previous element` | Space between the heatmap and the layer before it in `Layers`. Changing it moves the heatmap and every layer after it together, as one block, and making it smaller brings them back the same way. | 0 to 100 px | 10 px | A table is chosen for the heatmap |
 | `Column titles` | The names of the columns above the heatmap. Each one can be renamed from its `Right-click` menu or with a double click, only the title shown changes. | On<br>Off | On | A table is chosen for the heatmap |
-| `Title angle` |  | 0 to 90° | 60° | A table is chosen for the heatmap, `Column titles` is **On**, `Orientation` is not **Vertical** |
+| `Title angle` |  | 0 to 90° | 45° | A table is chosen for the heatmap, `Column titles` is **On**, `Orientation` is not **Vertical** |
 | `Title size` |  | 1 to 100 px | 9 px | A table is chosen for the heatmap, `Column titles` is **On** |
 | `Title color` |  | Color | <img src="img/colors/333333.svg" alt="#333333" align="absmiddle"> #333333 | A table is chosen for the heatmap, `Column titles` is **On** |
 | `Show legend` | With one column, the legend shows its values, with several, Low and High (one scale for all of them). Its texts can be changed from its `Right-click` menu. | On<br>Off | On | A table is chosen for the heatmap |
 
 ### › Alignment
 
-A sequence alignment (FASTA) next to the tips, matched by name. The cells are square, as tall as the rows, so the width decides how many sites fit. When more sites are asked than fit, the rows become a barcode where each column is compared with its most common residue. Protein alignments are detected automatically. When fewer than 90% of the letters (gaps and N aside) are A, C, G, T or U, the file is read as protein. Their residues are colored by chemistry, in eight groups like the Clustal scheme, each with its own color: hydrophobic, positive, negative, polar, cysteine, glycine, proline and aromatic. Ambiguous letters (X, B, Z…) take the color for other or ambiguous ones.
+A sequence alignment (FASTA) next to the tips, matched by name. The cells are as tall as the rows, so the width decides how many sites fit. When they do not fit, the rows become a barcode where each column is compared with its most common residue. Protein alignments are detected automatically and colored by chemistry, in eight groups as in the Clustal scheme.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -782,6 +798,7 @@ A sequence alignment (FASTA) next to the tips, matched by name. The cells are sq
 | `Tick length` |  | 0 to 30 px | 4 px | `Alignment` is not **None**, `Site numbers` is **On** |
 | `Color of numbers and ticks` |  | Color | <img src="img/colors/555555.svg" alt="#555555" align="absmiddle"> #555555 | `Alignment` is not **None**, `Site numbers` is **On** |
 | `Letters in the cells (when large enough)` |  | On<br>Off | On | `Alignment` is not **None** |
+| `Show bases like the most common as dots` and `Color of the dots` | With one square per base, the bases like the most common one of their site are drawn as a dot, with no background, so only those that differ stand out (. . A . . T). Gaps keep their color. | On<br>Off, a color | Off, gray | `Alignment` is not **None**, the sites shown fit as one square per base (not a barcode) |
 | `Adenine (A)` |  | Color | <img src="img/colors/5CB85C.svg" alt="#5CB85C" align="absmiddle"> #5CB85C | `Alignment` is not **None**, a DNA alignment |
 | `Cytosine (C)` |  | Color | <img src="img/colors/4A86C5.svg" alt="#4A86C5" align="absmiddle"> #4A86C5 | `Alignment` is not **None**, a DNA alignment |
 | `Guanine (G)` |  | Color | <img src="img/colors/F0AD4E.svg" alt="#F0AD4E" align="absmiddle"> #F0AD4E | `Alignment` is not **None**, a DNA alignment |
@@ -806,7 +823,7 @@ Placement and look of every legend or scale bar. Hover an element on the canvas 
 | Option | Description | Values | Default | Appears when |
 |:---|:---|:---|:---|:---|
 | `Show legends` | Shows or hides every legend of the figure. It shows a tick when all are shown, a dash when only some are, and is empty when none are. A click on a dash shows them all. | On<br>Off | On |  |
-| List of legends | Every legend the figure has, as the layers of the side plots, each with an eye to show or hide it. A legend hidden from its `Right-click` menu (`Hide this legend`) comes back from here. Hidden legends keep their place and look, and are left out of exports. | On<br>Off | On | The figure has legends |
+| List of legends | Every legend of the figure, each with an eye to show or hide it. Hidden legends keep their place and look, and are left out of exports. | On<br>Off | On | The figure has legends |
 
 ### › Place
 
@@ -825,7 +842,7 @@ Placement and look of every legend or scale bar. Hover an element on the canvas 
 | `Title size` |  | 1 to 100 px | 10 px |  |
 | `Bold titles` |  | On<br>Off | On |  |
 | `Symbol size` | Size of the symbols relative to the text. | 0.5 to 3× | 1× |  |
-| `Symbol border width` | In the `Right-click` menu of a legend: the width of the border of its symbols. Empty, they take the border of what they stand for (pies, node dots, support circles), 0 takes it away, a width on symbols with no border gives them one, in the color of the text. | px | Empty |  |
+| `Symbol border width` | In the `Right-click` menu of a legend: the width of the border of its symbols. Empty, they take the border of what they stand for, and 0 removes it. | px | Empty |  |
 | `Space between symbol and text` |  | 0 to 40 px | 8 px |  |
 | `Space between rows` |  | 0 to 30 px | 4 px |  |
 | `Space between legends` | Space between legends stacked together. | 0 to 60 px | 14 px |  |
@@ -833,7 +850,7 @@ Placement and look of every legend or scale bar. Hover an element on the canvas 
 
 ## Split into pages
 
-Split a long rectangular tree into pages of the same width, each with a small map of the whole tree. Every page is as wide as the tree, its maps, the time axis and geologic time scale (also where they reach past the root, with *Oldest age of the axis*) and whatever is shown beside the rows of the tree, such as tip names, side plots and clade names (hidden layers, and the column titles above the plots, do not count), the last page takes the time axis below it. The maps of the pages, when unlocked, can be selected together with `Shift` + click and moved together.
+Split a long rectangular tree into pages of the same width, each with a small map of the whole tree. Every page is as wide as everything shown beside the rows of the tree (tip names, side plots, clade names) and the time axis with its geologic scale, and the last page takes the time axis below it.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -868,7 +885,7 @@ Split a long rectangular tree into pages of the same width, each with a small ma
 
 ## Geography
 
-Maps for the figure, from a file of your own or downloaded, with the records of a table drawn on them. Each map is an image that moves, aligns and shows guides like any other, numbered, and drawn behind the tree. Its `Right-click` menu sets its name, its lines, fill, the area shown (the whole map, only around the points with a margin, or a custom view), its scale as 1:X, a frame (its color and width) and coordinates. With coordinates, the frame is shown unless it is set to Hide. Inside its frame, the map has a background, white by default, so that what lies behind it does not show through, it can be given another color or made transparent from the same menu. Its proportions can be unlocked (`Position and size`, `Proportions`). The frame then takes any shape, and the map shows more or less of its area to fill it, centered and never stretched. With the map selected, `Ctrl` + drag moves its view inside its frame and `Ctrl` + scroll zooms in and out, as in a GIS, and the area becomes custom. Each map has its own points, projection, styles and lines. The options below `Map` belong to the map chosen there, and appear once a map is on the figure. Points on GPlates coastline maps are automatically reconstructed to the map's age and plate model. The map and its points must use the same coordinate system, either both in degrees (WGS84), projected together, or both in the same planar system (meters), drawn as they are. When they may not match (latitudes beyond ±90°, degrees against meters, or most points outside the map), a window says so, with what the `.prj` file of the map says.
+Maps for the figure, from a file of your own or downloaded, with the records of a table drawn on them. Each map is an image drawn behind the tree, and its `Right-click` menu sets its lines, fill, the area shown, its scale, frame, background and coordinates. With its proportions unlocked, the frame takes any shape and the map fills it without stretching. With the map selected, `Ctrl` + drag moves its view and `Ctrl` + scroll zooms. The options below `Map` belong to the map chosen there. Points on GPlates coastline maps are reconstructed to the age and plate model of the map. The map and its points must use the same coordinate system, both in degrees (WGS84) or both in the same planar system (meters), and tree2go warns when they may not match.
 
 ### › Add a map
 
@@ -877,7 +894,7 @@ Maps for the figure, from a file of your own or downloaded, with the records of 
 | `Map from a shapefile…` | Reads a `.shp` file, or a `.zip` with its `.shp`, `.dbf` and `.prj`. Very detailed maps are simplified as they load. |  |  | Always |
 | `Load from Natural Earth` | Downloads one layer (land, countries or coastlines) at the resolution chosen, as a map. Once loaded, the map is kept in the app, and in projects saved with their attached files. | 1:110 million<br>1:50 million<br>1:10 million<br>Land<br>Countries<br>Coastlines | 1:110 million, land | Internet connection available |
 | `Load the Coastlines of the past (GPlates)` | Downloads the coastlines of an age and a plate model as a map (0 to 1000 Ma). Its points are reconstructed to the same age and model. | Scotese 2016 (PALEOMAP)<br>Müller et al. (2019)<br>Merdith et al. (2021) | 50 Ma, Scotese 2016 (PALEOMAP) | Internet connection available |
-| `Maps loaded` | Every map loaded, each in its own box, with its number of shapes and its units (degrees or planar units). A map deleted from the figure stays loaded. `Show it on the figure` brings it back, and `Add it again as a new map` adds another copy with settings of its own. `Remove` unloads it. |  |  | A map is loaded |
+| `Maps loaded` | Every map loaded, with its number of shapes and its units. A map deleted from the figure stays loaded and can be shown again or added as a new copy. |  |  | A map is loaded |
 
 ### › Map
 
@@ -888,13 +905,13 @@ Maps for the figure, from a file of your own or downloaded, with the records of 
 
 ### › Coordinates of a map
 
-From the `Right-click` menu of a map you can add ticks with their coordinates on the chosen edges, outside its frame (shown with them). In degrees, each meridian and parallel is placed where it crosses the frame, so they follow any projection and a custom view. Where they would overlap, as at the top of Mollweide, only those with room are written. Planar maps get the coordinates in their own units.
+From the `Right-click` menu of a map you can add ticks with their coordinates on the chosen edges. In degrees, they follow the projection and the view, and where they would overlap only those with room are written.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
 | `Edges` | Where the coordinates go. | Bottom<br>Left<br>Top<br>Right | None | Always |
 | `Longitudes every` and `Latitudes every` (0 for automatic) | Degrees between two ticks, one interval for each axis (`X every` and `Y every`, in its units, on a planar map). | 0 and up | 0 | An edge is chosen |
-| `Format` | 45.50°W (with the decimals chosen, with none, degrees alone, 45°W), −45.50° (the sign gives the side, without letters), 45°30′W, or 45°30′00″W, always written in full. Longitudes past 180°, on a view across the antimeridian, are written as the meridian they are (190°W as 170°E), and 180° without a letter. | Degrees (N, S, E, W)<br>Degrees (+ and −)<br>Degrees and minutes (DM)<br>Degrees, minutes and seconds (DMS) | Degrees | An edge is chosen, a map in degrees |
+| `Format` | 45.50°W, −45.50° (the sign gives the side), 45°30′W or 45°30′00″W. Longitudes past 180° are written as the meridian they are (190°W as 170°E). | Degrees (N, S, E, W)<br>Degrees (+ and −)<br>Degrees and minutes (DM)<br>Degrees, minutes and seconds (DMS) | Degrees | An edge is chosen, a map in degrees |
 | `Decimals` |  | 0 and up | 0 | An edge is chosen |
 | `Tick length` and `Tick width` |  | px | 4 px and 0.8 px | An edge is chosen |
 | `Space to the numbers` |  | px | 2 px | An edge is chosen |
@@ -902,7 +919,7 @@ From the `Right-click` menu of a map you can add ticks with their coordinates on
 
 ### › Points
 
-One row per record, with the species in the first column, as attached in Attachments. Records at the same place are drawn once. Larger points are drawn behind smaller ones, so they never hide them. With `Info on hover`, a point shows its species, its longitude (x), its latitude (y) and how many records it holds. A click selects a point and `Shift-click` adds or removes points. The `Right-click` menu gives the point, or all the selected ones, a style of their own (color, size, shape, border), which wins over the panel.
+One row per record, with the species in the first column. Records at the same place are drawn once, and larger points are drawn behind smaller ones. With `Info on hover`, a point shows its species, coordinates and number of records. The `Right-click` menu gives the selected points a style of their own (color, size, shape, border).
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
@@ -916,8 +933,8 @@ One row per record, with the species in the first column, as attached in Attachm
 | `Value for the size` | A column of the records, a tip annotation of the tree, or a column of another table (by species). | None<br>The columns and annotations found | None | `Table` is chosen, `Size` is **By a value** |
 | `Smallest` |  | 0.5 to 40 px | 2.5 px | `Table` is chosen, `Size` is not **One size** |
 | `Largest` |  | 0.5 to 60 px | 12 px | `Table` is chosen, `Size` is not **One size**, or with grouping |
-| `Show a legend` | A legend of the colors of the points, when they follow named clades, highlights (one entry per highlighted clade, by its name when it has one), categories or a gradient, with an entry for the species outside any clade and for grouped points of several colors. And a legend of their sizes, when they follow the number of records or a value. | On<br>Off | On | `Table` is chosen |
-| `Color` | One color, the color of the named clade of the species (the same as the bars colored by clade: the color given to its name bar, its highlight, the color of its branches, or one from the palette), the color of the highlight of its clade, a color per category, or a gradient along a value. Species outside any named or highlighted clade, or without a value, are gray. | One color<br>By named clade<br>As the highlight of its clade<br>By a category<br>By a value (gradient) | One color | `Table` is chosen |
+| `Show a legend` | A legend of the colors of the points (clades, highlights, categories or a gradient), and one of their sizes when they follow the number of records or a value. | On<br>Off | On | `Table` is chosen |
+| `Color` | One color, the color of the named clade of the species, the color of its highlight, a color per category, or a gradient along a value. Species outside any clade, or without a value, are gray. | One color<br>By named clade<br>As the highlight of its clade<br>By a category<br>By a value (gradient) | One color | `Table` is chosen |
 | `Point color` |  | Color | <img src="img/colors/C8553D.svg" alt="#C8553D" align="absmiddle"> #C8553D | `Table` is chosen, `Color` is **One color** |
 | `Value for the color` | Works like the value for the size but is independent of it, so the color and the size can follow different values. | None<br>The columns and annotations found | None | `Table` is chosen, `Color` is **By a category** or **By a value** |
 | `Palette` |  | The palettes of the app | Viridis | `Table` is chosen, `Color` is **By a value** |
@@ -954,21 +971,21 @@ Pictures (PNG or JPG) placed on the page¹.
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
 | `Add image` | Places a PNG or JPG on the page, for example a silhouette. |  |  |  |
-| `Add label` | A text you can place anywhere, for example a name inside the tree. It moves, aligns with branches, labels and clades, shows distance guides and takes arrows like an image, and is exported as text. `Right-click` it to write it and choose its size, color, bold, italic and typeface. |  |  | A tree is loaded |
-| `Add density plot` | A density plot (or histogram) of a value of the tree or of a table, drawn by the app as an image that moves, resizes and aligns like the others. `Right-click` it to choose the values and its look. `Values from` picks the origin: **From tree** (branch lengths and Support values when the nodes have them), **Tree annotations** (such as rates or HPD) or **Attached files** (a column of a table). Its fill can follow the color scale of the branches or of the dots. |  |  | A tree is loaded |
-| `Add LTT plot` | A lineages-through-time plot of a tree with ages, drawn by the app as an image that moves, resizes and aligns like the others. It counts lineages cumulatively (every lineage that has appeared) or alive at each time, at every event or in time bins, and can hold several lines, each for the whole tree or a named clade, with or without fossils and with its own name in the legend. The tree can show faintly behind, and the plot can be stretched freely. Its time axis takes the ages of the tips, or the age of the youngest tip set in Time axis. `Right-click` it to add lines and change its look. |  |  | A tree is loaded |
-| `Draw arrow` | An arrow to point at something. Drag it by its body to move it, or drag one of its ends to anchor it to a node, to the start or the end of the name of a tip, to the start, middle or end of a clade name bar or to its name, or to any of the nine points of an image or of any other visual element (text labels, density and LTT plots, maps). An anchored end follows what it is attached to when it moves. `Right-click` it for its look. |  |  | A tree is loaded |
+| `Add label` | A text placed anywhere on the figure, exported as text. `Right-click` it to write it and choose its size, color, bold, italic, typeface, background, corner rounding, border and padding (top, right, bottom, left, as `4, 14` or `2, 20, 2, 4`). |  |  | A tree is loaded |
+| `Add density plot` | A density plot (or histogram) of a value of the tree, its annotations or a table. `Right-click` it to choose the values and its look. Its fill can follow the colors of the branches or the dots. |  |  | A tree is loaded |
+| `Add LTT plot` | A lineages-through-time plot of a tree with ages. It counts lineages cumulatively or alive at each time, and can hold several lines, each for the whole tree or a clade, with or without fossils. `Right-click` it to add lines and change its look. |  |  | A tree is loaded |
+| `Draw arrow` | An arrow that points at something. Its ends can be anchored to nodes, tip names, clade name bars or any point of an image or other visual element, and then follow it. `Right-click` it for its look. |  |  | A tree is loaded |
 | `Image list` | Click a row to select its image. |  |  | An image is added |
 | `Replace` | Swaps the picture, keeping its place and width. |  |  | An image is added |
 | `Remove` |  |  |  | An image is added |
 
-¹ Drag an image to move it, drag a corner to resize it (proportions are kept), or just outside a corner to rotate it. `Right-click` it for position, shape, size, opacity, rotation, mirror, layer and alignment. On rectangular trees, dotted guides show the distance to the nearest branch, tip label or axis, click a number to type an exact distance. On circular and fan trees, the guides cross the middle of the tree (the circle, or the sector of a fan, out to the names and side plots around it) and show how far the middle of the image is from it, each way: click a number to type it, `0` centers it, and while dragging, the middle of the image is pulled onto the middle of the tree when it comes within a few pixels. The same goes for unlocked legends, the scale bar and the maps of the pages. Arrow keys move it 1 px (10 px with `Shift`). To align it, select the image, `Shift-click` a branch, label or clade, and `Right-click` the image for more options. Alignment works better with rectangular views.
+¹ Drag an image to move it, a corner to resize it, or just outside a corner to rotate it. `Right-click` it for position, shape, size, opacity, rotation, mirror, layer and alignment. Dotted guides show the distance to the nearest branch, label or axis (on circular and fan trees, to the middle of the tree), and a click on a number sets it exactly. On circular and fan trees, a dragged image snaps to the middle of the tree. Arrow keys move it 1 px (10 px with `Shift`).
 
 ## Tanglegram
 
-This tree and another one face to face, their tips joined by lines. The second tree is another tab, with its own look and highlights. To get one, open a tree of the set in a tab, load a file in a new tab, or copy this tree to a new tab (`Right-click` its root, `Copy tree to a new tab`) and change it there. Both trees must have the same tips, or the box says how many are found in one only, and the tanglegram waits until they match.
+This tree and another one face to face, their tips joined by lines. The second tree is another tab, with its own look, so it can be a tree of the set, another file, or a copy of this tree. Both trees must have the same tips.
 
-It needs a rectangular tree that is not turned, with the space to the right of the tree free of side plots, clade name bars, images or other visual elements (these can be moved below or above the tree). The note says what is in the way. With highlights of the same colors on both sides, the two trees read as one.
+It needs a rectangular tree that is not turned, with the space to its right free of side plots, clade name bars and images. The note says what is in the way.
 
 `Untangle` turns the nodes of the second tree (or of both) one by one, keeping each turn that lowers the number of crossing lines, until none lowers it any more. It writes how many crossings there were and are left.
 
@@ -989,7 +1006,7 @@ It needs a rectangular tree that is not turned, with the space to the right of t
 | `Gap between dashes or dots` | Empty, it follows the width of the lines. | 0.1 to 200 px | Auto | `Show a tanglegram` is **On**, `Style` is **Dashed** or **Dotted** |
 | `Curvature (0 for straight)` | Bends the lines into an S. | 0 to 100 % | 0 | `Show a tanglegram` is **On** |
 
-A click selects a line (it shows in blue), like the branches. `Right-click` a line to give it a color, width or style of its own, and `Back to the look of all` to undo it. The second tree keeps the look of its tab, aligned names with their guides included.
+`Right-click` a line to give it a color, width or style of its own.
 
 ### › Placement
 
@@ -998,7 +1015,7 @@ A click selects a line (it shows in blue), like the branches. `Right-click` a li
 | `Distance between the trees` | The room for the lines. | 10 to 2000 px | 140 px | `Show a tanglegram` is **On** |
 | `Width (0 as this tree)` |  | 0 to 5000 px | 0 | `Show a tanglegram` is **On** |
 | `Names of its tips` | Written facing the lines. | On<br>Off | On | `Show a tanglegram` is **On** |
-| `Join the highlights of the same clade` | A clade highlighted in both trees, with the very same tips, is joined across the gap between them by a band with smooth edges, in its color when both sides share it, or from one color to the other. A highlight that fades toward the lines joins from its faded edge. | On<br>Off | On | `Show a tanglegram` is **On** |
+| `Join the highlights of the same clade` | Joins across the gap a clade highlighted in both trees, with the same tips, by a band in its color, or from one color to the other. | On<br>Off | On | `Show a tanglegram` is **On** |
 
 </details>
 
@@ -1014,7 +1031,7 @@ The `Import` ▾ and `Save` ▾ menus of the header open or save a project or a 
 | Item | What it holds |
 |:---|:---|
 | `Project` | The trees and everything that goes with them, including tabs, look, tables, alignments, maps, images and, if chosen, every tree of a set. |
-| `Style` | Every option of the left panel that can go to another tree, such as the look of the branches, labels, axes and clade name bars. Options tied to one tree (its clades, tables, maps and images) stay out. A style applied to another tree sets those options there, so clade bars named later already take that look. |
+| `Style` | Every option of the left panel that can go to another tree, such as the look of the branches, labels, axes and clade name bars. Options tied to one tree (clades, tables, maps, images) stay out. |
 
 ### Saving a project
 
@@ -1023,7 +1040,7 @@ The window shown when a project is saved.
 | Option | Description | Default |
 |:---|:---|:---|
 | `With the attached files` or `Without them` | With them, anyone who opens the project sees the same figure. Without them, the files have to be attached again after opening it. | With the attached files |
-| `With the N trees of the set` | Every tree of the set. Opened again, another burn-in, consensus, tree of the set, DensiTree or export of the trees needs no file. Without them, the project keeps the summary tree, with its supports and ages. | On |
+| `With the N trees of the set` | Every tree of the set, so another burn-in, consensus or export of the trees needs no file. Without them, the project keeps the summary tree. | On |
 | `Without indentation` | Lighter, still plain text. | On |
 | `Compressed` | Much lighter, often many times, but not human-readable. A compressed project ends in `.tree2go.json.gz` and opens as any other. | On |
 
@@ -1043,23 +1060,23 @@ The `Page settings` menu of the header holds the plot title, the background, the
 | `Background color` |  | Color | <img src="img/colors/FFFFFF.svg" alt="#FFFFFF" align="absmiddle"> #FFFFFF |  |
 | `Palette` | Colors offered in the menus and for new categories. Colors already in use do not change. | Tree2go<br>Okabe-Ito (color blind safe)<br>Paul Tol bright (color blind safe)<br>Viridis (color blind safe)<br>Inferno (color blind safe)<br>Magma (color blind safe)<br>Plasma (color blind safe)<br>Cividis (color blind safe) | Tree2go |  |
 | `Color blind preview` | Shows the figure as seen with a color vision deficiency, on screen only. | Normal vision<br>Deuteranopia (red-green)<br>Protanopia (red-green)<br>Tritanopia (blue-yellow)<br>No color (grayscale) | Normal vision |  |
-| `Render optimization` | Lets you view and edit very large trees (more than 2,000 tips) quickly by drawing only the elements that are in view, or large enough to be seen. Names too small to be read, and names and click areas far from the view, are left out until the view gets to them. Branches are always drawn. Exports always draw everything. Turning it off can lower the performance. | On<br>Off | On |  |
+| `Render optimization` | Draws only what is in view and large enough to be seen, so trees of more than 2,000 tips stay quick. Branches are always drawn, and exports always draw everything. | On<br>Off | On |  |
 | `Very thin lines on screen` | Zoomed far out, lines that would vanish are drawn one pixel wide (on screen only), or keep their true width, as they will look in a small print of the figure. | Always visible<br>As exported | Always visible |  |
 | `Lighten heavy elements while working`¹ | Shows images, density and LTT plots and maps as light placeholders, to keep the app quick. | On<br>Off | Off |  |
 
-¹ Lightened elements stay where they are and can be moved, but not resized. Each shows a gray snapshot of how it last looked, framed by a gray dashed line. They are still there, and exports draw them in full with their current options. One element can also be lightened, or shown again, from its `Right-click` menu (`Lighten this one`, `Show this one`). The box shows a tick when all are lightened, a dash when only some are, and is empty when none are. A click on a dash lightens them all, and a click on a tick shows them all again.
+¹ Lightened elements stay in place and can be moved, but not resized. Each shows a gray snapshot of how it last looked, and exports draw them in full. One element can also be lightened or shown again from its `Right-click` menu.
 
 ### › Reset styles
 
-`Reset styles`, in `Page settings`, returns every option of the panel to its default and removes the look given to single elements, as the button of the same name in **Export** does. The tree itself is kept (names, branch lengths, rooting and order, collapsed clades and their names, clade names, fossils marked by hand), and so are the attached files and the reading properties. `Ctrl+Z` undoes it.
+`Reset styles`, in `Page settings`, returns every option to its default and removes the look given to single elements. The tree and the attached files are kept, and
 
 ### › Copy style
 
-What `Paste style` applies, by groups of properties. It copies the look of each kind of element (colors, widths, sizes, places), never their values or data. Unticked groups stay as they are on the elements a style is pasted on, so only the color of the branches can be pasted, for example, or the branches and the nodes but not the labels.
+What `Paste style` applies, by groups of properties. It copies the look of each kind of element, never their data, and unticked groups stay as they are.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
-| `Groups of properties` | Branch color, branch width, line style of the branches, node dots (size, shape, color, border), highlights, font and size of the tip labels, color of the tip labels, values on branches and nodes, node bars, clade name bars and data plots. `All` and `None` tick or untick them all. | On<br>Off | On | Always |
+| `Groups of properties` | Branch color, width and line style, node dots, highlights, tip label font, size and color, values on branches and nodes, node bars, clade name bars and data plots | On<br>Off | On | Always |
 
 
 ## Export
@@ -1068,9 +1085,11 @@ In the **Export** menu of the header.
 
 Save the figure, the tree or a style template.
 
+> SVG and PDF files keep the figure as vectors, and gradients are written as real gradients, which programs such as Illustrator read as gradient fills. In PDF, a highlight that fades goes into the color of the background instead of into transparency, which looks the same.
+
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
-| `SVG`<br>`PDF` | Vector files that stay sharp at any size. PDF files are compressed, and a figure larger than 200 inches (5.08 m) on a side, the largest page Adobe Acrobat opens whole, is scaled down to fit, still as vectors. |  |  |  |
+| `SVG`<br>`PDF` | Vector files that stay sharp at any size. A PDF larger than 200 inches on a side is scaled down to fit, still as vectors. |  |  |  |
 | `PNG`<br>`TIFF` | Images at the chosen resolution. |  |  |  |
 | `Resolution` |  | 36 to 2400 dpi | 300 dpi |  |
 | `Units` |  | px<br>cm<br>in | px |  |
@@ -1080,24 +1099,24 @@ Save the figure, the tree or a style template.
 | `Save the trees (Newick)` and `Save the trees (NEXUS)` | The trees of the sample after the burn-in (and as resampled when read), one tree per line in Newick, or as NEXUS with a note on where they come from. Also in `Export`, Trees of the sample. |  |  | A file with several trees is open |
 | `Save style…` | Saves the look of the figure, without its tree or data. |  |  |  |
 | `Apply a style…` | Gives a saved look to the current tree. |  |  |  |
-| `Reset styles` | Back to the default look: every option of the panel to its default, and no style of its own on any element. The tree itself is kept (names, branch lengths, rooting and order, collapsed clades and their names, clade names, fossils marked by hand), and so are the attached files and the reading properties. `Ctrl+Z` undoes it. |  |  |  |
+| `Reset styles` | Every option back to its default, and no style of its own on any element. The tree (names, branch lengths, rooting, collapsed clades, clade names, fossils), the attached files and the reading properties are kept. |  |  |  |
 
 </details>
 
 <details open class="refgroup">
 <summary><strong style="font-size:1.5em">Right-click and canvas</strong></summary>
 
-> A `Right-click` sets one element on its own, or the ones selected: a branch, a clade, a tip label, a legend, an image… Values set there win over the left panel, which gives almost complete control over the look of every part of the figure. The canvas is where elements are selected, moved and zoomed.
+> A `Right-click` sets one element on its own, or the ones selected, and wins over the left panel. The canvas is where elements are selected, moved and zoomed.
 
 ## Right-click menus
 
-`Right-click` any element (on a Mac: `Control-click`) to edit just that element, or everything selected. A legend hidden from its menu or from **Legends** also unticks the *Show a legend* box of its section, and ticking it shows the legend again. Legends, the scale bar, the maps of the pages and images (plots and labels included) can be selected together with `Shift` + click: dragged, the unlocked ones move together, and *Align with the selection* in the menu of any of them lines it up with the others, or with tree elements selected the same way. With two or more selected, a plain click on one of them makes it the reference (a thicker outline): aligning any of them then lines all the others up with it, and it stays where it is, another click lets it go. The texts the menus rename (a tip name, the name of a collapsed clade, a support written as a node name, a branch length, a clade name) can also be written in place with a double click: `Enter` or a click elsewhere keeps the change, and `Esc` leaves it as it was. Values set here win over the panel, the small ↶ next to a field returns it to the left-panel value. The left panel shows how many elements use their own value, with a button to undo them all.
+`Right-click` any element (on a Mac: `Control-click`) to edit just that element, or everything selected. Values set here win over the panel, and the left panel shows how many elements use their own value. `Shift` + click adds an element to the selection, and `Ctrl` + `Shift` + click (on a Mac: `Cmd` + `Shift` + click) selects a run: the tip names in between, or every branch of the clade of the two branches. Names, branch lengths and clade names can also be edited with a double click. Selected support values, branch values and other node labels can be dragged, and a moved value can stay tied to its node by a line, with its own color, width, style, dot and arrows. Legends, the scale bar, page maps and images can be selected together, moved together and aligned with each other. With several selected, a click on one makes it the reference that the others align to. `Show the branch as cut (—//—)` marks a branch that was shortened by hand, so its length no longer means anything.
 
 | Element&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | What you can change&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |---|---|
 | Empty part of the canvas | Tree statistics: tips and nodes, polytomies, rooting, reticulations, branch lengths, ages, fossils and sampled ancestors, tree shape (cherries¹, Colless² and Sackin³ indices, γ⁴), support values and the tree set it comes from |
 | Branch | Color, width, line style, branch length label, grafting a fossil, reroot here, extract clade, make a page, copy Newick, delete |
-| Clade | Clade color, highlight background (opacity, start at root, stem or crown, end, gradient, corners), collapse, make a polytomy of the whole clade (and undo it), copy the whole tree to a new tab, choosing in a window whether it keeps the same look or starts from the default look (on the root, where Extract clade does not apply, the copy with the default look keeps what `Reset styles` keeps, and the maps, but not the images placed on the figure), rotate its children (the order of the children of this node), rotate the clade (turned over on its own axis, the order reversed at every node inside it), ladderize, height and fill when collapsed, clade name bar |
+| Clade | Clade color, highlight background (opacity, start, end, gradient, corners, border), collapse, polytomy, copy the tree to a new tab, rotate the children or the whole clade, ladderize, height and fill when collapsed, clade name bar |
 | Tip label | Font size, color, style, weight, open nomenclature qualifiers (cf., aff., sp.), extinct tip |
 | Node | Dot size, shape, fill, color and border, support label, other node labels, node bars, make a polytomy of its children (and undo it) |
 | Grafted fossil | Ages, split the lineage, add fossils to a split, delete |
@@ -1109,8 +1128,8 @@ Save the figure, the tree or a style template.
 | Page box | Rows of the page, look of its tree map, alignment |
 | Image | Position, size, opacity, rotation, mirror, layer, alignment |
 | Label | Text, size, color, bold, italic, typeface, opacity, rotation, mirror, layer, alignment |
-| Density plot | Values from (From tree, Tree annotations or Attached files) and Value, logarithmic scale (base 10), cut below and above (where the curve stops, since a density spills past the data), density curve shown or hidden, histogram with its bin width (empty for automatic, in log₁₀ units with the logarithmic scale), color and opacity, smoothing, one color or the colors of the branches or dots (offered only when they are colored by the same values the plot shows, and also applied to the histogram), fill and opacity, line color, width and style, axis with its color, width, text size, spacing and title |
-| LTT plot | Count (cumulative or lineages alive), time bins (0 for every event), white background, logarithmic lineages axis, the tree behind with its color, line width and opacity, legend, axis color, width, text size, titles and their spaces to the axes. For each line: its name in the legend, the whole tree or a named clade, fossils included or left out, color, width and style. Lines can be added or removed |
+| Density plot | Values and their origin, logarithmic scale, cut below and above, density curve, histogram and its bin width, smoothing, colors (one, or those of the branches or dots), fill, line, and axis |
+| LTT plot | Count (cumulative or alive), time bins, background, logarithmic axis, the tree behind, legend, axes and titles. For each line: its name, the whole tree or a clade, fossils included or not, color, width and style |
 | Arrow | Color, width, opacity, line style, arrow heads and their size, curvature, space from the anchor at each end, free an anchored end, delete |
 | Reticulation | Color, width, arrows and their size, straight or curved line, where it starts and ends along its branches, show its value |
 | Value of a reticulation | Text size, color, horizontal and vertical offset |
@@ -1130,10 +1149,11 @@ Save the figure, the tree or a style template.
 | Select | Click an element (`Shift-click` to add more) |
 | Select mode | Element (single)<br>Clade (`Shift-click` extends the selection to the most recent common ancestor)<br>MRCA (pick two tips) |
 | Find tips | Type a name or a pattern with * and ? (`Enter` selects the matches, `Shift+Enter` their clade) |
+| Light or dark | Button next to the search box that switches the app between light and dark, whatever the browser uses, and remembers the choice. The canvas stays white |
 | Info on hover | Button at the bottom of the panel that shows the tips, branch length and support of the branch under the mouse |
 | Move a legend, the scale bar or a page tree map | Hover it and click its lock, then drag it, arrow keys move it 1 px (10 px with `Shift`) |
-| Zoom and move | Mouse wheel to zoom, drag the empty canvas to move, buttons at the bottom right to fit. With more than 3,000 tips, the figure moves as one picture while the gesture goes on, so it stays smooth, and is drawn sharp again when it stops. A tree too tall to fit whole (thousands of tips) opens fitted to the width, from its top, and zoomed far out its lines stay one pixel wide on screen |
-| Tabs | Extract clade (`Right-click` menu of a clade) opens the clade in a new tab, with the same style. Supports, ages and frequencies come from the full tree as they were, and the clade keeps its own branch to show them. Click a tab to switch, double-click it to rename it, the × of the active tab closes it. The tab of the full tree cannot be closed |
+| Zoom and move | Mouse wheel to zoom, drag the empty canvas to move, buttons at the bottom right to fit. With more than 3,000 tips, the figure moves as one picture while the gesture goes on and is drawn sharp when it stops |
+| Tabs | Extract clade (`Right-click` menu of a clade) opens the clade in a new tab, with the same style and the supports, ages and frequencies of the full tree. Double-click a tab to rename it. The tab of the full tree cannot be closed |
 | Undo<br>Redo | `Ctrl+Z`<br>`Ctrl+Shift+Z` (`Cmd+Shift+Z` on a Mac) |
 | Clear the selection | `Esc` |
 
