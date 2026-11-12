@@ -492,7 +492,7 @@ Networks written in extended Newick (eNewick), as PhyloNet, SNaQ or Dendroscope 
 | `Curvature` | How far the curve bends toward the root. | 5 to 100% | 40% | `Show the reticulations` is **On**, `Style` is **Major tree**, `Line` is **Curved** |
 | `Where on the branches` | Point of each branch where the lines start and end.¹ | Centered<br>Lengths<br>Custom | Centered | `Show the reticulations` is **On** |
 | `Position along the branch` | 0% is the parent end of each branch, 100% its node. | 0 to 100% | 50% | `Show the reticulations` is **On**, `Where on the branches` is **Custom** |
-| `Show a value on each line` | Writes a value of each reticulation next to its line. | On<br>Off | Off | `Show the reticulations` is **On**, the reticulations carry values |
+| `Show a value on each line` | Writes a value of each reticulation next to its line. Once selected, a value can be dragged, and its `Right-click` menu sets its size, color, offset, bold and italic. | On<br>Off | Off | `Show the reticulations` is **On**, the reticulations carry values |
 | `Value` | γ, the length or the support of each reticulation, or any [&…] annotation of its two ends, as written in the file. The minor value goes on the minor edge (the reticulation line). | List | γ (inheritance) | `Show the reticulations` is **On**, `Show a value on each line` is **On** |
 | `Decimals` |  | 0 to 4 | 2 | `Show the reticulations` is **On**, `Show a value on each line` is **On** |
 | `Color the values like their line` | The major value takes the color of its reticulation type (#H, #LGT or #R), the minor value a lighter shade of it. | On<br>Off | On | `Show the reticulations` is **On**, `Show a value on each line` is **On** |
@@ -843,6 +843,7 @@ Placement and look of every legend or scale bar. Hover an element on the canvas 
 | `Bold titles` |  | On<br>Off | On |  |
 | `Symbol size` | Size of the symbols relative to the text. | 0.5 to 3× | 1× |  |
 | `Symbol border width` | In the `Right-click` menu of a legend: the width of the border of its symbols. Empty, they take the border of what they stand for, and 0 removes it. | px | Empty |  |
+| `Overall size` | In the `Right-click` menu of a legend: all of it larger or smaller in proportion, keeping its layout. It can also be set by dragging a corner of the selected legend. | 10 to 1000% | 100% |  |
 | `Space between symbol and text` |  | 0 to 40 px | 8 px |  |
 | `Space between rows` |  | 0 to 30 px | 4 px |  |
 | `Space between legends` | Space between legends stacked together. | 0 to 60 px | 14 px |  |
@@ -1121,7 +1122,7 @@ Save the figure, the tree or a style template.
 | Node | Dot size, shape, fill, color and border, support label, other node labels, node bars, make a polytomy of its children (and undo it) |
 | Grafted fossil | Ages, split the lineage, add fossils to a split, delete |
 | Clade name bar | Name, color, sizes, on circular trees, the name along the arc |
-| Legend | Title and entry texts, look of that legend (with the number of decimals of its numbers, when it shows any), alignment with a selection, hide it |
+| Legend | Title and entry texts, look of that legend (with the number of decimals of its numbers, when it shows any), overall size, alignment with a selection, hide it |
 | Heatmap column title | Its name (also with a double click), and the text size of all the titles. A click selects it |
 | Category column | Its colors, shapes and borders, and the text size of all the titles |
 | Scale bar | Length, unit, sizes, color, alignment |
