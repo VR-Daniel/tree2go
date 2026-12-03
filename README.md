@@ -4,7 +4,7 @@
 
 **A fast and interactive browser-based tool for visualizing and editing phylogenetic trees and networks**
 
-[![Status: beta](https://img.shields.io/badge/status-beta-F2B705)](https://github.com/VR-Daniel/tree2go)
+[![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-2EA44F)](https://github.com/VR-Daniel/tree2go)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
 [![No installation](https://img.shields.io/badge/installation-none-2EA44F)](#getting-started)
@@ -52,12 +52,12 @@ Then click `Open tree` in the **Tree** section of the left panel, or drop a tree
 
 ### Download the latest version
 
-Copy the block for your system, paste it into a terminal and press `Enter`. It downloads the latest version of tree2go into a `tree2go` folder inside your Downloads folder. Running it again later updates it.
+Copy the block for your system and paste it into a terminal, after replacing the path in the first line, between the quotes, with the folder where you want tree2go (for example, your Downloads folder). It downloads the latest version into a `tree2go` folder there. Running it again later updates it.
 
-**Windows** (open `cmd`):
+**Windows** (open `cmd`, not PowerShell). To copy the path of a folder, open it in File Explorer and click the address bar.
 
 ```bat
-cd /d "%USERPROFILE%\Downloads"
+cd /d "C:\Users\YourName\Downloads"
 if not exist tree2go mkdir tree2go
 cd tree2go
 curl -L -o tree2go.zip https://github.com/VR-Daniel/tree2go/archive/refs/heads/main.zip
@@ -65,10 +65,10 @@ tar -xf tree2go.zip --strip-components=1 tree2go-main/index.html tree2go-main/co
 del tree2go.zip
 ```
 
-**macOS** (open `Terminal`):
+**macOS** (open Terminal). To copy the path of a folder, select it in Finder and press `Option` + `Command` + `C`.
 
 ```bash
-cd ~/Downloads
+cd "/Users/YourName/Downloads"
 mkdir -p tree2go && cd tree2go
 curl -L -o tree2go.zip https://github.com/VR-Daniel/tree2go/archive/refs/heads/main.zip
 tar -xf tree2go.zip --strip-components=1 tree2go-main/index.html tree2go-main/content
@@ -76,6 +76,8 @@ rm tree2go.zip
 ```
 
 Then open `index.html` from the `tree2go` folder. The `content` folder next to it holds the reference guide, the tutorials and the example files, so they also work offline. The download is about 30 MB.
+
+> If the first line answers that the path cannot be found, the path is not right, and tree2go is downloaded into the folder where the terminal was instead. Check the path and run the block again.
 
 ## Documentation
 
@@ -91,9 +93,11 @@ If you use tree2go in a publication, please cite it as:
 
 > Vásquez-Restrepo, J. D. & Simões, T. R. (2026). *tree2go: An interactive browser-based phylogenetic tree viewer and editor* [Software]. GitHub. https://github.com/VR-Daniel/tree2go
 
+A preprint describing tree2go is available on [EcoEvoRxiv](https://ecoevorxiv.org/repository/view/16311).
+
 ## Feedback
 
-tree2go is in beta. Given the number of options and how they combine, some combinations may still hide bugs. If you find one, or have a suggestion, please [open an issue](https://github.com/VR-Daniel/tree2go/issues), ideally with the file and the steps that reproduce it.
+Given the number of options in tree2go and how they combine, some combinations may still hide bugs. If you find one, or have a suggestion, please [open an issue](https://github.com/VR-Daniel/tree2go/issues), ideally with the file and the steps that reproduce it.
 
 ## License
 

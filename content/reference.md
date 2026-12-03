@@ -731,13 +731,14 @@ The side plots are layers next to the tips. The first in the list is the nearest
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
 | `Table (categories)` | Table with the categories to draw as shapes. | A table that matches the tree | None | A table is attached |
-| `Columns (categories)` | Columns drawn as shapes, filled where present. | List |  | A table is chosen for the categories |
+| `Values` | Presence/Absence: 0 or "Absence" is absent, and 1, "Presence" or any other number above 0 is present, whatever the capitals. The legend keeps the word of the table. A column with other words, or with numbers and letters mixed, is one of several states and is not drawn in this mode. Several states: each column has its own states, each with its own color, and its own legend. Empty cells and missing values (NA, ? and -) are not drawn. The mode applies to the whole table. | Presence/Absence<br>Several states | Presence/Absence | A table is chosen for the categories |
+| `Columns (categories)` | Columns drawn as shapes. With several states they have no color of their own, and the `Colors of` card picks a column to set the colors of its states. | List |  | A table is chosen for the categories |
 | `Shape` |  | Squares<br>Circles | Squares | A table is chosen for the categories |
 | `Size` |  | 4 to 40 px | 10 px | A table is chosen for the categories |
 | `Space between columns` |  | 0 to 40 px | 3 px | A table is chosen for the categories |
 | `Distance from the previous element` | Space between the categories and the layer before it in `Layers`. Changing it moves the categories and every layer after it together, as one block, and making it smaller brings them back the same way. | 0 to 200 px | 12 px | A table is chosen for the categories |
-| `Absent shapes` | How absent values are drawn. | Filled<br>Outline only | Filled | A table is chosen for the categories |
-| `Absent color` |  | Color | <img src="img/colors/E2E2E2.svg" alt="#E2E2E2" align="absmiddle"> #E2E2E2 | A table is chosen for the categories |
+| `Absent shapes` | How absent values are drawn. | Filled<br>Outline only | Filled | A table is chosen for the categories, `Values` is **Presence/Absence** |
+| `Absent color` |  | Color | <img src="img/colors/E2E2E2.svg" alt="#E2E2E2" align="absmiddle"> #E2E2E2 | A table is chosen for the categories, `Values` is **Presence/Absence** |
 | `Shape border` |  | Solid<br>Dashed<br>Dotted<br>None | None | A table is chosen for the categories |
 | `Border color` |  | Color | <img src="img/colors/1F1F1F.svg" alt="#1F1F1F" align="absmiddle"> #1F1F1F | A table is chosen for the categories, `Shape border` is not **None** |
 | `Border width` |  | 0.05 to 50 px | 1 px | A table is chosen for the categories, `Shape border` is not **None** |
@@ -818,12 +819,14 @@ A sequence alignment (FASTA) next to the tips, matched by name. The cells are as
 
 ## Legends
 
-Placement and look of every legend or scale bar. Hover an element on the canvas and click its lock to move it by hand. `Right-click` it to rewrite its texts.
+Placement and look of every legend or scale bar. Hover an element on the canvas and click its lock to move it by hand, and click it again to lock it where it is. `Back to its automatic place`, in the `Right-click` menu of a legend, returns it to the stack, or every selected legend with several selected. `Right-click` it to rewrite its texts.
+
+Several legends selected with `Shift` + click can be grouped with `Ctrl+G` or from their `Right-click` menu, and then move, lock, resize and are selected as one. Resizing one resizes all of them by the same factor, with the room between them. `Ctrl+Shift+G` or `Ungroup` in the menu breaks the group. While a legend is dragged or resized from a corner, pink lines show when its edges or middle line up with another legend, and it snaps to them. Two legends of the same width or height get a line on each edge. The distances of a selected item show in blue to the tree and in purple to the other legends and the scale bar. When a side has both, they leave from a third and two thirds of it.
 
 | Option | Description | Values | Default | Appears when |
 |:---|:---|:---|:---|:---|
 | `Show legends` | Shows or hides every legend of the figure. It shows a tick when all are shown, a dash when only some are, and is empty when none are. A click on a dash shows them all. | On<br>Off | On |  |
-| List of legends | Every legend of the figure, each with an eye to show or hide it. Hidden legends keep their place and look, and are left out of exports. | On<br>Off | On | The figure has legends |
+| List of legends | Every legend of the figure, each with an eye to show or hide it. Hidden legends keep their place and look, and are left out of exports. Groups appear as one frame with their legends inside, under a line with an eye for all of them and a button to ungroup them. | On<br>Off | On | The figure has legends |
 
 ### › Place
 
@@ -1153,6 +1156,7 @@ Save the figure, the tree or a style template.
 | Light or dark | Button next to the search box that switches the app between light and dark, whatever the browser uses, and remembers the choice. The canvas stays white |
 | Info on hover | Button at the bottom of the panel that shows the tips, branch length and support of the branch under the mouse |
 | Move a legend, the scale bar or a page tree map | Hover it and click its lock, then drag it, arrow keys move it 1 px (10 px with `Shift`) |
+| Group legends<br>Ungroup | `Ctrl+G` with several legends selected<br>`Ctrl+Shift+G` |
 | Zoom and move | Mouse wheel to zoom, drag the empty canvas to move, buttons at the bottom right to fit. With more than 3,000 tips, the figure moves as one picture while the gesture goes on and is drawn sharp when it stops |
 | Tabs | Extract clade (`Right-click` menu of a clade) opens the clade in a new tab, with the same style and the supports, ages and frequencies of the full tree. Double-click a tab to rename it. The tab of the full tree cannot be closed |
 | Undo<br>Redo | `Ctrl+Z`<br>`Ctrl+Shift+Z` (`Cmd+Shift+Z` on a Mac) |

@@ -460,6 +460,7 @@ body.hastabs .status{top:10px}
 .pop .grp > span{font-size:12px; color:var(--muted)}
 .pop .part{border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:8px}
 .pop .part > b{font-size:12.5px; font-weight:600}
+.pop .part > .btns + .hint, .pop .part > .hint + .btns{margin-top:0}   /* the gap of the part is already there */
 .pop .fos{border:1px solid var(--line); border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:10px}
 .pop .fos-new{border-style:dashed}
 .pop .hint.warn{color:var(--danger)}
@@ -587,6 +588,10 @@ details.needtree > :not(summary){opacity:.45; pointer-events:none; user-select:n
 .savefile{display:block}   /* the margins of its choices meet, as above */ .savetrees{margin-top:10px; padding-top:10px; border-top:1px solid var(--line)}
 .thinview #content path, .thinview #content line, .thinview #content polyline{vector-effect:non-scaling-stroke}   /* on screen only: exports draw the true widths */
 .layer.lglayer{grid-template-columns:minmax(0,1fr) auto; cursor:default; padding-left:10px}   /* a legend: its name and its eye */
+/* a group of legends: a layer that holds its legends, indented under it */
+.lggroup{display:flex; flex-direction:column; gap:8px; border:1px solid var(--line); border-radius:8px; padding:10px}   /* as the cards of the other menus */
+.layer.lglayer.lghead{grid-template-columns:minmax(0,1fr) auto auto; gap:6px; border-color:transparent; background:transparent; padding:0; min-height:28px}
+.layer.lglayer.lgin{margin-left:0; border-color:transparent; background:transparent; padding:0; min-height:28px} .layer.lglayer.lghead .lname{font-weight:600}
 .benchrun{padding:14px 0; color:var(--ink)} .bench p{margin:0 0 10px}
 .benchgrid{display:grid; grid-template-columns:1fr auto auto; gap:6px 18px; margin:6px 0 12px; font-size:13px} .benchgrid b{font-weight:600; border-bottom:1px solid var(--line); padding-bottom:4px} .benchgrid span:nth-child(3n+2), .benchgrid span:nth-child(3n){text-align:right; font-variant-numeric:tabular-nums}
 .rsmsg{margin:14px 0 16px; line-height:1.45}
@@ -661,6 +666,15 @@ header .mrcapop .hint{color:var(--muted); margin:0}
 .selmode .mrcawrap > button{border-radius:0 7px 7px 0; border-left:0}
 header .selmode #mrcaBtn[aria-expanded=true]{background:var(--accent); border-color:var(--accent); color:#fff}
 .tpicker{display:flex; flex-direction:column; gap:8px}
+.tpicker .subtl{font-size:12.5px; font-weight:600; color:var(--muted); margin-top:4px}   /* Traits to display */
+/* the card of the colors of the states of one trait: as the cards of the support categories, folding to its head */
+.tpicker .catcolcard .cchead{display:flex; align-items:center; gap:8px}
+.tpicker .catcolcard .cctitle{flex:1; font-weight:600}
+.tpicker .catcolcard select{width:auto; max-width:60%}
+.tpicker .catcolcard .ccfold{flex:none; width:28px; min-width:28px; height:26px; padding:0; display:inline-flex; align-items:center; justify-content:center; color:var(--muted)}
+.tpicker .catcolcard .ccfold svg{transition:transform .15s}
+.tpicker .catcolcard.folded .ccfold svg{transform:rotate(-90deg)}
+.tpicker .catcolcard.folded > :not(.cchead){display:none}
 .tabitem{display:flex; flex-direction:column; gap:8px; padding:10px 12px; border:1px solid var(--line); border-radius:8px}
 .tabitem .thead{display:flex; align-items:center; justify-content:space-between; gap:10px}
 .tabitem .tname{flex:1; min-width:0; font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -695,7 +709,7 @@ header .selmode #mrcaBtn[aria-expanded=true]{background:var(--accent); border-co
 <div class="app" id="app">
   <!-- Header: logo, project buttons (import, save, clear), undo and redo, the Export menu, selection mode, tip search and About. -->
   <header>
-    <div class="brand">tree<span class="two">2</span>go<sub class="beta">BETA</sub></div>
+    <div class="brand">tree<span class="two">2</span>go</div>
     <div class="tb">
       <!-- Import and Save: a project (the trees and everything with them), or a style (the options of the panel, for other trees) -->
       <div class="expwrap">
@@ -1408,7 +1422,7 @@ const DEFAULTS = {
   bg: '#ffffff', exportDpi: 300, exportSizeMode: 'natural', exportUnit: 'px', exportWidthVal: 0, title: '', titleSize: 18, titleH: 'left', titleV: 'top', titleDx: 0, titleDy: 0, titleColor: '#1f1f1f', titleBold: true, titleItalic: false,
   dataTables: [], dataActive: null, dataCols: [], dataColors: {}, dataWidth: 150, dataGap: 12, dataThick: 70, dataProp: false, dataValues: false, dataValSize: 9, dataAxis: true, dataLegend: true,
   dataOpacity: 100, dataByClade: false, dataPropFmt: 'fraction', dataMax: null, dataLog: false, dataAxisLabGap: 2, dataAxisW: 0.8, dataAxisTick: 4, dataAxisFs: 9, dataAxisGap: 4, dataAxisColor: '#333333',
-  catTable: null, catCols: [], catStyle: {}, catShape: 'square', catSize: 10, catGap: 3, catDist: 12, catOrder: 'after', catAbsent: '#E2E2E2', catAbsentStyle: 'fill', catLegend: true, thlAxis: false, thlTop: false, tip2Table: '', tip2Col: '', tip2Sep: '', alnDots: false, alnDotColor: '#6b6b6b', ancShow: true, ancPieBorder: 'nodes', ancPieBorderColor: '#1f1f1f', ancPieBorderWidth: 1, supportDotBorder: 'none', supportDotBorderColor: '#1f1f1f', supportDotBorderWidth: 1, catCircFit: true, catCircW: null, catCell: {}, catBorderStyle: 'none', catBorderColor: '#1f1f1f', catBorderWidth: 1, catBorderCount: 12,
+  catTable: null, catCols: [], catMode: 'presence', catStateColors: {}, catStatePick: '', catStyle: {}, catShape: 'square', catSize: 10, catGap: 3, catDist: 12, catOrder: 'after', catAbsent: '#E2E2E2', catAbsentStyle: 'fill', catLegend: true, thlAxis: false, thlTop: false, tip2Table: '', tip2Col: '', tip2Sep: '', alnDots: false, alnDotColor: '#6b6b6b', ancShow: true, ancPieBorder: 'nodes', ancPieBorderColor: '#1f1f1f', ancPieBorderWidth: 1, supportDotBorder: 'none', supportDotBorderColor: '#1f1f1f', supportDotBorderWidth: 1, catCircFit: true, catCircW: null, catCell: {}, catBorderStyle: 'none', catBorderColor: '#1f1f1f', catBorderWidth: 1, catBorderCount: 12,
   catInvert: false, ancOn: true, ancWhere: 'internal', ancColors: {}, ancCollapse: false, ancCollapsePct: 10, ancOtherColor: '#D9D9D9', ancBranch: 'none', ancMinRun: 10, ancDom: 50, ancExcl: 25, ancStripe: 3, ancLegend: true,
   ancLabelOn: false, ancLabelDec: 2, ancLabelSize: 9, ancLabelColor: '#6a6a6a', ancLabelAlign: 'left', ancLabelMargin: 3, ancLabelDy: 2,   /* the same look as the support values */ supportSource: 'tree', dotOpacity: 100, nbarStyle: 'violin', nbarHpdIn: false, nbarHpdLevel: 95, nbarMedian: false, nbarHpdColor: '#1f1f1f', nbarHpdH: 3, nbarMedColor: '#1f1f1f', nbarMedW: 1.5, nbarMedStyle: 'solid', bwdSrc: '', bwdCol: '', bwdMin: 0.5, bwdMax: 5, bwdLog: false, bwdLegend: true, heatTable: '', heatCols: [], heatScale: 'column', heatLow: '#2C7BB6', heatMidOn: true, heatMid: '#FFFFBF', heatHigh: '#D7191C', heatNA: '#E5E5E5', heatNAOff: false, heatCellW: 14, heatH: 0.9, heatColGap: 1, heatGap: 10, heatTitles: true, heatTitleAngle: 45, heatTitleSize: 9, heatTitleColor: '#333333', heatLegend: true, labelSrcTable: '', labelSrcCol: '', paletteName: 'default', cvdSim: 'none', lengthSrc: '', lengthCol: '', saOn: true, saDot: 3, saColor: '#1F1F1F', dotDataSrc: '', dotDataCol: '', dotDataColor: true, dotLow: '#2C7BB6', dotHigh: '#D7191C', dotDataSize: false, dotSizeMin: 2, dotSizeMax: 7, dotDataLegend: true, sup2Src: '', sup2Pos: 'below', sup2Color: '#6a6a6a', saLabelPos: 'above', saLabelAlign: 'right', saLabelDy: 0, nlabStack: 'none', nlabShow: 'number', nlabColorBy: true, nlabLow: '#2C7BB6', nlabHigh: '#D7191C', nlabSizeBy: false, nlabDot: 3.5, nlabSizeMin: 2, nlabSizeMax: 7, nlabLegend: true, netOn: true, netColor: '#C8553D', netWidthBy: true, netWidth: 1.5, netWMin: 0.6, netWMax: 4, netDash: 4, netGap: 3, netArrow: 'end', netShape: 'curved', netCurve: 40, netPos: 'center', netPosT: 50, netLabel: false, netLabelSize: 9, netColorLGT: '#2F5D8C', netColorR: '#7A4E9A', netHead: 8, netLabelColor: '#6a6a6a', netLabelDx: 4, netLabelDy: 3, netLabelSrc: 'gamma', netLabelDec: 2, netStyle: 'major', netLabelMajor: false, netLabelMajorColor: '#6a6a6a', netLabelMajorSize: 9, netLabelMajorDx: 0, netLabelMajorDy: 0, netLabelByType: true, rectOrient: 'horizontal', vertText: 'vertical', scaleTurn: 'tree', arrows: [], supportDec: 'auto', lengthColorBy: 'fixed', supportColorBy: 'fixed', ancLabelColorBy: 'fixed', brcPalette: 'custom', brcRev: false, brcHue: 0, dotPalette: 'custom', dotRev: false, dotHue: 0, nbarMean: false, nbarMeanW: 1.2, nbarMeanStyle: 'dashed', nbarMeanColor: '#C8553D', labelSrcBoth: false, labelSrcDec: 2, tipDotShape: 'circle', nodeDotShape: 'circle', lengthVSrc: '__len', lengthVCol: 'Branch length', lengthVPal: 'viridis', lengthVRev: false, lengthVLow: '#2C7BB6', lengthVMidOn: true, lengthVMid: '#FFFFBF', lengthVHigh: '#D7191C', lengthVLegend: true, supportVSrc: '__len', supportVCol: 'Branch length', supportVPal: 'viridis', supportVRev: false, supportVLow: '#2C7BB6', supportVMidOn: true, supportVMid: '#FFFFBF', supportVHigh: '#D7191C', supportVLegend: true, ancLabelVSrc: '__len', ancLabelVCol: 'Branch length', ancLabelVPal: 'viridis', ancLabelVRev: false, ancLabelVLow: '#2C7BB6', ancLabelVMidOn: true, ancLabelVMid: '#FFFFBF', ancLabelVHigh: '#D7191C', ancLabelVLegend: true, rectAngle: 0, dtOn: false, dtN: 300, dtColor: '#2F5D8C', dtOp: 6, dtW: 0.8, dtPlace: 'back', pieData: null, pieColors: {}, pieOn: false, pieR: 5, pieBorder: 0.5, pieBorderColor: '#333333', pieLegend: true, pieTitle: '', dtMode: 'count', dtPct: 10, dtPick: 'even', dtSeed: 123, alnOn: false, alnFrom: 1, alnTo: 0, alnWidth: 300, alnCell: 100, alnGap: 10, alnBars: 'after', alnRuler: true, alnLetters: true, alnColA: '#5CB85C', alnColC: '#4A86C5', alnColG: '#F0AD4E', alnColT: '#D9534F', alnColN: '#B0B0B0', alnColGap: '#F2F2F2', alnSame: '#C8C8C8', alnDiff: '#1F1F1F', alnRulerPos: 'top', alnRulerStep: 0, alnRulerFs: 8, alnRulerGap: 2, alnRulerTick: 4, alnRulerColor: '#555555', piePos: 'node', ancPos: 'node', alnPick: '', sideOrder: [], sideHidden: {}, alnAaHyd: '#80A0F0', alnAaPos: '#F01505', alnAaNeg: '#C048C0', alnAaPol: '#15C015', alnAaCys: '#F08080', alnAaGly: '#F09048', alnAaPro: '#C0C000', alnAaAro: '#15A4A4', gmProj: 'equalearth', gmTable: '', gmLon: '', gmLat: '', gmShape: 'circle', gmSizeBy: 'fixed', gmSize: 3.5, gmSizeMin: 2.5, gmSizeMax: 12, gmColorBy: 'single', gmColor: '#C8553D', gmColorVar: '', gmSizeVar: '', gmPts: {}, gmPal: 'viridis', gmRev: false, gmOp: 85, gmBorder: '#ffffff', gmBorderW: 0.6, gmCluster: 0, gmCount: true, gmMixColor: '#9AA0A6', gmLines: false, gmLineFrom: 'tip', gmLineColor: '#8A8F98', gmLineW: 0.6, gmLineOp: 70, gmLineStyle: 'solid', gmLegend: true, gmLegendTitle: '', gmLineColorBy: 'single', gmLife: 'all', gmPaleo: false, gmAge: 50, gmModel: 'PALEOMAP', gmMap: '', neRes: '110m', neLayers: ['land'], gpAge: 50, gpModel: 'PALEOMAP', axisShow: true, axisPos: 'bottom', geoPos: 'bottom', ax2On: false, ax2Pos: 'top', ax2Interval: 0, ax2Minor: 0, ax2Decimals: -1, ax2Title: '', ax2Gap: 8, geoTitle: true, copyParts: {}, lightMode: false, tgOn: false, tgTab: 0, tgFrom: 'label', tgColorBy: 'single', tgColor: '#8A8F98', tgMismatch: 'blend', tgGrey: '#C8CCD2', tgW: 0.8, tgOp: 80, tgStyle: 'solid', tgCurve: 0, tgGap: 140, tgWidth: 0, tgLabels: true, tgLines: {}, tgBridge: true, screenLines: 'visible', renderOpt: true, brcTable: '', brcCol: '', brcLow: '#2C7BB6', brcMidOn: true, brcMid: '#FFFFBF', brcHigh: '#D7191C', brcLog: false, brcMin: null, brcMax: null, brcLegend: true, nlabSrc: '', nbarSrc: '', nbarH: 6, nbarColor: '#5B8DEF', nbarOpacity: 45, nbarBorder: 'none', nbarBorderColor: '#2F5D8C', nbarBorderW: 0.8, nbarMirror: true, nbarBw: 1, nbarSupW: 40, catTitles: true, catTitleAngle: '45', catTitleSize: 10, catTitleGap: 6, catTitleColor: '#333333', catTitleFont: '', catTitleBold: false, catTitleItalic: false
 };
@@ -2004,8 +2018,8 @@ const SECTIONS_RAW = [
     { k: 'catSize', type: 'range', label: 'Size', min: 4, max: 40, step: 0.5, hmin: 1, hmax: 500, unit: 'px', enable: s => hasCat(s) },
     { k: 'catGap', type: 'range', label: 'Space between columns', min: 0, max: 40, step: 0.5, hmin: 0, hmax: 1000, unit: 'px', enable: s => hasCat(s) },
     { k: 'catDist', type: 'range', label: 'Distance from the previous element', min: 0, max: 200, step: 1, hmin: -5000, hmax: 2000, unit: 'px', enable: s => hasCat(s) },
-    { k: 'catAbsentStyle', type: 'seg', label: 'Absent shapes', opts: [['fill', 'Filled'], ['outline', 'Outline only']], enable: s => hasCat(s) },
-    { k: 'catAbsent', type: 'color', label: 'Absent color', enable: s => hasCat(s) },
+    { k: 'catAbsentStyle', type: 'seg', label: 'Absent shapes', opts: [['fill', 'Filled'], ['outline', 'Outline only']], show: s => s.catMode !== 'multi', enable: s => hasCat(s) },
+    { k: 'catAbsent', type: 'color', label: 'Absent color', show: s => s.catMode !== 'multi', enable: s => hasCat(s) },
     { k: 'catBorderStyle', type: 'seg', label: 'Shape border', opts: [['solid', 'Solid'], ['dashed', 'Dashed'], ['dotted', 'Dotted'], ['none', 'None']], enable: s => hasCat(s) },
     { k: 'catBorderColor', type: 'color', label: 'Border color', enable: s => hasCat(s) && s.catBorderStyle !== 'none', sub: true },
     { k: 'catBorderWidth', type: 'number', label: 'Border width', min: 0.05, max: 50, step: 0.5, unit: 'px', enable: s => hasCat(s) && s.catBorderStyle !== 'none', sub: true },
@@ -2086,7 +2100,7 @@ const SECTIONS_RAW = [
     { k: 'legendH', type: 'seg', label: 'Horizontal position', opts: [['left', 'Left'], ['center', 'Center'], ['right', 'Right']] },
     { k: 'legendDx', type: 'range', label: 'Move sideways', min: -400, max: 400, step: 1, hmin: -10000, hmax: 10000, unit: 'px' },
     { k: 'legendDy', type: 'range', label: 'Move up or down', min: -400, max: 400, step: 1, hmin: -10000, hmax: 10000, unit: 'px' },
-    { type: 'hint', text: s => Object.values(s.legendPos || {}).some(p => p && p.free) ? 'Legends placed by hand keep their own place. Lock them to bring them back here.' : '' },
+    { type: 'hint', text: s => Object.values(s.legendPos || {}).some(p => p && p.free) ? 'Legends placed by hand keep their place, also when locked. Back to its automatic place, in the Right-click menu of a legend, returns it here.' : '' },
     { type: 'head', label: 'Look' },
     { k: 'legendFs', type: 'number', label: 'Text size', min: 1, max: 100, step: 0.5, unit: 'px' },
     { k: 'legendTitleSize', type: 'number', label: 'Title size', min: 1, max: 100, step: 0.5, unit: 'px' },
@@ -2277,7 +2291,7 @@ const RST = '<button type="button" class="rst hide" title="Restore the default v
 const sameVal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // The legends each "Show a legend" box of the panel stands for: the box is ticked only while one of them is shown, and
 // ticking it shows them again when they were hidden from their menu or from Legends.
-const LEGEND_OF = { ancLegend: ['anc'], brcLegend: ['brc'], bwdLegend: ['bwd'], catLegend: ['cat'], dataLegend: ['data'], dotDataLegend: ['dotc', 'dots'], gmLegend: ['geo', 'geosize'], heatLegend: ['heat'], lengthVLegend: ['lenvc'], nlabLegend: ['nlabc', 'nlabs'], pieLegend: ['pie'], supportLegend: ['support'], supportVLegend: ['supvc'] };
+const LEGEND_OF = { ancLegend: ['anc'], brcLegend: ['brc'], bwdLegend: ['bwd'], get catLegend() { const k = legendList.filter(l => l.key === 'cat' || l.key.startsWith('cat:')).map(l => l.key); return k.length ? k : ['cat']; }, dataLegend: ['data'], dotDataLegend: ['dotc', 'dots'], gmLegend: ['geo', 'geosize'], heatLegend: ['heat'], lengthVLegend: ['lenvc'], nlabLegend: ['nlabc', 'nlabs'], pieLegend: ['pie'], supportLegend: ['support'], supportVLegend: ['supvc'] };
 const legendBoxOn = k => !!settings[k] && !(LEGEND_OF[k] || []).every(l => (settings.legendHide || {})[l]);
 const checkVal = k => k === 'fossilDag' ? daggerOn() : LEGEND_OF[k] ? legendBoxOn(k) : !!settings[k];
 function syncLegendBoxes() { for (const k in LEGEND_OF) syncControl({ k, type: 'check' }); }
@@ -2606,6 +2620,11 @@ function renderSoon() { if (!rRaf) rRaf = requestAnimationFrame(() => { rRaf = 0
 // Reacts to a panel change: redraws, refits when needed, saves and refreshes the panel.
 function changed(it) {
   if (it && it.k === 'screenLines') setTimeout(applyView);
+  if (it && it.k === 'catMode') {   // the columns that can be drawn change: keep those chosen that still can, else take them all
+    const t = catTableOf(settings);
+    if (t) { const ok = catColsOf(t), keep = (settings.catCols || []).filter(c => ok.includes(c)); settings.catCols = keep.length ? keep : ok; }
+    setTimeout(refreshAttach);
+  }
   if (it && it.k === 'legendShow') { settings.legendHide = settings.legendShow ? {} : Object.fromEntries(legendList.map(l => [l.key, true])); settings.legendShow = true; setTimeout(syncLegendBox); }   // the box only sets them all
   if (it && it.k === 'lightMode') { figImages.forEach(m => { delete m.lightOv; }); setTimeout(syncLightBox); }   // Page settings sets it for all, over any one by one
   if (it && it.k === 'ax2On' && settings.ax2On) { const main = settings.geoOn ? settings.geoPos : settings.axisPos; settings.ax2Pos = main === 'top' ? 'bottom' : 'top'; const r = allItems().find(x => x.k === 'ax2Pos'); if (r) syncControl(r); }   // the other side
@@ -2859,9 +2878,31 @@ function refreshAttach() {
     const on = new Set((role === 'bars' ? S.dataCols : S.catCols) || []);
     const colorOf = c => role === 'bars' ? dataColor(S, t, c) : ((S.catStyle || {})[c] || {}).color || PALETTE[(t.header.indexOf(c) - 1) % PALETTE.length];
     let h = `<div class="row${ts2.length ? '' : ' off'}"><label for="tsel_${role}">Table</label><select id="tsel_${role}"${ts2.length ? '' : ' disabled'}><option value="">None</option>${ts2.map(x => `<option value="${esc(x.id)}"${t === x ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></div>`;
+    if (role === 'cats' && t) {   // how the values are read: right after the table (once one is chosen), before the columns it gives
+      const m = S.catMode === 'multi' ? 'multi' : 'presence', off = false;
+      h += `<div class="row${off ? ' off' : ''}" data-k="catMode"><label>Values</label><span></span><div class="seg" role="group" aria-label="Values">${[['presence', 'Presence/Absence'], ['multi', 'Several states']].map(([a, b]) => `<button type="button" data-catmode="${a}" aria-pressed="${a === m}"${off ? ' disabled' : ''}>${b}</button>`).join('')}</div></div>`;
+      if (t) h += `<p class="hint">${m === 'multi' ? 'Each column has its own states, each with its own color (NA/?/- are interpreted as missing).' : 'Automatically detects 0 or "Absence" as absence, and 1, "Presence" or any other value greater than 0 as presence.'}</p>`;
+    }
     if (!ts2.length) h += all.length ? '<p class="hint">None of the attached tables has names that match this tree, so there is nothing to plot.</p>' : '<p class="hint">Add a table in Attachments to use these plots.</p>';
-    if (t) h += cols.length ? `<div class="tcols">${cols.map((c, i) => `<div class="tcol"><input type="checkbox" id="tc_${role}${i}" data-col="${esc(c)}"${on.has(c) ? ' checked' : ''}><label for="tc_${role}${i}">${esc(c)}</label><input type="color" data-colc="${esc(c)}" ${colorAttrs(colorOf(c))} aria-label="Color for ${esc(c)}"></div>`).join('')}</div>` : `<p class="hint">This table has no column that can be drawn as ${role === 'bars' ? 'bars' : 'categories'}.</p>`;
+    if (t) h += cols.length ? `${role === 'cats' ? '<div class="subtl">Traits to display</div>' : ''}<div class="tcols">${cols.map((c, i) => `<div class="tcol"><input type="checkbox" id="tc_${role}${i}" data-col="${esc(c)}"${on.has(c) ? ' checked' : ''}><label for="tc_${role}${i}">${esc(c)}</label>${role === 'cats' && S.catMode === 'multi' ? '' : `<input type="color" data-colc="${esc(c)}" ${colorAttrs(colorOf(c))} aria-label="Color for ${esc(c)}">`}</div>`).join('')}</div>` : `<p class="hint">This table has no column that can be drawn as ${role === 'bars' ? 'bars' : 'categories'}.</p>`;
+    if (role === 'cats' && t && S.catMode === 'multi') {   // the colors of the states of one column, chosen in a list
+      const cp = catPlot(S), shown = cp ? cp.cols.map(c => c.name) : [];
+      if (shown.length) {
+        const pick = shown.includes(S.catStatePick) ? S.catStatePick : shown[0], lab = c => (cp.cols.find(x => x.name === c) || {}).label || c;
+        const shut = catColorsShut;
+        h += `<div class="cat catcolcard${shut ? ' folded' : ''}"><div class="crow cchead"><span class="cctitle">Colors of</span><select id="catStatePick" class="psel" aria-label="Trait whose colors are shown">${shown.map(c => `<option value="${esc(c)}"${c === pick ? ' selected' : ''}>${esc(lab(c))}</option>`).join('')}</select><button type="button" class="btn small icon ccfold" data-ccfold title="${shut ? 'Show the colors' : 'Fold'}" aria-expanded="${!shut}"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          ${cp.statesOf(pick).map(v => `<div class="crow"><span>${esc(v)}</span><input type="color" data-statec="${esc(v)}" data-statecol="${esc(pick)}" ${colorAttrs(cp.stateColor(pick, v))} aria-label="Color for state ${esc(v)} of ${esc(lab(pick))}"></div>`).join('')}</div>`;
+      }
+    }
     el.innerHTML = h;
+    el.querySelectorAll('[data-catmode]').forEach(b => b.onclick = () => { if (settings.catMode === b.dataset.catmode) return; pushUndo(true); settings.catMode = b.dataset.catmode; changed({ k: 'catMode' }); render(); persist(); buildSide(); });
+    el.querySelectorAll('[data-statec]').forEach(inp => inp.addEventListener('input', () => {
+      if (!inp._undo) { pushUndo(true); inp._undo = true; }
+      const all = { ...(settings.catStateColors || {}) }, col = inp.dataset.statecol; all[col] = { ...(all[col] || {}), [inp.dataset.statec]: colorVal(inp) }; settings.catStateColors = all;
+      render(); persist();
+    }));
+    { const sp = el.querySelector('#catStatePick'); if (sp) sp.onchange = () => { settings.catStatePick = sp.value; persist(); refreshAttach(); }; }   // the panel only
+    { const fb = el.querySelector('[data-ccfold]'); if (fb) fb.onclick = () => { catColorsShut = !catColorsShut; refreshAttach(); }; }   // folds the card of the colors (the panel only)
     const sl = el.querySelector('select');
     if (sl) sl.onchange = () => {
       const nt = ts2.find(x => x.id === sl.value) || null;
@@ -5762,7 +5803,7 @@ function renderOnce() {
     const shape = (c, n, v, cx) => {
       if (v == null) return '';
       const border = borderOf(c, n);
-      const paint = v ? `fill="${c.color}"` : S.catAbsentStyle === 'outline' ? `fill="none"${border ? '' : ` stroke="${S.catAbsent}" stroke-width="1"`}` : `fill="${S.catAbsent}"`;
+      const paint = v ? `fill="${typeof v === 'string' ? cPlot.stateColor(c.name, v) : c.color}"` : S.catAbsentStyle === 'outline' ? `fill="none"${border ? '' : ` stroke="${S.catAbsent}" stroke-width="1"`}` : `fill="${S.catAbsent}"`;
       const inset = !v && S.catAbsentStyle === 'outline' && !border ? 0.5 : 0;
       const [px, py, rot] = circ ? [...polar(cx, n._a), n._a] : [cx, n._py, 0];
       const tr = rot ? `translate(${f2(px)},${f2(py)}) rotate(${f2(rot)})` : `translate(${f2(px)},${f2(py)})`;
@@ -6272,7 +6313,8 @@ function renderOnce() {
   if (cPlot && S.catLegend !== false) {
     const symOf = (fill, stroke) => S.catShape === 'circle' ? { t: 'circle', r: 5, fill, stroke } : { t: 'rect', fill, stroke };
     const absent = S.catAbsentStyle === 'outline' ? symOf('none', ` stroke="${S.catAbsent}" stroke-width="1.2"`) : symOf(S.catAbsent);
-    blocks.push({ key: 'cat', title: '', entries: [...cPlot.cols.map(c => ({ text: c.label, sym: symOf(c.color) })), { text: 'Absent', sym: absent }] });
+    if (cPlot.multi) for (const c of cPlot.cols) { const st = cPlot.statesOf(c.name); if (st.length) blocks.push({ key: catLegendKey(c.name), title: c.label, entries: st.map(v => ({ text: v, sym: symOf(cPlot.stateColor(c.name, v)) })) }); }   // one legend per column, titled by it
+    else blocks.push({ key: 'cat', title: '', entries: [...cPlot.cols.map(c => ({ text: c.label, sym: symOf(c.color) })), { text: cPlot.absentWord || 'Absent', sym: absent }] });
   }
   if (dLegend && S.dataLegend) blocks.push({ key: 'data', title: '', entries: dLegend.map(([name, c]) => ({ text: name, sym: { t: 'rect', fill: c } })) });
   legendAuto = {};
@@ -6318,7 +6360,7 @@ function renderOnce() {
     }
     return { svg: out.join(''), w, h: Math.max(y, 1) };
   };
-  legendList = blocks.map(b => ({ key: b.key, name: (LEGEND_NAMES[b.key] || 'Legend') + (b.title ? ` (${lgText(b.key, 'title', b.title)})` : '') }));   // listed in the panel, shown or hidden
+  legendList = blocks.map(b => ({ key: b.key, name: (LEGEND_NAMES[b.key] || (b.key.startsWith('cat:') ? LEGEND_NAMES.cat : '') || 'Legend') + (b.title ? ` (${lgText(b.key, 'title', b.title)})` : '') }));   // listed in the panel, shown or hidden
   const drawn = blocks.filter(b => !legendHidden(b.key)).map(b => { const r = drawBlock(b), k = legendScaleOf(b.key); return { b, svg: r.svg, w: r.w * k, h: r.h * k, k }; });
   setTimeout(syncLegendBox);
   const isFreeL = k => !!(S.legendPos && S.legendPos[k] && S.legendPos[k].free);
@@ -6482,7 +6524,7 @@ function renderOnce() {
   if (hitsDefer && hitsStr !== lastHitsStr && hitsStr.length > 400000) hitsLate = requestAnimationFrame(() => setTimeout(applyHits, 0));   // only when a tree is opened: redrawing at once is quicker overall
   else applyHits();
   hitsDefer = false;
-  drawGuides();
+  drawGuides(); drawLegSnap();
 
   const nt = leafCount(tree);
   let ni = 0, nc = 0; walkAll(tree, n => { if (n.children.length) ni++; if (n.collapsed && n.children.length) nc++; });
@@ -8273,6 +8315,11 @@ document.addEventListener('keydown', e => {
   const inField = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !inField) { e.preventDefault(); redo(); }
+  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'g' && !inField) {   // legends: Ctrl+G groups the selected ones, Ctrl+Shift+G ungroups
+    e.preventDefault();
+    if (e.shiftKey) { const k = [...freeSel, focusFree].find(x => x && legendGroupOf(x)); if (!k || !ungroupLegend(k)) toast('Select a group of legends to ungroup it'); }
+    else groupLegends([...freeSel]);
+  }
   else if (e.key === 'Escape') { sel.clear(); selNet = null; selArrow = null; closePop(); render(); }
   else if (!inField && (e.key === 'f' || e.key === 'F')) fit();
   else if (!inField && (e.key === '+' || e.key === '=')) zoomAt(svg.clientWidth / 2, svg.clientHeight / 2, 1.25);
@@ -8976,19 +9023,58 @@ svg.addEventListener('pointerdown', e => {
   selImg = null;
 }, true);
 
-// Presence and absence are written only as 1 and 0; anything else leaves the cell empty
-const CAT_YES = /^1$/, CAT_NO = /^0$/;
-// Reads a category cell: present, absent or empty.
-function catVal(s) {
+/* A category cell. Presence/absence: 0 or "Absence" is absent, and 1, "Presence" or any other number above 0 is
+   present, whatever the capitals. Other words (or numbers mixed with letters) belong to several states, so they are not
+   drawn in this mode. Several states: each value is a state of its own, drawn in its color. In both, an empty cell is
+   not drawn, and neither are the marks of a missing value (NA, ?, -). */
+const CAT_YES = /^(presence|present)$/i, CAT_NO = /^(absence|absent)$/i, CAT_MISSING = /^(na|n\/a|nan|null|none|\?|-)$/i;
+const CAT_NUM = /^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/;
+// Reads a category cell: 1 present, 0 absent, a state (text, with several states), or null (not drawn).
+function catVal(s, multi = settings.catMode === 'multi') {
   s = String(s ?? '').trim();
-  return CAT_YES.test(s) ? 1 : CAT_NO.test(s) ? 0 : null;
+  if (!s) return null;
+  if (CAT_MISSING.test(s)) return null;
+  if (multi) return s;
+  if (CAT_NO.test(s)) return 0;
+  if (CAT_YES.test(s)) return 1;
+  return CAT_NUM.test(s) ? (+s > 0 ? 1 : 0) : null;
 }
-// Category columns chosen in a table.
-function catColsOf(t) { return t.header.slice(1).filter((h, j) => t.rows.some(r => catVal(r[j + 1]) != null)); }
+// Whether a column can be drawn: with several states, if it holds any value. As presence and absence, only if every
+// value is a number or a word of presence or absence (other words make it a column of several states).
+function catColOk(t, i, multi = settings.catMode === 'multi') {
+  let any = false;
+  for (const r of t.rows) { const v = String(r[i] ?? '').trim(); if (!v || CAT_MISSING.test(v)) continue; if (!multi && catVal(v, false) == null) return false; any = true; }
+  return any;
+}
+// Category columns of a table that hold something to draw.
+function catColsOf(t, multi = settings.catMode === 'multi') { return t.header.slice(1).filter((h, j) => catColOk(t, j + 1, multi)); }
+// The states of the columns chosen, in order (as numbers when they all are), with the color of each.
+const catStateSort = a => a.every(v => isFinite(+v)) ? a.sort((x, y) => +x - +y) : a.sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
+// With several states each column has its own states and its own colors for them: catStateColors[column][state].
+const catStateColor = (S, col, v, i) => (((S.catStateColors || {})[col]) || {})[v] || PALETTE[i % PALETTE.length];
+let catColorsShut = false;
+/* Groups of legends: settings.legendGroups = [{ id, keys: [legend keys] }]. A group is selected, moved, locked and
+   hidden as one. Its legends are placed by hand where they are when it is made. */
+const legendGroupsNow = () => (settings.legendGroups || []).map(g => ({ ...g, keys: g.keys.filter(k => legendList.some(l => l.key === k)) })).filter(g => g.keys.length > 1);
+function legendGroupOf(freeKey) { if (!freeKey || !freeKey.startsWith('legend:')) return null; const g = legendGroupsNow().find(g => g.keys.includes(freeKey.slice(7))); return g ? g.keys.map(k => 'legend:' + k) : null; }
+function groupLegends(keys) {
+  keys = [...new Set(keys.filter(k => k.startsWith('legend:')).map(k => k.slice(7)))]; if (keys.length < 2) { toast('Select two or more legends with Shift + click to group them'); return; }
+  pushUndo(true);
+  for (const k of keys) { const p = (settings.legendPos || {})[k]; if (!p || !p.free) setFree('legend:' + k, true); else p.lock = false; }   // placed where they are, and free to move together
+  const rest = (settings.legendGroups || []).map(g => ({ ...g, keys: g.keys.filter(k => !keys.includes(k)) })).filter(g => g.keys.length > 1);
+  settings.legendGroups = [...rest, { id: Date.now(), keys }];
+  freeSel = new Set(keys.map(k => 'legend:' + k)); freeKey = null;
+  render(); persist(); toast(`${keys.length} legends grouped. Ctrl+Shift+G ungroups them.`);
+}
+function ungroupLegend(freeKey) {
+  const k = freeKey.slice(7), g = (settings.legendGroups || []).find(g => g.keys.includes(k)); if (!g) return false;
+  pushUndo(true); settings.legendGroups = settings.legendGroups.filter(x => x !== g); render(); persist(); toast('Legends ungrouped'); return true;
+}   // the card of the colors of the states, folded to its head
+const catLegendKey = name => 'cat:' + String(name).replace(/[^\w.-]/g, '_');   // the legend of one column (several states)
 // a table whose every column holds only presence/absence marks goes to Categories when it is added
 function looksBinary(t) {
   const cols = t.header.slice(1).map((h, j) => j + 1);
-  return cols.length > 0 && cols.every(i => { let any = false; for (const r of t.rows) { const v = String(r[i] ?? '').trim(); if (!v || /^(na|n\/a|nan|null|none|\?)$/i.test(v)) continue; if (!CAT_YES.test(v) && !CAT_NO.test(v)) return false; any = true; } return any; });
+  return cols.length > 0 && cols.every(i => { let any = false; for (const r of t.rows) { const v = String(r[i] ?? '').trim(); if (!v || CAT_MISSING.test(v)) continue; if (!/^[01]$/.test(v) && !CAT_YES.test(v) && !CAT_NO.test(v)) return false; any = true; } return any; });   // 0/1 or the words
 }
 // Table chosen for the categories.
 function catTableOf(s) { const ts = s.dataTables || []; return ts.find(t => t.id === s.catTable) || null; }
@@ -8997,12 +9083,21 @@ function hasCat(s) { const t = catTableOf(s); return !!(t && tableMatches(t) > 0
 // What the categories need: table, columns, styles and the value of each tip.
 function catPlot(S) {
   const t = catTableOf(S); if (!t) return null;
-  const idx = (S.catCols || []).map(c => t.header.indexOf(c)).filter(i => i > 0);
+  const multi = S.catMode === 'multi', idx = (S.catCols || []).map(c => t.header.indexOf(c)).filter(i => i > 0 && catColOk(t, i, multi));   // (a column of several states is left out as presence and absence)
   if (!idx.length) return null;
   const map = tableIndex(t);
+  // with several states: the states of each column chosen, each column with its own colors
+  const colStates = new Map(), sCol = new Map();
+  if (multi) for (const i of idx) {
+    const name = t.header[i], seen = new Set(); for (const r of t.rows) { const v = catVal(r[i], true); if (v != null) seen.add(v); }
+    const st = catStateSort([...seen]); colStates.set(name, st); sCol.set(name, new Map(st.map((v, k) => [v, catStateColor(S, name, v, k)])));
+  }
+  let absentWord = null;   // the word the table uses for the absent shapes ("Absence"…), kept as written for the legend
+  if (!multi) for (const r of t.rows) { for (const i of idx) { const v = String(r[i] ?? '').trim(); if (CAT_NO.test(v)) { absentWord = v; break; } } if (absentWord) break; }
   return {
+    multi, absentWord, statesOf: col => colStates.get(col) || [], stateColor: (col, v) => (sCol.get(col) && sCol.get(col).get(v)) || '#9a9a9a',
     cols: idx.map(i => { const name = t.header[i], st = (S.catStyle || {})[name] || {}; return { name, label: st.name || name, color: st.color || PALETTE[(i - 1) % PALETTE.length], off: +st.off || 0 }; }),
-    valsOf: nm => { const r = map.get(normTip(nm)); return r ? idx.map(i => catVal(r[i])) : null; }
+    valsOf: nm => { const r = map.get(normTip(nm)); return r ? idx.map(i => catVal(r[i], multi)) : null; }
   };
 }
 let selCat = null;   // name of the selected category column
@@ -9654,15 +9749,16 @@ function moveFreeKey(k, dx, dy) {
   if (isFreeKey(k)) moveFree(k, dx, dy);
 }
 // True when a legend, the scale bar or a tree map is unlocked (placed by hand).
-const isFreeKey = k => k === 'scale' ? !!settings.scaleFree : k.startsWith('mini:') ? !!(pageById(k.slice(5)) || {}).free : !!(settings.legendPos && settings.legendPos[k.slice(7)] && settings.legendPos[k.slice(7)].free);
+const isFreeKey = k => k === 'scale' ? !!settings.scaleFree : k.startsWith('mini:') ? !!(pageById(k.slice(5)) || {}).free : (p => !!(p && p.free && !p.lock))((settings.legendPos || {})[k.slice(7)]);   // a legend: placed by hand and not locked
 // Locks or unlocks an item; unlocking keeps it where it was.
 function setFree(k, on) {
   const b = freeBoxes[k];
   if (k === 'scale') { settings.scaleFree = on; if (on && b) { settings.scaleX = null; settings.scaleY = null; } }
   else if (k.startsWith('mini:')) { const sec = pageById(k.slice(5)); if (sec) { sec.free = on; if (on && b && b.rel) { sec.mx = b.rel.dx; sec.my = b.rel.dy; } } }
   else {
-    const key = k.slice(7); settings.legendPos = settings.legendPos || {};
-    settings.legendPos[key] = on ? { free: true, x: b ? b.x : null, y: b ? b.y : null } : { free: false };
+    // a legend placed by hand stays where it is when locked (lock: true); "Back to its automatic place" in its menu returns it
+    const key = k.slice(7); settings.legendPos = settings.legendPos || {}; const p = settings.legendPos[key];
+    settings.legendPos[key] = on ? (p && p.free ? { ...p, lock: false } : { free: true, x: b ? b.x : null, y: b ? b.y : null }) : (p && p.free ? { ...p, lock: true } : { free: false });
   }
   focusFree = on ? k : null;
 }
@@ -9685,7 +9781,7 @@ function freeItemsSvg() {
     out.push(`<g class="freeitem${open ? ' unlocked' : ''}${focus ? ' focus' : ''}${freeKey === key ? ' key' : ''}" data-free="${key}">
       <rect class="freebox" x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" rx="${f2(3 / k)}" stroke-width="${f2(1.2 / k)}" stroke-dasharray="${f2(4 / k)} ${f2(3 / k)}"/>
       ${focus && key.startsWith('legend:') ? [['nw', x, y], ['sw', x, y + h], ['se', x + w, y + h]].map(([c, cx, cy]) => `<rect class="lgh lgh-${c}" data-lgh="${c}" data-lgk="${key}" x="${f2(cx - 4)}" y="${f2(cy - 4)}" width="8" height="8" rx="1.5"><title>Drag to make the whole legend larger or smaller</title></rect>`).join('') : ''}
-      <g class="freelock" data-lock="${key}" transform="translate(${f2(x + w)},${f2(y)}) scale(${f2(s)})"><title>${open ? 'Lock it back in its automatic place' : 'Unlock to move it by hand'}</title><circle r="10"/><rect x="-4" y="-1.2" width="8" height="6.2" rx="1"/><path d="${open ? LOCK_OPEN : LOCK_CLOSED}"/></g></g>`);
+      <g class="freelock" data-lock="${key}" transform="translate(${f2(x + w)},${f2(y)}) scale(${f2(s)})"><title>${key.startsWith('legend:') ? (open ? 'Lock it where it is' : 'Unlock to move it') : open ? 'Lock it back in its automatic place' : 'Unlock to move it by hand'}</title><circle r="10"/><rect x="-4" y="-1.2" width="8" height="6.2" rx="1"/><path d="${open ? LOCK_OPEN : LOCK_CLOSED}"/></g></g>`);
   }
   return out.join('');
 }
@@ -9693,21 +9789,42 @@ function freeItemsSvg() {
 svg.addEventListener('pointerdown', e => {
   const hnd = e.target.closest && e.target.closest('[data-lgh]'); if (!hnd || (e.pointerType === 'mouse' && e.button !== 0)) return;
   e.stopImmediatePropagation(); e.preventDefault();
-  const key = hnd.dataset.lgk, lk = key.slice(7), c = hnd.dataset.lgh, sx = c === 'se' ? 1 : -1, sy = c === 'nw' ? -1 : 1;
-  const b0 = { ...freeBoxes[key] }, p0pct = legendScaleOf(lk) * 100, inv = content.getScreenCTM().inverse(), at = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(inv), p0 = at(e);
+  const key = hnd.dataset.lgk, c = hnd.dataset.lgh, sx = c === 'se' ? 1 : -1, sy = c === 'nw' ? -1 : 1;
+  // a legend of a group resizes the whole group: every legend by the same factor, and the room between them too
+  const mem = (legendGroupOf(key) || [key]).filter(k => freeBoxes[k]).map(k => ({ k, lk: k.slice(7), b: { ...freeBoxes[k] }, pct: legendScaleOf(k.slice(7)) * 100 }));
+  const G0 = (() => { const x0 = Math.min(...mem.map(m => m.b.x)), y0 = Math.min(...mem.map(m => m.b.y)); return { x: x0, y: y0, w: Math.max(...mem.map(m => m.b.x + m.b.w)) - x0, h: Math.max(...mem.map(m => m.b.y + m.b.h)) - y0 }; })();
+  const ax = sx < 0 ? G0.x + G0.w : G0.x, ay = sy < 0 ? G0.y + G0.h : G0.y;   // the corner that stays
+  const rMin = Math.max(...mem.map(m => 10 / m.pct)), rMax = Math.min(...mem.map(m => 1000 / m.pct));
+  const inv = content.getScreenCTM().inverse(), at = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(inv), p0 = at(e);
+  const box = r => ({ x: sx < 0 ? ax - G0.w * r : ax, y: sy < 0 ? ay - G0.h * r : ay, w: G0.w * r, h: G0.h * r });
   let moved = false, raf = 0;
   const move = ev => {
     if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 3) return;
     if (!moved) { moved = true; pushUndo(true); }
-    const q = at(ev), f = ((b0.w + sx * (q.x - p0.x)) / b0.w + (b0.h + sy * (q.y - p0.y)) / b0.h) / 2;
-    const pct = Math.round(clamp(p0pct * f, 10, 1000)), r = pct / p0pct;
-    settings.legendStyle = { ...(settings.legendStyle || {}) }; settings.legendStyle[lk] = { ...(settings.legendStyle[lk] || {}), legendScale: pct };
-    const pos = settings.legendPos && settings.legendPos[lk];
-    if (pos && pos.free) { pos.x = sx < 0 ? b0.x + b0.w - b0.w * r : b0.x; pos.y = sy < 0 ? b0.y + b0.h - b0.h * r : b0.y; }
-    if (pop.classList.contains('on')) { const fld = pop.querySelector('[data-ck="legendScale"]'); if (fld) fld.value = pct; }
+    const q = at(ev), f = ((G0.w + sx * (q.x - p0.x)) / G0.w + (G0.h + sy * (q.y - p0.y)) / G0.h) / 2;
+    let r = clamp(f, rMin, rMax); if (mem.length === 1) r = Math.round(mem[0].pct * r) / mem[0].pct;   // one legend: whole percents
+    const free = mem.every(m => settings.legendPos && settings.legendPos[m.lk] && settings.legendPos[m.lk].free);
+    // the moving sides are pulled onto the edges and middles of the other legends within a few pixels: the same size, lined up
+    if (free) {
+      const tol = 6 / (view.k || 1), B = box(r), mx = sx > 0 ? B.x + B.w : B.x, my = sy > 0 ? B.y + B.h : B.y, ks = mem.map(m => m.k); let best = null;
+      for (const [k, o] of Object.entries(freeBoxes)) {
+        if (!k.startsWith('legend:') || ks.includes(k) || legendHidden(k.slice(7))) continue;
+        for (const cc of [o.x, o.x + o.w / 2, o.x + o.w]) if (Math.abs(cc - mx) < tol && (!best || Math.abs(cc - mx) < best.d)) best = { d: Math.abs(cc - mx), r: sx * (cc - ax) / G0.w };
+        for (const cc of [o.y, o.y + o.h / 2, o.y + o.h]) if (Math.abs(cc - my) < tol && (!best || Math.abs(cc - my) < best.d)) best = { d: Math.abs(cc - my), r: sy * (cc - ay) / G0.h };
+      }
+      if (best && best.r >= rMin && best.r <= rMax) r = best.r;
+      legSnapLines = legendMatchLines(box(r), ks);
+    }
+    settings.legendStyle = { ...(settings.legendStyle || {}) };
+    for (const m of mem) {
+      settings.legendStyle[m.lk] = { ...(settings.legendStyle[m.lk] || {}), legendScale: m.pct * r };
+      const pos = settings.legendPos && settings.legendPos[m.lk];
+      if (pos && pos.free) { pos.x = ax + (m.b.x - ax) * r; pos.y = ay + (m.b.y - ay) * r; }
+    }
+    if (pop.classList.contains('on')) { const fld = pop.querySelector('[data-ck="legendScale"]'); const me = mem.find(m => m.k === key); if (fld && me) fld.value = Math.round(me.pct * r); }
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
   };
-  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); if (moved) { render(); persist(); } };
+  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); legSnapLines = []; if (moved) { render(); persist(); } };
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
 }, true);
 // Lock and unlock, drag when unlocked
@@ -9715,18 +9832,24 @@ svg.addEventListener('pointerdown', e => {
   const lock = e.target.closest && e.target.closest('[data-lock]');
   if (lock && (e.pointerType !== 'mouse' || e.button === 0)) {
     e.stopImmediatePropagation(); e.preventDefault();
-    const key = lock.dataset.lock, on = !isFreeKey(key);
+    const key = lock.dataset.lock, on = !isFreeKey(key), isLeg = key.startsWith('legend:');
     if (tree) pushUndo(true);
-    setFree(key, on); selImg = null;
+    for (const k of legendGroupOf(key) || [key]) setFree(k, on);   // a group locks and unlocks together
+    selImg = null;
     render(); persist(); syncPanelKeys(['scaleFree']);
-    toast(on ? 'Unlocked. Drag it anywhere, or click the lock to put it back.' : 'Locked in its automatic place');
+    toast(on ? (isLeg ? 'Unlocked. Drag it anywhere.' : 'Unlocked. Drag it anywhere, or click the lock to put it back.') : isLeg ? 'Locked where it is' : 'Locked in its automatic place');
     return;
   }
   const any = e.target.closest && e.target.closest('[data-free]');
-  if (any && e.shiftKey && (e.pointerType !== 'mouse' || e.button === 0)) {   // Shift-click: add it to the selection, or take it out
+  if (any && e.shiftKey && (e.pointerType !== 'mouse' || e.button === 0)) {   // Shift-click: add it to the selection, or take it out (with its group)
     e.stopImmediatePropagation(); e.preventDefault();
-    const k = any.dataset.free; if (freeSel.has(k)) freeSel.delete(k); else freeSel.add(k);
+    const k = any.dataset.free, ks = legendGroupOf(k) || [k]; if (freeSel.has(k)) ks.forEach(x => freeSel.delete(x)); else ks.forEach(x => freeSel.add(x));
     render(); return;
+  }
+  const gOf = any && legendGroupOf(any.dataset.free), gNew = gOf && !(freeSel.size === gOf.length && gOf.every(x => freeSel.has(x)));
+  if (gNew && (e.pointerType !== 'mouse' || e.button === 0)) {   // the first click on a group takes all of it
+    freeSel = new Set(gOf); freeKey = null;
+    if (!any.classList.contains('unlocked')) { e.stopImmediatePropagation(); e.preventDefault(); focusFree = any.dataset.free; render(); return; }   // a locked group: selected only
   }
   if (any && !any.classList.contains('unlocked') && freeSel.has(any.dataset.free) && freeSel.size > 1 && (e.pointerType !== 'mouse' || e.button === 0)) {   // a locked one: the reference
     e.stopImmediatePropagation(); e.preventDefault(); toggleKey(any.dataset.free); return;
@@ -9745,14 +9868,44 @@ svg.addEventListener('pointerdown', e => {
     if (!moved) { moved = true; if (tree) pushUndo(true); }
     let ax = (ev.clientX - e.clientX) / view.k, ay = (ev.clientY - e.clientY) / view.k;   // where the pointer has taken it so far
     if (b0) { const sn = circSnap({ x0: b0.x + ax, y0: b0.y + ay, x1: b0.x + b0.w + ax, y1: b0.y + b0.h + ay }); ax += sn[0]; ay += sn[1]; }
+    if (b0 && key.startsWith('legend:')) { const sn = legendSnap({ x: b0.x + ax, y: b0.y + ay, w: b0.w, h: b0.h }, group); ax += sn[0]; ay += sn[1]; }   // edges and middles of the other legends
     const dx = ax - applied[0], dy = ay - applied[1]; applied = [ax, ay];
     for (const k of group) moveFreeKey(k, dx, dy);
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); });
   };
-  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); if (!moved && group.length > 1) { toggleKey(key); return; } render(); if (moved) persist(); };   // a click with no drag on one of several: the reference
+  const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); legSnapLines = []; if (!moved && group.length > 1 && !gNew) { toggleKey(key); return; } render(); if (moved) persist(); };   // a click with no drag on one of several: the reference
   window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   render();
 }, true);
+/* While a legend is dragged: its left, middle and right, and its top, middle and bottom, are pulled onto those of the
+   other legends within a few pixels, and a pink line shows each match (purple is for the distances to other legends). */
+let legSnapLines = [];
+function legendSnap(B, moving) {
+  const tol = 6 / (view.k || 1), others = Object.entries(freeBoxes).filter(([k]) => k.startsWith('legend:') && !moving.includes(k)).map(([, b]) => b);
+  const xs = b => [b.x, b.x + b.w / 2, b.x + b.w], ys = b => [b.y, b.y + b.h / 2, b.y + b.h];
+  let bx = null, by = null;
+  for (const o of others) {
+    for (const a of xs(B)) for (const c of xs(o)) { const d = c - a; if (Math.abs(d) < tol && (!bx || Math.abs(d) < Math.abs(bx.d))) bx = { d, at: c, o }; }
+    for (const a of ys(B)) for (const c of ys(o)) { const d = c - a; if (Math.abs(d) < tol && (!by || Math.abs(d) < Math.abs(by.d))) by = { d, at: c, o }; }
+  }
+  const dx = bx ? bx.d : 0, dy = by ? by.d : 0, M = { x: B.x + dx, y: B.y + dy, w: B.w, h: B.h };
+  legSnapLines = [];
+  const same = (a, b) => Math.abs(a - b) < 0.5;   // the same width or height: both edges line up, a line on each
+  if (bx) for (const at of same(B.w, bx.o.w) ? [M.x, M.x + M.w] : [bx.at]) legSnapLines.push({ x1: at, y1: Math.min(M.y, bx.o.y) - 6, x2: at, y2: Math.max(M.y + M.h, bx.o.y + bx.o.h) + 6 });
+  if (by) for (const at of same(B.h, by.o.h) ? [M.y, M.y + M.h] : [by.at]) legSnapLines.push({ x1: Math.min(M.x, by.o.x) - 6, y1: at, x2: Math.max(M.x + M.w, by.o.x + by.o.w) + 6, y2: at });
+  return [dx, dy];
+}
+// Every edge or middle of a box that falls on one of another legend: a pink line for each (while resizing).
+function legendMatchLines(M, moving) {
+  const eps = 0.5 / (view.k || 1), lines = [];
+  for (const [k, o] of Object.entries(freeBoxes)) {
+    if (!k.startsWith('legend:') || moving.includes(k) || legendHidden(k.slice(7))) continue;
+    for (const a of [M.x, M.x + M.w / 2, M.x + M.w]) for (const c of [o.x, o.x + o.w / 2, o.x + o.w]) if (Math.abs(a - c) < eps) lines.push({ x1: c, y1: Math.min(M.y, o.y) - 6, x2: c, y2: Math.max(M.y + M.h, o.y + o.h) + 6 });
+    for (const a of [M.y, M.y + M.h / 2, M.y + M.h]) for (const c of [o.y, o.y + o.h / 2, o.y + o.h]) if (Math.abs(a - c) < eps) lines.push({ x1: Math.min(M.x, o.x) - 6, y1: c, x2: Math.max(M.x + M.w, o.x + o.w) + 6, y2: c });
+  }
+  return lines;
+}
+const drawLegSnap = () => { if (!legSnapLines.length) return; const w = 1.2 / (view.k || 1); overlay.insertAdjacentHTML('beforeend', legSnapLines.map(l => `<line x1="${f2(l.x1)}" y1="${f2(l.y1)}" x2="${f2(l.x2)}" y2="${f2(l.y2)}" stroke="#F0529C" stroke-width="${f2(w)}" stroke-dasharray="${f2(4 * w)} ${f2(3 * w)}" pointer-events="none"/>`).join('')); };
 // Clicking elsewhere lets go of the item (its guides disappear)
 svg.addEventListener('pointerdown', e => {
   if (e.target.closest && e.target.closest('[data-free], [data-guide], [data-img]')) return;
@@ -9852,14 +10005,27 @@ function syncLegendBox() {
     inp.indeterminate = n > 0 && n < legendList.length; inp.checked = legendList.length > 0 && n === legendList.length; inp.disabled = !legendList.length;
   }
   const box = document.getElementById('legendListBox'); if (!box) return;
-  const sig = legendList.map(l => l.key + (legendHidden(l.key) ? '0' : '1') + l.name).join('|'); if (box.dataset.sig === sig) return; box.dataset.sig = sig;
+  const groups = legendGroupsNow(), sig = legendList.map(l => l.key + (legendHidden(l.key) ? '0' : '1') + l.name).join('|') + JSON.stringify(groups.map(g => g.keys)); if (box.dataset.sig === sig) return; box.dataset.sig = sig;
   // the same rows as the layers of the side plots: a name and an eye
   const eye = shut => shut ? '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="1.8"/></svg>'
     : '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>';
   box.innerHTML = legendList.length
-    ? `<div class="layerlist">${legendList.map(l => { const h = legendHidden(l.key); return `<div class="layer lglayer${h ? ' off' : ''}" data-lg="${esc(l.key)}"><span class="lname" title="${esc(l.name)}">${esc(l.name)}</span><button type="button" class="btn small icon eye${h ? ' shut' : ''}" data-lgeye title="${h ? 'Show' : 'Hide'} ${esc(l.name)}" aria-pressed="${!h}">${eye(h)}</button></div>`; }).join('')}</div>`
+    ? `<div class="layerlist">${(() => {
+        const row = (l, inner) => { const h = legendHidden(l.key); return `<div class="layer lglayer${h ? ' off' : ''}${inner ? ' lgin' : ''}" data-lg="${esc(l.key)}"><span class="lname" title="${esc(l.name)}">${esc(l.name)}</span><button type="button" class="btn small icon eye${h ? ' shut' : ''}" data-lgeye title="${h ? 'Show' : 'Hide'} ${esc(l.name)}" aria-pressed="${!h}">${eye(h)}</button></div>`; };
+        const done = new Set(); let out = '', gi = 0;
+        for (const l of legendList) {
+          if (done.has(l.key)) continue;
+          const g = groups.find(g => g.keys.includes(l.key));
+          if (!g) { out += row(l, false); done.add(l.key); continue; }
+          const ms = legendList.filter(x => g.keys.includes(x.key)), allH = ms.every(x => legendHidden(x.key)); gi++;
+          out += `<div class="lggroup"><div class="layer lglayer lghead${allH ? ' off' : ''}" data-lgg="${g.id}"><span class="lname">Group ${gi} (${ms.length} legends)</span><button type="button" class="btn small" data-lgun title="Ungroup (Ctrl+Shift+G)">Ungroup</button><button type="button" class="btn small icon eye${allH ? ' shut' : ''}" data-lggeye title="${allH ? 'Show' : 'Hide'} the group" aria-pressed="${!allH}">${eye(allH)}</button></div>${ms.map(x => row(x, true)).join('')}</div>`;
+          ms.forEach(x => done.add(x.key));
+        }
+        return out; })()}</div>`
     : '<p class="hint">The figure has no legends yet.</p>';
   box.querySelectorAll('[data-lgeye]').forEach(b => b.onclick = () => { const k = b.closest('.layer').dataset.lg; pushUndo(true); setLegendHidden(k, !legendHidden(k)); persist(); render(); });
+  box.querySelectorAll('[data-lggeye]').forEach(b => b.onclick = () => { const g = groups.find(x => String(x.id) === b.closest('.layer').dataset.lgg); if (!g) return; const hide = !g.keys.every(k => legendHidden(k)); pushUndo(true); g.keys.forEach(k => setLegendHidden(k, hide)); persist(); render(); });
+  box.querySelectorAll('[data-lgun]').forEach(b => b.onclick = () => { const g = groups.find(x => String(x.id) === b.closest('.layer').dataset.lgg); if (g) ungroupLegend('legend:' + g.keys[0]); });
   refreshVisibility();   // the note on hidden legends follows the list
 }
 function legendListBox() { const d = document.createElement('div'); d.id = 'legendListBox'; d.className = 'treetools sidelayers'; setTimeout(syncLegendBox); return d; }   // framed as the layers of the side plots
@@ -9878,6 +10044,13 @@ function openLegendMenu(key, cx, cy, keep) {
       <div class="btns"><button class="btn small" data-lreset>Use the automatic texts</button></div></div>
     <div class="part"><b>Look of this legend</b>${ctlRows(legendSpecOf(key), k => { const own = ((settings.legendStyle || {})[key] || {})[k]; return { v: own ?? settings[k], own: own != null }; })}</div>
     ${alignSection('this legend')}
+    ${(() => { const fk = 'legend:' + key, g = legendGroupOf(fk), selL = [...freeSel].filter(k => k.startsWith('legend:')), p = (settings.legendPos || {})[key];
+      const b = [];
+      if (g) b.push('<button class="btn small" id="lgUngroup" title="Ctrl+Shift+G">Ungroup</button>');
+      else if (selL.length > 1 && selL.includes(fk)) b.push(`<button class="btn small" id="lgGroup" title="Ctrl+G">Group the ${selL.length} selected legends</button>`);
+      const many = selL.length > 1 && selL.includes(fk), auto = (many ? selL.map(k => k.slice(7)) : [key]).filter(k => (settings.legendPos || {})[k] && settings.legendPos[k].free);
+      if (auto.length) b.push(`<button class="btn small" id="lgAuto">${auto.length > 1 ? 'Back to their automatic places' : 'Back to its automatic place'}</button>`);
+      return b.length ? `<div class="part"><b>Place</b><div class="btns">${b.join('')}</div>${g || selL.length > 1 ? '' : '<span class="hint">Select legends with Shift + click to group them (Ctrl+G).</span>'}</div>` : '<div class="part"><b>Place</b><span class="hint">Select legends with Shift + click to group them (Ctrl+G).</span></div>'; })()}
     <div class="part"><div class="btns"><button class="btn small" id="lgHide">Hide this legend</button></div></div>`;
   pop.classList.add('on'); placePop(cx, cy, keep); pop.scrollTop = keepScroll;
   pop.querySelector('.close').onclick = () => closePop();
@@ -9899,12 +10072,29 @@ function openLegendMenu(key, cx, cy, keep) {
     render(); persist(); openLegendMenu(key, 0, 0, true);
   };
   pop.querySelectorAll('[data-al]').forEach(b => b.onclick = () => { alignFree('legend:' + key, b.dataset.al); openLegendMenu(key, 0, 0, true); });
+  { const b = pop.querySelector('#lgGroup'); if (b) b.onclick = () => { groupLegends([...freeSel]); openLegendMenu(key, 0, 0, true); }; }
+  { const b = pop.querySelector('#lgUngroup'); if (b) b.onclick = () => { ungroupLegend('legend:' + key); openLegendMenu(key, 0, 0, true); }; }
+  { const b = pop.querySelector('#lgAuto'); if (b) b.onclick = () => {   // back in the stack of the panel, out of their groups: this legend, or every selected one
+      const selL = [...freeSel].filter(k => k.startsWith('legend:')), ks = selL.length > 1 && selL.includes('legend:' + key) ? selL.map(k => k.slice(7)) : [key];
+      pushUndo(true); settings.legendPos = { ...(settings.legendPos || {}) }; for (const k of ks) settings.legendPos[k] = { free: false };
+      settings.legendGroups = (settings.legendGroups || []).map(g => ({ ...g, keys: g.keys.filter(k => !ks.includes(k)) })).filter(g => g.keys.length > 1);
+      render(); persist(); openLegendMenu(key, 0, 0, true);
+    }; }
   const hb = pop.querySelector('#lgHide'); if (hb) hb.onclick = () => { pushUndo(true); setLegendHidden(key, true); closePop(); persist(); render(); toast('Legend hidden. Show it again from the Legends section.'); };
+  { const fs = pop.querySelector('[data-ck="legendScale"]'); if (fs && fs.value !== '') fs.value = Math.round(+fs.value); }   // exact inside after a snap or a group, whole percents shown
   wireCtl(legendSpecOf(key), (k, v) => {
     settings.legendStyle = settings.legendStyle || {}; const st = settings.legendStyle[key] = settings.legendStyle[key] || {};
     if ((st[k] ?? null) === v) return;
     if (tree) pushUndo(true);
-    if (v == null) delete st[k]; else st[k] = v;
+    const grp = k === 'legendScale' && legendGroupOf('legend:' + key);
+    if (grp) {   // in a group: every legend by the same factor, from the top left of the group
+      const r = (v == null ? 100 : clamp(+v, 10, 1000)) / (legendScaleOf(key) * 100), bs = grp.filter(g => freeBoxes[g]).map(g => [g.slice(7), freeBoxes[g]]);
+      const x0 = Math.min(...bs.map(([, b]) => b.x)), y0 = Math.min(...bs.map(([, b]) => b.y));
+      for (const [lk, b] of bs) {
+        const s2 = settings.legendStyle[lk] = { ...(settings.legendStyle[lk] || {}) }; s2.legendScale = clamp(legendScaleOf(lk) * 100 * r, 10, 1000);
+        const pos = settings.legendPos && settings.legendPos[lk]; if (pos && pos.free) { pos.x = x0 + (b.x - x0) * r; pos.y = y0 + (b.y - y0) * r; }
+      }
+    } else if (v == null) delete st[k]; else st[k] = v;
     render(); persist(); openLegendMenu(key, 0, 0, true);
   });
 }
@@ -9962,28 +10152,47 @@ function guideObstacles() {
 // Distance guides of an image.
 function computeGuides(m) { return computeGuidesBox(imgAABB(m)); }
 // Distance from the middle of each side of a box to the first element crossing that line.
-function computeGuidesBox(B0) {
-  // Each guide leaves from the middle of one side and meets the first element crossing that line
-  const B = B0, cx = (B.x0 + B.x1) / 2, cy = (B.y0 + B.y1) / 2, res = {};
-  const better = (k, g) => { if (!res[k] || g.d < res[k].d) res[k] = g; };
-  for (const o of guideObstacles()) {
-    if (o.x0 <= cx && cx <= o.x1) {
-      if (o.y1 <= B.y0) better('up', { d: B.y0 - o.y1, x: cx, y0: B.y0, y1: o.y1 });
-      else if (o.y0 >= B.y1) better('down', { d: o.y0 - B.y1, x: cx, y0: B.y1, y1: o.y0 });
+function computeGuidesBox(B0, legs) {
+  // Each guide leaves from one side and meets the first element crossing that line: the tree (blue), or another legend
+  // (purple). One kind on a side leaves from its middle, both kinds leave from a third and two thirds of it.
+  const B = B0, tree0 = guideObstacles(), res = {};
+  const hit = (obs, dir, f) => {
+    const vert = dir === 'up' || dir === 'down', at = vert ? B.x0 + (B.x1 - B.x0) * f : B.y0 + (B.y1 - B.y0) * f;
+    let g = null;
+    for (const o of obs) {
+      if (vert ? !(o.x0 <= at && at <= o.x1) : !(o.y0 <= at && at <= o.y1)) continue;
+      const c = dir === 'up' ? (o.y1 <= B.y0 ? { d: B.y0 - o.y1, x: at, y0: B.y0, y1: o.y1 } : null)
+        : dir === 'down' ? (o.y0 >= B.y1 ? { d: o.y0 - B.y1, x: at, y0: B.y1, y1: o.y0 } : null)
+        : dir === 'left' ? (o.x1 <= B.x0 ? { d: B.x0 - o.x1, y: at, x0: B.x0, x1: o.x1 } : null)
+        : (o.x0 >= B.x1 ? { d: o.x0 - B.x1, y: at, x0: B.x1, x1: o.x0 } : null);
+      if (c && (!g || c.d < g.d)) g = c;
     }
-    if (o.y0 <= cy && cy <= o.y1) {
-      if (o.x1 <= B.x0) better('left', { d: B.x0 - o.x1, y: cy, x0: B.x0, x1: o.x1 });
-      else if (o.x0 >= B.x1) better('right', { d: o.x0 - B.x1, y: cy, x0: B.x1, x1: o.x0 });
-    }
+    return g;
+  };
+  for (const dir of ['up', 'down', 'left', 'right']) {
+    const t = hit(tree0, dir, 0.5), lg = legs && legs.length ? [0.5, 1 / 3, 2 / 3].map(f => hit(legs, dir, f)) : [null, null, null], l = lg.find(Boolean);
+    if (!l) { if (t) res[dir] = { ...t, dir }; continue; }
+    if (!t) { res[dir + ':leg'] = { ...l, dir, leg: true }; continue; }
+    // both kinds: the tree at one third and the legend at two thirds, or the other way round, where each is crossed
+    const t1 = hit(tree0, dir, 1 / 3), t2 = hit(tree0, dir, 2 / 3);
+    const pair = t1 && lg[2] ? [t1, lg[2]] : t2 && lg[1] ? [t2, lg[1]] : null;
+    if (pair) { res[dir] = { ...pair[0], dir }; res[dir + ':leg'] = { ...pair[1], dir, leg: true }; }
+    else { res[dir] = { ...t, dir }; if (l !== lg[0]) res[dir + ':leg'] = { ...l, dir, leg: true }; }
   }
   return res;
+}
+// The other legends and the scale bar, as boxes, for the purple distances of an item (not those moving with it).
+function legendObstacles(selfKey) {
+  const g = selfKey && selfKey.startsWith('legend:') && legendGroupOf(selfKey), skip = new Set([selfKey, ...(g || []), ...(freeSel && freeSel.has(selfKey) ? freeSel : [])]);
+  return Object.entries(freeBoxes).filter(([k]) => (k.startsWith('legend:') || k === 'scale') && !skip.has(k) && !(k.startsWith('legend:') && legendHidden(k.slice(7))))
+    .map(([, b]) => ({ x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h }));
 }
 // What the guides measure: the selected image, or an unlocked item with the focus.
 function guideTarget() {
   const m = selImg != null && imgById(selImg);
-  if (m) return { box: imgAABB(m), move: (dx, dy) => { m.x += dx; m.y += dy; persistImages(); } };
+  if (m) return { box: imgAABB(m), legs: legendObstacles(null), move: (dx, dy) => { m.x += dx; m.y += dy; persistImages(); } };
   const b = focusFree && freeBoxes[focusFree];
-  if (b && isFreeKey(focusFree)) { const k = focusFree; return { box: { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h }, move: (dx, dy) => { moveFree(k, dx, dy); persist(); } }; }
+  if (b && isFreeKey(focusFree)) { const k = focusFree; return { box: { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h }, legs: legendObstacles(k), move: (dx, dy) => { moveFree(k, dx, dy); persist(); } }; }
   return null;
 }
 /* On circular and fan trees, what an item is lined up with: the circle of the tree, or its sector on a fan, out to the
@@ -10033,11 +10242,11 @@ function drawGuides() {
   guideNow = null;
   const tgt0 = guideTarget(); if (tgt0 && tree && (settings.layout === 'circular' || settings.layout === 'fan')) { drawCircGuides(tgt0); return; }
   const tgt = tgt0; if (!tgt || !tree || settings.layout !== 'rect' || (isTurned(settings) && !isVertical(settings))) return;   // not on a custom angle, as on circular trees
-  const G = computeGuidesBox(tgt.box); guideNow = { G, tgt };
-  const k = 1, lw = 1.2 / k, fs = 11 / k, col = '#27408B';   // figure units: the distances zoom together with the tree
+  const G = computeGuidesBox(tgt.box, tgt.legs); guideNow = { G, tgt };
+  const k = 1, lw = 1.2 / k, fs = 11 / k;   // figure units: the distances zoom together with the tree
   const lines = [], labels = [];
-  for (const [dir, g] of Object.entries(G)) {
-    const vert = dir === 'up' || dir === 'down';
+  for (const [gk, g] of Object.entries(G)) {
+    const dir = g.dir, vert = dir === 'up' || dir === 'down', col = g.leg ? '#8E44AD' : '#27408B';
     const [ax, ay, bx, by] = vert ? [g.x, g.y0, g.x, g.y1] : [g.x0, g.y, g.x1, g.y];
     lines.push(`<line x1="${f2(ax)}" y1="${f2(ay)}" x2="${f2(bx)}" y2="${f2(by)}" stroke="${col}" stroke-width="${f2(lw)}" stroke-dasharray="${f2(2 / k)} ${f2(3 / k)}" stroke-linecap="round"/>`);
     const cap = 4 / k;
@@ -10047,7 +10256,7 @@ function drawGuides() {
     // short gaps: put the number beside the line so the line stays visible
     if (vert && Math.abs(by - ay) < th * 1.8) mx += tw / 2 + 5 / k;
     if (!vert && Math.abs(bx - ax) < tw * 1.3) my -= th / 2 + 5 / k;
-    labels.push(`<g class="guidelab" data-guide="${dir}"><rect x="${f2(mx - tw / 2)}" y="${f2(my - th / 2)}" width="${f2(tw)}" height="${f2(th)}" rx="${f2(th / 2)}" fill="${col}"/><text x="${f2(mx)}" y="${f2(my)}" dy="0.35em" text-anchor="middle" font-size="${f2(fs)}" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">${txt}</text></g>`);
+    labels.push(`<g class="guidelab" data-guide="${gk}"><rect x="${f2(mx - tw / 2)}" y="${f2(my - th / 2)}" width="${f2(tw)}" height="${f2(th)}" rx="${f2(th / 2)}" fill="${col}"/><text x="${f2(mx)}" y="${f2(my)}" dy="0.35em" text-anchor="middle" font-size="${f2(fs)}" font-weight="bold" fill="#fff" font-family="Helvetica, Arial, sans-serif">${txt}</text></g>`);
   }
   overlay.insertAdjacentHTML('beforeend', lines.join(''));
   (hits.querySelector('#hitExtra') || hits).insertAdjacentHTML('beforeend', labels.join(''));
@@ -10056,7 +10265,7 @@ function drawGuides() {
 svg.addEventListener('pointerdown', e => {
   const t = e.target.closest && e.target.closest('[data-guide]'); if (!t) return;
   e.stopImmediatePropagation(); e.preventDefault();
-  const dir = t.dataset.guide, g = guideNow && guideNow.G[dir], tgt = guideNow && guideNow.tgt; if (!g || !tgt) return;
+  const g = guideNow && guideNow.G[t.dataset.guide], tgt = guideNow && guideNow.tgt; if (!g || !tgt) return; const dir = g.dir || t.dataset.guide;
   const r = t.getBoundingClientRect(), mr = $('main').getBoundingClientRect();
   const inp = document.createElement('input');
   inp.type = 'number'; inp.step = 'any'; inp.className = 'guideinput'; inp.value = Math.round(g.d * 10) / 10;
@@ -10390,7 +10599,7 @@ function selectMatches() {
 
 /* ================= Style templates: the look of a figure, without its tree or data ================= */
 const STYLE_SKIP = new Set(['renderOpt', 'screenLines', 'tgTab', 'tgLines', 'lightMode', 'copyParts', 'gmMap', 'neRes', 'neLayers', 'gpAge', 'gpModel', 'gmTable', 'gmLon', 'gmLat', 'gmColorVar', 'gmSizeVar', 'gmPts', 'alnPick', 'pieData', 'arrows', 'dataTables', 'dataActive', 'dataCols', 'dataColors', 'catTable', 'catCols', 'catStyle', 'brcTable', 'brcCol', 'bwdSrc', 'bwdCol', 'heatTable', 'heatCols', 'labelSrcTable', 'labelSrcCol',
-  'pages', 'legendPos', 'legendText', 'legendHide', 'scaleX', 'scaleY', 'scaleFree', 'title', 'projectName', 'exportName', 'exportSizeMode', 'exportWidthVal', 'axisCustom', 'nbarSrc', 'nlabSrc', 'supportSource']);
+  'pages', 'legendPos', 'legendGroups', 'legendText', 'legendHide', 'scaleX', 'scaleY', 'scaleFree', 'title', 'projectName', 'exportName', 'exportSizeMode', 'exportWidthVal', 'axisCustom', 'nbarSrc', 'nlabSrc', 'supportSource']);
 // Saves a style template: every setting except the tree and its data.
 // The menus Import and Save of the header.
 for (const [b, mn] of [['impMenuBtn', 'impMenu'], ['saveMenuBtn', 'saveMenu']]) {
@@ -10510,7 +10719,7 @@ function openInTab(t, name, inherit) {
   ensureTabs();
   tabs[tabIdx].doc = captureTab();
   const st = JSON.parse(JSON.stringify(settings));
-  st.pages = []; st.legendPos = {}; st.scaleFree = false; st.scaleX = st.scaleY = null;   // rows and positions belong to the old tree
+  st.pages = []; st.legendPos = {}; st.legendGroups = []; st.scaleFree = false; st.scaleX = st.scaleY = null;   // rows and positions belong to the old tree
   st.tgOn = false; st.tgTab = 0; st.tgLines = {};   // a new tab has no tanglegram of its own
   if (st.layout === 'rect' && !(st.rootStub > 0)) st.rootStub = 24;   // the clade's own branch, where its support and age are written
   const d = { tree: serialize(t), src: toNewick(t), settings: st, undo: [], redo: [], images: [], view: { ...view },
