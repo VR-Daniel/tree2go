@@ -91,9 +91,7 @@ Then open `index.html` from the `tree2go` folder. The `content` folder next to i
 
 If you use tree2go in a publication, please cite it as:
 
-> Vásquez-Restrepo, J. D. & Simões, T. R. (2026). *tree2go: An interactive browser-based phylogenetic tree viewer and editor* [Software]. GitHub. https://github.com/VR-Daniel/tree2go
-
-A preprint describing tree2go is available on [EcoEvoRxiv](https://ecoevorxiv.org/repository/view/16311).
+> Vásquez-Restrepo, J. D. & Simões, T. R. (2026). tree2go: a new fast and interactive browser-based tool for visualizing and editing phylogenetic trees and networks. *EcoEvoRxiv*. https://doi.org/10.32942/X2TM55
 
 ## Feedback
 

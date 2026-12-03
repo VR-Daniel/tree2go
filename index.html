@@ -482,6 +482,10 @@ body.hastabs .status{top:10px}
 .pagesheet .gone{display:none !important}
 .pagesheet .sheetsec{padding-top:14px; padding-bottom:20px}   /* room under the last part, as in the panel */
 
+@media (min-width: 861px) and (max-width: 1500px){   /* room for the buttons on one line: a shorter search box, the mode group without its label */
+  .search input{width:150px}
+  header .selmode > .hint{display:none}
+}
 @media (max-width: 860px){
   aside{position:fixed; margin-left:0 !important; z-index:30; left:0; top:0; bottom:0; width:min(380px,90vw); transform:translateX(-102%); transition:transform .2s; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); box-shadow:0 0 30px rgba(0,0,0,.25)}
   .app.mopen aside{transform:none}
@@ -757,6 +761,7 @@ header .selmode #mrcaBtn[aria-expanded=true]{background:var(--accent); border-co
       <!-- Page settings: the sections of the page (size, colours, title) and of the pages, out of the panel of the tree -->
       <div class="expwrap pagewrap hide-sm"><button class="btn" id="pageBtn" aria-haspopup="true" aria-expanded="false">Page settings <span aria-hidden="true">▾</span></button><div class="pagesheet" id="pageSheet" hidden><div id="pageSheetBody"></div></div></div>
       <button class="btn" id="manualBtn" data-help title="Every option of the panel, explained">User guide</button>
+      <button class="btn" id="citeBtn" title="How to cite tree2go in a publication">How to cite</button>
     </div>
     <!-- Selection mode (Element, Clade, MRCA picker) and the tip search box (patterns with * and ?). -->
     <div class="search">
@@ -837,7 +842,7 @@ header .selmode #mrcaBtn[aria-expanded=true]{background:var(--accent); border-co
   <div class="box about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
     <button class="close" id="aboutClose" aria-label="Close">×</button>
     <h3 id="aboutTitle">About tree2go</h3>
-    <!-- The About text is read from content/about.md (Markdown) -->
+    <!-- The About text is read from content/about.md (Markdown). Its "How to cite" section shows in How to cite, the rest in About. -->
     <div class="aboutBody" id="aboutBody"><p class="hint">Loading…</p></div>
   </div>
 </div>
@@ -8146,7 +8151,8 @@ function toast(m) {
 $('openBtn').onclick = () => $('projIn').click();
 const aboutM = $('aboutModal');
 // Closes the About window.
-const closeAbout = () => { aboutM.hidden = true; $('aboutBtn').focus(); };
+let aboutMode = 'about';
+const closeAbout = () => { aboutM.hidden = true; $(aboutMode === 'cite' ? 'citeBtn' : 'aboutBtn').focus(); };
 /* ================= About =================
    The About text lives outside this file, so it can change without a new release.
    ABOUT_URL: the online copy. Change it to your GitHub address when you publish, for example
@@ -8154,7 +8160,16 @@ const closeAbout = () => { aboutM.hidden = true; $('aboutBtn').focus(); };
    On the web, the app first reads content/about.md next to it.
    Every time the text loads, a copy is kept in the browser, so it still shows without internet. */
 const ABOUT_URL = 'https://raw.githubusercontent.com/vr-daniel/tree2go/main/content/about.md';
-const ABOUT_CACHE = 'tree2go-about';
+const ABOUT_CACHE = 'tree2go-about-md';
+// Shown in How to cite when about.md cannot be read and there is no copy in the browser.
+const CITE_FALLBACK = '<p>If you use tree2go in a publication, please cite it as:</p><div class="citation-box">Vásquez-Restrepo, J. D. &amp; Simões, T. R. (2026). tree2go: a new fast and interactive browser-based tool for visualizing and editing phylogenetic trees and networks. <i>EcoEvoRxiv</i>. <a href="https://doi.org/10.32942/X2TM55">https://doi.org/10.32942/X2TM55</a></div>';
+// The part of about.md for each window: the "How to cite" section (without its title) for How to cite, all the rest for About.
+function aboutPart(md, cite) {
+  const m = /^#{1,6}[ \t]+How to cite\b.*$/mi.exec(md);
+  if (!m) return cite ? '' : md;
+  const from = m.index + m[0].length, nx = /^#{1,6}[ \t]+/m.exec(md.slice(from)), end = nx ? from + nx.index : md.length;
+  return cite ? md.slice(from, end) : md.slice(0, m.index) + md.slice(end);
+}
 // Removes scripts and active content from the About text before showing it.
 function cleanAbout(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -8173,26 +8188,32 @@ async function fetchText(url, ms = 5000) {
   try { const r = await fetch(url, { cache: 'no-cache', signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); }
   finally { clearTimeout(t); }
 }
-// Loads the About text: online copy, local file, or the copy kept in the browser.
+// Loads the About text: online copy, local file, or the copy kept in the browser. Each window shows its own part.
+let aboutMd = null, aboutBase = '';
+const showAbout = () => {
+  const box = $('aboutBody'), cite = aboutMode === 'cite';
+  const html = aboutMd != null ? cleanAbout(mdToHtml(aboutPart(aboutMd, cite), aboutBase)) : '';
+  box.innerHTML = html || (cite ? CITE_FALLBACK : aboutMd == null ? '<p class="hint">Loading…</p>' : '');
+};
 async function loadAbout() {
-  const box = $('aboutBody'); if (box.dataset.loaded) return;
+  if ($('aboutBody').dataset.loaded) return showAbout();
   let cached = null; try { cached = JSON.parse(localStorage.getItem(ABOUT_CACHE) || 'null'); } catch (e) { }
-  if (cached && cached.html) box.innerHTML = cached.html;          // show the saved copy right away
+  if (cached && cached.md) { aboutMd = cached.md; aboutBase = cached.base || ''; }
+  showAbout();          // the saved copy right away
   // on the web, the copy in content/ next to the app first; opened from disk, the online copy
   const web = /^https?:/.test(location.protocol);
   const got = await fetchFirst(web ? ['content/about.md', 'about.md', ABOUT_URL] : [ABOUT_URL, 'content/about.md']);
-  if (got) {
-    const html = cleanAbout(mdToHtml(got.text, got.base));
-    if (html) {
-      box.innerHTML = html; box.dataset.loaded = '1';
-      try { localStorage.setItem(ABOUT_CACHE, JSON.stringify({ html, saved: new Date().toISOString() })); } catch (e) { }
-      return;
-    }
+  if (got && got.text.trim()) {
+    aboutMd = got.text; aboutBase = got.base || ''; $('aboutBody').dataset.loaded = '1';
+    try { localStorage.setItem(ABOUT_CACHE, JSON.stringify({ md: aboutMd, base: aboutBase, saved: new Date().toISOString() })); } catch (e) { }
+    return showAbout();
   }
-  if (cached && cached.html) { box.dataset.loaded = '1'; return; }
-  box.innerHTML = '<p class="hint">tree2go is a free editor for phylogenetic trees, connect to the internet once to read the full About text.</p>';
+  if (aboutMd != null) { $('aboutBody').dataset.loaded = '1'; return; }
+  if (aboutMode !== 'cite') $('aboutBody').innerHTML = '<p class="hint">tree2go is a free editor for phylogenetic trees, connect to the internet once to read the full About text.</p>';
 }
-$('aboutBtn').onclick = () => { aboutM.hidden = false; $('aboutClose').focus(); loadAbout(); };
+const openAbout = mode => { aboutMode = mode; $('aboutTitle').textContent = mode === 'cite' ? 'How to cite tree2go' : 'About tree2go'; aboutM.hidden = false; $('aboutClose').focus(); loadAbout(); };
+$('citeBtn').onclick = () => openAbout('cite');
+$('aboutBtn').onclick = () => openAbout('about');
 $('aboutClose').onclick = closeAbout;
 aboutM.addEventListener('click', e => { if (e.target === aboutM) closeAbout(); });
 aboutM.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeAbout(); } });

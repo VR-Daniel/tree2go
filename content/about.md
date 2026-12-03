@@ -1,4 +1,4 @@
-<!-- About window of tree2go. Edit this file to change it: Markdown for titles and paragraphs, and HTML for the signature and the citation box. -->
+<!-- About and How to cite windows of tree2go. Edit this file to change them: Markdown for titles and paragraphs, and HTML for the signature and the citation box. The "How to cite" section shows in How to cite, everything else in About. -->
 
 #### What it is
 
@@ -12,12 +12,14 @@ At just ~1 MB, tree2Go is still less than half the size of DOOM, one of the most
 
 <p class="signature">Daniel</p>
 
+#### License
+
+tree2go source code is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a>. All related documentation, assets, and materials are shared under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA 4.0</a> international license: they can be shared and modified with credit to the authors, for non-commercial purposes only, and any modified version must be shared under the same license.
+
 #### How to cite
 
 If you use tree2go in a publication, we would appreciate it if you cite it as:
 
 <div class="citation-box">
-  Vásquez-Restrepo, J. D. & Simões, T. R. (2026). <i>tree2go: An interactive browser-based phylogenetic tree viewer and editor</i> [Software]. GitHub. <a href="https://github.com/VR-Daniel/tree2go">https://github.com/VR-Daniel/tree2go</a>
+  Vásquez-Restrepo, J. D. & Simões, T. R. (2026). tree2go: a new fast and interactive browser-based tool for visualizing and editing phylogenetic trees and networks. <i>EcoEvoRxiv</i>. <a href="https://doi.org/10.32942/X2TM55">https://doi.org/10.32942/X2TM55</a>
 </div>
-
-tree2go source code is licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a>. All related documentation, assets, and materials are shared under a <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA 4.0</a> international license: they can be shared and modified with credit to the authors, for non-commercial purposes only, and any modified version must be shared under the same license.
