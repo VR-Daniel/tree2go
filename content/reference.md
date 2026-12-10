@@ -640,12 +640,13 @@ Lines at an age and ranges between two ages, drawn over the time axis and behind
 
 ## Ancestral reconstructions
 
-Ancestral states from a SIMMAP file, shown as pie charts on the nodes and colored branches.
+Ancestral states from SIMMAP files, shown as pie charts on the nodes and colored branches. Several SIMMAP files can be attached, and one is shown at a time.
 
 | Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Description&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Appears&nbsp;when&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; |
 |:---|:---|:---|:---|:---|
-| `States` | Colors of the states found in the SIMMAP maps, each listed as *State: name*. The legend shows the names of the states alone. | One color per state found in the maps |  | A SIMMAP file is attached |
-| `Show the reconstructions` | Hides or shows the pies, branch colors, values and legend of the SIMMAP at once. Each tab keeps its own SIMMAP. | On<br>Off | On | A SIMMAP is attached |
+| `SIMMAP` | The SIMMAP shown, among those attached. A SIMMAP just added is shown. | One of the SIMMAP files attached | The last one added | A SIMMAP file is attached |
+| `States` | Colors of the states found in the SIMMAP maps, each listed as *State: name*. Each SIMMAP keeps its own colors. The legend shows the names of the states alone. | One color per state found in the maps |  | A SIMMAP file is attached |
+| `Show the reconstructions` | Hides or shows the pies, branch colors, values and legend of the SIMMAP at once. Each tab keeps its own SIMMAP files. | On<br>Off | On | A SIMMAP is attached |
 | `Show pies on the nodes` | Pie charts with the probability of each state. | On<br>Off | On |  |
 | `Pie border`, `Border color` and `Border width` | The border of the pies: that of the node dots (as set in **Nodes**), none, or their own. The legend takes it too. | As the node dots<br>None<br>Solid<br>Dashed<br>Dotted, a color, 0.05 to 20 px | As the node dots | `Show pies on the nodes` is **On** |
 | `Show on`¹ | Which nodes get pies. | All nodes<br>Internal<br>Tips | Internal | `Show pies on the nodes` is **On** |
@@ -655,7 +656,7 @@ Ancestral states from a SIMMAP file, shown as pie charts on the nodes and colore
 | `Color of the group`² |  | Color | <img src="img/colors/D9D9D9.svg" alt="#D9D9D9" align="absmiddle"> #D9D9D9 | `Group the small slices` is **On** |
 
 ¹ Size, border and opacity of the pies are set in Nodes. A pie replaces any dot or support circle on its node.  
-² The slices below the threshold are joined into one slice of this color, in the pies and on the branches, the legend calls it "Other".  
+² The slices below the threshold are joined into one slice of this color, in the pies and on the branches, the legend calls it "Other". The legend lists it only when the figure shows it, as a slice of at least 1% of a pie or a stretch of branch.  
 
 ### › Branches
 
@@ -681,6 +682,7 @@ Attached tables are never used automatically. Every plot and every style drawn f
 |:---|:---|:---|:---|:---|
 | `Add file` | Adds data tables to the tree, as CSV, TSV or text files whose first column holds the names. It also takes FASTA alignments, which are listed with the other files and shown from Side plots, Alignment. | File |  |  |
 | `Table list` | The attached tables, with how many names of each one match the tree and a button to remove it. | List |  | A table is added |
+| `SIMMAP files` | Stochastic character maps (phytools `make.simmap`), recognized from their content when added with `Add file`. Each one is listed with how many internal nodes of the tree it finds and a button to remove it, and is chosen in Ancestral reconstructions. | File |  |  |
 | `MCMC log` | Posterior of each sampled tree, needed for the MAP tree. Use the BEAST2 `.log` or the MrBayes `.p` file, for trees from several runs, the `.p` file of each run, which can be chosen together. | File |  | A trees file is open |
 
 ## Side plots
@@ -1125,7 +1127,7 @@ Save the figure, the tree or a style template.
 | Node | Dot size, shape, fill, color and border, support label, other node labels, node bars, make a polytomy of its children (and undo it) |
 | Grafted fossil | Ages, split the lineage, add fossils to a split, delete |
 | Clade name bar | Name, color, sizes, on circular trees, the name along the arc |
-| Legend | Title and entry texts, look of that legend (with the number of decimals of its numbers, when it shows any), overall size, alignment with a selection, hide it |
+| Legend | Title and entry texts, an eye on each entry of legends of categories to leave it out of the legend while the tree keeps it, look of that legend (with the number of decimals of its numbers, when it shows any), overall size, alignment with a selection, hide it |
 | Heatmap column title | Its name (also with a double click), and the text size of all the titles. A click selects it |
 | Category column | Its colors, shapes and borders, and the text size of all the titles |
 | Scale bar | Length, unit, sizes, color, alignment |

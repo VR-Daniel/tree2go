@@ -461,6 +461,9 @@ body.hastabs .status{top:10px}
 .pop .close:hover{background:var(--panel2)}
 .pop .grp{display:flex; flex-direction:column; gap:6px}
 .pop .grp > span{font-size:12px; color:var(--muted)}
+.pop .lgentrow{display:flex; gap:6px; align-items:center} .pop .lgentrow input{flex:1 1 auto; min-width:0}   /* the text of an entry and its eye */
+.pop .grp.entoff .lgentrow input{opacity:.55}
+.pop .lgentrow .btn.icon{display:inline-flex; align-items:center; justify-content:center; align-self:stretch; height:auto; padding:0 8px; flex:0 0 auto}   /* the eye in the middle, as tall as the field */
 .pop .part{border-top:1px solid var(--line); padding-top:10px; display:flex; flex-direction:column; gap:8px}
 .pop .part > b{font-size:12.5px; font-weight:600}
 .pop .part > .btns + .hint, .pop .part > .hint + .btns{margin-top:0}   /* the gap of the part is already there */
@@ -1425,13 +1428,13 @@ const DEFAULTS = {
   scaleBar: true, scaleMode: 'auto', scaleLen: 0.1, scaleUnit: '', scaleDecimals: -1, scaleH: 'left', scaleV: 'bottom', scaleDx: 0, scaleDy: 0,
   scaleLineW: 1.2, scaleTick: 4, scaleFs: 10, scaleTextGap: 4, scaleColor: '#333333', scaleFree: false, scaleX: null, scaleY: null,
   legendV: 'bottom', legendH: 'left', legendDx: 0, legendDy: 0, legendFs: 10, legendTitleSize: 10, legendTitleBold: true, legendSym: 1,
-  legendShow: true, legendHide: {}, legendDec: 'auto', legendGap: 8, legendRowGap: 4, legendBlockGap: 14, legendColor: '#333333', legendPos: {}, legendText: {}, legendStyle: {},
+  legendShow: true, legendHide: {}, legendDec: 'auto', legendGap: 8, legendRowGap: 4, legendBlockGap: 14, legendColor: '#333333', legendPos: {}, legendText: {}, legendEntHide: {}, legendStyle: {},
   pages: [], pageColor: '#27408B', pageMiniOn: true, pageMiniW: 60, pageMiniH: 120, pageMiniGap: 24, pageMiniBase: '#BDBDBD', pageMiniHi: '#C8553D', pageMiniMark: 'both', pageMiniLW: 0.8, pageAxis: true, exportSplit: true, pageExtL: 0, pageExtR: 0, pageExtras: false,
   bg: '#ffffff', exportDpi: 300, exportSizeMode: 'natural', exportUnit: 'px', exportWidthVal: 0, title: '', titleSize: 18, titleH: 'left', titleV: 'top', titleDx: 0, titleDy: 0, titleColor: '#1f1f1f', titleBold: true, titleItalic: false,
   dataTables: [], dataActive: null, dataCols: [], dataColors: {}, dataWidth: 150, dataGap: 12, dataThick: 70, dataProp: false, dataValues: false, dataValSize: 9, dataAxis: true, dataLegend: true,
   dataOpacity: 100, dataByClade: false, dataPropFmt: 'fraction', dataMax: null, dataLog: false, dataAxisLabGap: 2, dataAxisW: 0.8, dataAxisTick: 4, dataAxisFs: 9, dataAxisGap: 4, dataAxisColor: '#333333',
   catTable: null, catCols: [], catMode: 'presence', catStateColors: {}, catStatePick: '', catStyle: {}, catShape: 'square', catSize: 10, catGap: 3, catDist: 12, catOrder: 'after', catAbsent: '#E2E2E2', catAbsentStyle: 'fill', catLegend: true, thlAxis: false, thlTop: false, tip2Table: '', tip2Col: '', tip2Sep: '', alnDots: false, alnDotColor: '#6b6b6b', ancShow: true, ancPieBorder: 'nodes', ancPieBorderColor: '#1f1f1f', ancPieBorderWidth: 1, supportDotBorder: 'none', supportDotBorderColor: '#1f1f1f', supportDotBorderWidth: 1, catCircFit: true, catCircW: null, catCell: {}, catBorderStyle: 'none', catBorderColor: '#1f1f1f', catBorderWidth: 1, catBorderCount: 12,
-  catInvert: false, ancOn: true, ancWhere: 'internal', ancColors: {}, ancCollapse: false, ancCollapsePct: 10, ancOtherColor: '#D9D9D9', ancBranch: 'none', ancMinRun: 10, ancDom: 50, ancExcl: 25, ancStripe: 3, ancLegend: true,
+  catInvert: false, ancOn: true, ancWhere: 'internal', ancMap: '', ancColors: {}, ancColorsBy: {}, ancCollapse: false, ancCollapsePct: 10, ancOtherColor: '#D9D9D9', ancBranch: 'none', ancMinRun: 10, ancDom: 50, ancExcl: 25, ancStripe: 3, ancLegend: true,
   ancLabelOn: false, ancLabelDec: 2, ancLabelSize: 9, ancLabelColor: '#6a6a6a', ancLabelAlign: 'left', ancLabelMargin: 3, ancLabelDy: 2,   /* the same look as the support values */ supportSource: 'tree', dotOpacity: 100, nbarStyle: 'violin', nbarHpdIn: false, nbarHpdLevel: 95, nbarMedian: false, nbarHpdColor: '#1f1f1f', nbarHpdH: 3, nbarMedColor: '#1f1f1f', nbarMedW: 1.5, nbarMedStyle: 'solid', bwdSrc: '', bwdCol: '', bwdMin: 0.5, bwdMax: 5, bwdLog: false, bwdLegend: true, heatTable: '', heatCols: [], heatScale: 'column', heatLow: '#2C7BB6', heatMidOn: true, heatMid: '#FFFFBF', heatHigh: '#D7191C', heatNA: '#E5E5E5', heatNAOff: false, heatCellW: 14, heatH: 0.9, heatColGap: 1, heatGap: 10, heatTitles: true, heatTitleAngle: 45, heatTitleSize: 9, heatTitleColor: '#333333', heatLegend: true, labelSrcTable: '', labelSrcCol: '', paletteName: 'default', cvdSim: 'none', lengthSrc: '', lengthCol: '', saOn: true, saDot: 3, saColor: '#1F1F1F', dotDataSrc: '', dotDataCol: '', dotDataColor: true, dotLow: '#2C7BB6', dotHigh: '#D7191C', dotDataSize: false, dotSizeMin: 2, dotSizeMax: 7, dotDataLegend: true, sup2Src: '', sup2Pos: 'below', sup2Color: '#6a6a6a', saLabelPos: 'above', saLabelAlign: 'right', saLabelDy: 0, nlabStack: 'none', nlabShow: 'number', nlabColorBy: true, nlabLow: '#2C7BB6', nlabHigh: '#D7191C', nlabSizeBy: false, nlabDot: 3.5, nlabSizeMin: 2, nlabSizeMax: 7, nlabLegend: true, netOn: true, netColor: '#C8553D', netWidthBy: true, netWidth: 1.5, netWMin: 0.6, netWMax: 4, netDash: 4, netGap: 3, netArrow: 'end', netShape: 'curved', netCurve: 40, netPos: 'center', netPosT: 50, netLabel: false, netLabelSize: 9, netColorLGT: '#2F5D8C', netColorR: '#7A4E9A', netHead: 8, netLabelColor: '#6a6a6a', netLabelDx: 4, netLabelDy: 3, netLabelSrc: 'gamma', netLabelDec: 2, netStyle: 'major', netLabelMajor: false, netLabelMajorColor: '#6a6a6a', netLabelMajorSize: 9, netLabelMajorDx: 0, netLabelMajorDy: 0, netLabelByType: true, rectOrient: 'horizontal', vertText: 'vertical', scaleTurn: 'tree', arrows: [], supportDec: 'auto', lengthColorBy: 'fixed', supportColorBy: 'fixed', ancLabelColorBy: 'fixed', brcPalette: 'custom', brcRev: false, brcHue: 0, dotPalette: 'custom', dotRev: false, dotHue: 0, nbarMean: false, nbarMeanW: 1.2, nbarMeanStyle: 'dashed', nbarMeanColor: '#C8553D', labelSrcBoth: false, labelSrcDec: 2, tipDotShape: 'circle', nodeDotShape: 'circle', lengthVSrc: '__len', lengthVCol: 'Branch length', lengthVPal: 'viridis', lengthVRev: false, lengthVLow: '#2C7BB6', lengthVMidOn: true, lengthVMid: '#FFFFBF', lengthVHigh: '#D7191C', lengthVLegend: true, supportVSrc: '__len', supportVCol: 'Branch length', supportVPal: 'viridis', supportVRev: false, supportVLow: '#2C7BB6', supportVMidOn: true, supportVMid: '#FFFFBF', supportVHigh: '#D7191C', supportVLegend: true, ancLabelVSrc: '__len', ancLabelVCol: 'Branch length', ancLabelVPal: 'viridis', ancLabelVRev: false, ancLabelVLow: '#2C7BB6', ancLabelVMidOn: true, ancLabelVMid: '#FFFFBF', ancLabelVHigh: '#D7191C', ancLabelVLegend: true, rectAngle: 0, dtOn: false, dtN: 300, dtColor: '#2F5D8C', dtOp: 6, dtW: 0.8, dtPlace: 'back', pieData: null, pieColors: {}, pieOn: false, pieR: 5, pieBorder: 0.5, pieBorderColor: '#333333', pieLegend: true, pieTitle: '', dtMode: 'count', dtPct: 10, dtPick: 'even', dtSeed: 123, alnOn: false, alnFrom: 1, alnTo: 0, alnWidth: 300, alnCell: 100, alnGap: 10, alnBars: 'after', alnRuler: true, alnLetters: true, alnColA: '#5CB85C', alnColC: '#4A86C5', alnColG: '#F0AD4E', alnColT: '#D9534F', alnColN: '#B0B0B0', alnColGap: '#F2F2F2', alnSame: '#C8C8C8', alnDiff: '#1F1F1F', alnRulerPos: 'top', alnRulerStep: 0, alnRulerFs: 8, alnRulerGap: 2, alnRulerTick: 4, alnRulerColor: '#555555', piePos: 'node', ancPos: 'node', alnPick: '', sideOrder: [], sideHidden: {}, alnAaHyd: '#80A0F0', alnAaPos: '#F01505', alnAaNeg: '#C048C0', alnAaPol: '#15C015', alnAaCys: '#F08080', alnAaGly: '#F09048', alnAaPro: '#C0C000', alnAaAro: '#15A4A4', gmProj: 'equalearth', gmTable: '', gmLon: '', gmLat: '', gmShape: 'circle', gmSizeBy: 'fixed', gmSize: 3.5, gmSizeMin: 2.5, gmSizeMax: 12, gmColorBy: 'single', gmColor: '#C8553D', gmColorVar: '', gmSizeVar: '', gmPts: {}, gmPal: 'viridis', gmRev: false, gmOp: 85, gmBorder: '#ffffff', gmBorderW: 0.6, gmCluster: 0, gmCount: true, gmMixColor: '#9AA0A6', gmLines: false, gmLineFrom: 'tip', gmLineColor: '#8A8F98', gmLineW: 0.6, gmLineOp: 70, gmLineStyle: 'solid', gmLegend: true, gmLegendTitle: '', gmLineColorBy: 'single', gmLife: 'all', gmPaleo: false, gmAge: 50, gmModel: 'PALEOMAP', gmMap: '', neRes: '110m', neLayers: ['land'], gpAge: 50, gpModel: 'PALEOMAP', axisShow: true, axisPos: 'bottom', geoPos: 'bottom', ax2On: false, ax2Pos: 'top', ax2Interval: 0, ax2Minor: 0, ax2Decimals: -1, ax2Title: '', ax2Gap: 8, geoTitle: true, copyParts: {}, lightMode: false, tgOn: false, tgTab: 0, tgFrom: 'label', tgColorBy: 'single', tgColor: '#8A8F98', tgMismatch: 'blend', tgGrey: '#C8CCD2', tgW: 0.8, tgOp: 80, tgStyle: 'solid', tgCurve: 0, tgGap: 140, tgWidth: 0, tgLabels: true, tgLines: {}, tgBridge: true, screenLines: 'visible', renderOpt: true, brcTable: '', brcCol: '', brcLow: '#2C7BB6', brcMidOn: true, brcMid: '#FFFFBF', brcHigh: '#D7191C', brcLog: false, brcMin: null, brcMax: null, brcLegend: true, nlabSrc: '', nbarSrc: '', nbarH: 6, nbarColor: '#5B8DEF', nbarOpacity: 45, nbarBorder: 'none', nbarBorderColor: '#2F5D8C', nbarBorderW: 0.8, nbarMirror: true, nbarBw: 1, nbarSupW: 40, catTitles: true, catTitleAngle: '45', catTitleSize: 10, catTitleGap: 6, catTitleColor: '#333333', catTitleFont: '', catTitleBold: false, catTitleItalic: false
 };
 
@@ -1960,6 +1963,7 @@ const SECTIONS_RAW = [
     { type: 'custom', build: timeHlBox },
   ]},
   { title: 'Ancestral reconstructions', items: [
+    { k: 'ancMap', type: 'select', label: 'SIMMAP', opts: () => smapList.map(m => [m.id, m.name]), enable: () => smapList.length > 0 },
     { type: 'custom', build: ancBox },
     { k: 'ancShow', type: 'check', label: 'Show the reconstructions', enable: s => !!smap },
     { type: 'hint', text: s => smap && s.ancShow === false ? 'Hidden: the pies, branch colors and legend come back as they were when this is ticked again.' : '' },
@@ -2628,6 +2632,7 @@ function renderSoon() { if (!rRaf) rRaf = requestAnimationFrame(() => { rRaf = 0
 // Reacts to a panel change: redraws, refits when needed, saves and refreshes the panel.
 function changed(it) {
   if (it && it.k === 'screenLines') setTimeout(applyView);
+  if (it && it.k === 'ancMap') { syncSmap(); setTimeout(refreshAncBox); }
   if (it && it.k === 'catMode') {   // the columns that can be drawn change: keep those chosen that still can, else take them all
     const t = catTableOf(settings);
     if (t) { const ok = catColsOf(t), keep = (settings.catCols || []).filter(c => ok.includes(c)); settings.catCols = keep.length ? keep : ok; }
@@ -2767,9 +2772,9 @@ function matchInfo(t, withCol = true) {
 // How many tips of the tree have a sequence in an alignment.
 function alnMatchInfo(a) { if (!tree) return 'no tree open'; const L = leaves(tree), k = L.filter(l => a.seqs.has(normTip(l.name || ''))).length; return `${k} of ${plural(L.length, 'tip', 'tips')} matched`; }
 // How many internal nodes of the tree are found in the SIMMAP maps (the same count as in Ancestral reconstructions).
-function smapMatchInfo() { const f = smapFound(); return f ? `${f.found} of ${plural(f.tot, 'internal node', 'internal nodes')} found` : 'no tree open'; }
+function smapMatchInfo(m) { const f = smapFound(m); return f ? `${f.found} of ${plural(f.tot, 'internal node', 'internal nodes')} found` : 'no tree open'; }
 function updateMatchCounts() {
-  { const m = document.querySelector('#tabList .tabitem[data-smap] .smapmatch'); if (m && smap) m.textContent = smapMatchInfo(); }
+  document.querySelectorAll('#tabList .tabitem[data-smap]').forEach(it => { const m = it.querySelector('.smapmatch'), sm = smapList.find(x => x.id === it.dataset.smap); if (m && sm) m.textContent = smapMatchInfo(sm); });
   document.querySelectorAll('#tabList .tabitem[data-aln]').forEach(it => { const a = alnSets[+it.dataset.aln], m = it.querySelector('.alnmatch'); if (a && m) m.textContent = alnMatchInfo(a); }); document.querySelectorAll('#tabList .tabitem').forEach(it => { const t = (settings.dataTables || []).find(x => x.id === it.dataset.id); const m = it.querySelector('.tmeta'); if (t && m) m.textContent = matchInfo(t, false); }); }
 // Redraws and saves after a change in the attached data.
 function dataChanged(msg) { refreshAttach(); refreshVisibility(); render(); persist(); if (msg) toast(msg); }
@@ -2855,13 +2860,19 @@ function refreshAttach() {
   const S = settings, ts = S.dataTables || [];
   const box = $('tabList');
   if (box) {
-    const sm = smap ? `<div class="tabitem" data-smap><div class="thead"><span class="tname" title="${esc(smap.name)}">${esc(smap.name)}</span><button type="button" class="btn small danger" data-delsmap>Remove</button></div><span class="tmeta">SIMMAP, ${plural(smap.nMaps, 'map', 'maps')}, <span class="smapmatch">${smapMatchInfo()}</span></span></div>` : '';
+    const sm = smapList.map(m => `<div class="tabitem" data-smap="${esc(m.id)}"><div class="thead"><span class="tname" title="${esc(m.name)}">${esc(m.name)}</span><button type="button" class="btn small danger" data-delsmap="${esc(m.id)}">Remove</button></div><span class="tmeta">SIMMAP, ${plural(m.nMaps, 'map', 'maps')}, <span class="smapmatch">${smapMatchInfo(m)}</span></span></div>`).join('');
     // the MCMC log (.log of BEAST2, .p of MrBayes), with what it is good for
     const lgHit = mcmcLog && treeSet && treeSet.trees ? treeSet.trees.filter(t => treePost(t) != null).length : 0;
     const lg = mcmcLog ? `<div class="tabitem"><div class="thead"><span class="tname" title="${esc(mcmcLog.name)}">${esc(mcmcLog.name)}</span><button type="button" class="btn small danger" data-dellog>Remove</button></div><span class="tmeta">${mcmcLog.runs ? [...mcmcLog.runs].sort((a, b) => a[0] - b[0]).map(([k, l]) => `Run ${k}: ${esc(l.name)}`).join(', ') + '. ' : ''}MCMC log, ${plural(mcmcLog.runs ? [...mcmcLog.runs.values()].reduce((a, l) => a + l.map.size, 0) : mcmcLog.map.size, 'state', 'states')} (${esc(mcmcLog.col)}). ${treeSet && treeSet.trees ? `${lgHit} of ${treeSet.trees.length} trees matched: choose MAP in Tree → Summary tree.` : 'Open the sampled trees (.t of MrBayes, .trees of BEAST) to build the MAP tree, a consensus tree is not enough.'}</span></div>` : '';
     const al = alnSets.map((a, i) => `<div class="tabitem" data-aln="${i}"><div class="thead"><span class="tname" title="${esc(a.name)}">${esc(a.name)}</span><button type="button" class="btn small danger" data-delaln="${i}">Remove</button></div><span class="tmeta">Alignment: ${a.n} sequences of ${a.len} ${a.type === 'dna' ? 'bases' : 'residues'}, <span class="alnmatch">${alnMatchInfo(a)}</span>. Shown from Side plots, Alignment.</span></div>`).join('');
     box.innerHTML = sm + lg + al + (ts.length || mcmcLog ? ts.map(t => `<div class="tabitem" data-id="${esc(t.id)}"><div class="thead"><span class="tname" title="${esc(t.name)}">${esc(t.name)}</span><button type="button" class="btn small danger" data-del>Remove</button></div><span class="tmeta">${esc(matchInfo(t, false))}</span><label class="tidcol"><span>Names in</span><select data-idcol>${t.header.map((h, i) => `<option value="${i}"${i === (t.idCol || 0) ? ' selected' : ''}>${esc(h)}</option>`).join('')}</select></label></div>`).join('') : sm ? '' : '<p class="hint">No tables yet.</p>');
-    const ds = box.querySelector('[data-delsmap]'); if (ds) ds.onclick = () => { smap = null; dropSmapLook(); persistSmap(); buildSide(); render(); persist(); toast('SIMMAP removed'); };
+    box.querySelectorAll('[data-delsmap]').forEach(ds => ds.onclick = () => {
+      const m = smapList.find(x => x.id === ds.dataset.delsmap); if (!m) return;
+      smapList = smapList.filter(x => x !== m);
+      if (settings.ancColorsBy) { settings.ancColorsBy = { ...settings.ancColorsBy }; delete settings.ancColorsBy[m.id]; }
+      if (!smapList.length) dropSmapLook(); else if (settings.ancMap === m.id) settings.ancMap = smapList[0].id;   // the next one is shown
+      syncSmap(); persistSmap(); buildSide(); render(); persist(); toast(m.name + ' removed');
+    });
     const dl = box.querySelector('[data-dellog]'); if (dl) dl.onclick = () => { mcmcLog = null; refreshAttach(); refreshTreeSetBox(); toast('MCMC log removed'); };
     box.querySelectorAll('[data-delaln]').forEach(b => b.onclick = () => { alnSets.splice(+b.dataset.delaln, 1); alnSync(); if (!alnSets.length) { try { localStorage.removeItem(ALN_KEY); } catch (e) { } settings.alnPick = ''; } else alnSave(); buildSide(); render(); persist(); refreshAttach(); toast('Alignment removed'); });
     box.querySelectorAll('.tabitem[data-id] [data-idcol]').forEach(sl => sl.onchange = () => {
@@ -2956,7 +2967,13 @@ function pickerBox(id) { return () => { const d = document.createElement('div');
 // Each line is one map. A branch is written {state,time:state,time...}, listed from its tip end to its root end.
 // Nodes are matched to the tree by the set of tips below them, so the maps may come from other topologies.
 const SMAP_BINS = 48;
-let smap = null;   // { name, nMaps, states, B, clades: Map(key -> { n, node: [p...], bins: [p...] (B x states), tr }) }
+let smap = null;   // the SIMMAP shown: { id, name, nMaps, states, B, clades: Map(key -> { n, node: [p...], bins: [p...] (B x states), tr }) }
+let smapList = [];   // every SIMMAP attached, smap is the one picked in Ancestral reconstructions (settings.ancMap)
+const newSmapId = () => 'sm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+// The SIMMAP picked in Ancestral reconstructions, or the first one.
+function syncSmap() { smap = smapList.find(m => m.id === settings.ancMap) || smapList[0] || null; }
+// Replaces the attached SIMMAPs.
+function setSmaps(list) { smapList = list || []; syncSmap(); }
 // True when a text looks like a SIMMAP file (stochastic character maps).
 const looksSimmap = txt => { const h = String(txt).slice(0, 20000); return /^\s*\(/.test(h) && /:\{[^{}]*\}/.test(h); };
 const tipHashCache = new Map();
@@ -3032,13 +3049,17 @@ function parseSimmap(text, name) {
   return { name, nMaps, states, B, clades };
 }
 // The SIMMAP summary as plain data, to keep it between sessions.
-const smapRecord = () => smap && { name: smap.name, nMaps: smap.nMaps, states: smap.states, B: smap.B, clades: [...smap.clades].map(([k, o]) => [k, o.n, o.node, o.bins, o.tr]) };
+const smapRecord = (m = smap) => m && { id: m.id, name: m.name, nMaps: m.nMaps, states: m.states, B: m.B, clades: [...m.clades].map(([k, o]) => [k, o.n, o.node, o.bins, o.tr]) };
+// Every SIMMAP attached, as plain data.
+const smapsRecord = () => smapList.length ? { list: smapList.map(m => smapRecord(m)) } : null;
 // Rebuilds the SIMMAP summary from saved data.
-const smapRevive = r => r && r.clades ? { name: r.name, nMaps: r.nMaps, states: r.states, B: r.B, clades: new Map(r.clades.map(([k, n, node, bins, tr]) => [k, { n, node, bins, tr }])) } : null;
+const smapRevive = r => r && r.clades ? { id: r.id || newSmapId(), name: r.name, nMaps: r.nMaps, states: r.states, B: r.B, clades: new Map(r.clades.map(([k, n, node, bins, tr]) => [k, { n, node, bins, tr }])) } : null;
+// The SIMMAPs from saved data: a list, or the single one kept by earlier versions.
+const smapsRevive = r => !r ? [] : r.list ? r.list.map(smapRevive).filter(Boolean) : [smapRevive(r)].filter(Boolean);
 // Keeps the SIMMAP summary in the browser.
-function persistSmap() { try { if (smap) localStorage.setItem('tree2go-smap', JSON.stringify(smapRecord())); else localStorage.removeItem('tree2go-smap'); } catch (e) { toast('The SIMMAP summary is too large to be kept between sessions, save a project to keep it.'); } }
+function persistSmap() { try { if (smapList.length) localStorage.setItem('tree2go-smap', JSON.stringify(smapsRecord())); else localStorage.removeItem('tree2go-smap'); } catch (e) { toast('The SIMMAP summary is too large to be kept between sessions, save a project to keep it.'); } }
 // Loads the SIMMAP summary kept in the browser.
-function restoreSmap() { try { smap = smapRevive(JSON.parse(localStorage.getItem('tree2go-smap') || 'null')); } catch (e) { smap = null; } }
+function restoreSmap() { try { setSmaps(smapsRevive(JSON.parse(localStorage.getItem('tree2go-smap') || 'null'))); } catch (e) { setSmaps([]); } }
 // the tip set of every node of the tree, as a clade key
 // Key of the clade below each node. For unrooted trees (ref = a reference tip), each branch is keyed by the side of its
 // bipartition that leaves the reference tip out, so the same split gets the same key wherever the root was drawn.
@@ -3058,10 +3079,10 @@ function treeCladeKeys(t, ref, tot) {
 // Reference tip of the splits, for unrooted tree sets (null for rooted ones).
 const setRef = () => treeSet && treeSet.unrooted ? treeSet.ref : null;
 // How many internal nodes of the tree are found in the SIMMAP maps.
-function smapFound() {
-  if (!smap || !tree) return null;
+function smapFound(m = smap) {
+  if (!m || !tree) return null;
   const keys = treeCladeKeys(tree); let found = 0, tot = 0;
-  for (const [x, k] of keys) if (x.children.length) { tot++; if (smap.clades.has(k)) found++; }
+  for (const [x, k] of keys) if (x.children.length) { tot++; if (m.clades.has(k)) found++; }
   return { found, tot };
 }
 // Turns a SIMMAP tree line into plain Newick (each branch length is the sum of its state segments).
@@ -3071,7 +3092,7 @@ function loadSmapText(text, name) {
   toast('Reading ' + name + '…');
   setTimeout(() => {
     let r; try { r = parseSimmap(text, name); } catch (e) { toast(e.message); return; }
-    smap = r;
+    r.id = newSmapId(); smapList = [...smapList, r]; settings.ancMap = r.id; syncSmap();   // added to the others, and shown
     if (!tree) { const first = String(text).split(/;\s*/).find(l => l.trim().startsWith('(')); loadText(smapToNewick(first.trim()) + ';'); }
     const S = settings;
     // the pies are drawn in the place of the node and tip dots, which are turned on for them: what they were is kept,
@@ -3098,7 +3119,7 @@ function dropSmapLook() {
   S.ancOn = false; S.ancBranch = 'none';
 }
 // Color of an ancestral state.
-function ancColor(s, i) { return (settings.ancColors || {})[smap.states[i]] || PALETTE[i % PALETTE.length]; }
+function ancColor(s, i) { const st = smap.states[i], own = ((settings.ancColorsBy || {})[smap.id] || {})[st]; return own || (settings.ancColors || {})[st] || PALETTE[i % PALETTE.length]; }   // each SIMMAP its own colors (ancColors: those of earlier versions)
 // Builds the state list of the Ancestral reconstructions section.
 function ancBox() {
   const d = document.createElement('div'); d.id = 'ancBox'; d.className = 'tpicker';
@@ -3107,7 +3128,7 @@ function ancBox() {
     const f = smapFound();
     d.innerHTML = `<p class="hint">${esc(smap.name)}: ${plural(smap.nMaps, 'map', 'maps')}${f ? `, ${f.found} of ${f.tot} internal nodes of the tree found in the maps` : ''}.</p>
       <div class="tcols">${smap.states.map((s, i) => `<div class="tcol"><span></span><label>State: ${esc(s)}</label><input type="color" data-anc="${esc(s)}" ${colorAttrs(ancColor(settings, i))} aria-label="Color for state ${esc(s)}"></div>`).join('')}</div>`;
-    d.querySelectorAll('input[data-anc]').forEach(ci => ci.addEventListener('input', () => { settings.ancColors = { ...(settings.ancColors || {}), [ci.dataset.anc]: colorVal(ci) }; render(); clearTimeout(saveT); saveT = setTimeout(persist, 400); }));
+    d.querySelectorAll('input[data-anc]').forEach(ci => ci.addEventListener('input', () => { const by = settings.ancColorsBy = { ...(settings.ancColorsBy || {}) }; by[smap.id] = { ...(by[smap.id] || {}), [ci.dataset.anc]: colorVal(ci) }; render(); clearTimeout(saveT); saveT = setTimeout(persist, 400); }));
   };
   d._fill = fill; setTimeout(fill);
   return d;
@@ -4159,7 +4180,7 @@ setTimeout(() => { let h = null; try { h = sessionStorage.getItem('tree2go-bench
 function projectObject() {
   return {
     format: 'tree2go-project', version: 1, saved: new Date().toISOString(),
-    newick: toNewick(tree), tree: serialize(tree), settings, source: srcText, images: imageRecords(), smap: smapRecord(), trees: treeSetRecord(), ro: treeSetRO,
+    newick: toNewick(tree), tree: serialize(tree), settings, source: srcText, images: imageRecords(), smap: smapsRecord(), trees: treeSetRecord(), ro: treeSetRO,
     alignments: alnSets.map(a => ({ name: a.name, len: a.len, type: a.type, seqs: [...a.seqs] })),
     mcmc: mcmcLog ? { name: mcmcLog.name, col: mcmcLog.col, map: mcmcLog.map ? [...mcmcLog.map] : null, runs: mcmcLog.runs ? [...mcmcLog.runs].map(([k, l]) => [k, l.name, l.col, [...l.map]]) : null } : null,
     geo: [...geoStore],
@@ -4216,7 +4237,7 @@ function openProject(o) {
   if (Array.isArray(o.alignments)) { alnSets = o.alignments.map(a => ({ seqs: new Map(a.seqs), len: a.len, n: a.seqs.length, type: a.type, name: a.name })); alnSync(); alnSave(); }   // the alignments of the project
   srcText = o.source || o.newick || '';
   loadImageRecords(o.images); persistImages();
-  smap = smapRevive(o.smap); persistSmap();
+  setSmaps(smapsRevive(o.smap)); persistSmap();
   treeSet = treeSetRevive(o.trees); treeSetRO = o.ro || null;
   if (o.treesAll && Array.isArray(o.treesAll.recs) && o.treesAll.recs.length > 1) {   // every tree of the set, saved with the project
     try { treeSet = setFromAll(o.treesAll, o.treesAll.state); }
@@ -4344,7 +4365,7 @@ function attachSummary() {
   const L = tree ? leaves(tree) : [], n = L.length, tips = new Set(L.map(l => normTip(l.name || ''))), kinds = [];
   const add = (label, hits) => { if (hits.length) kinds.push({ label, count: hits.length, hits }); };
   add('Tables', (settings.dataTables || []).map(t => { const m = tableIndex(t); return [...tips].filter(k => m.has(k)).length; }));
-  add('SIMMAP', smap ? [L.filter(l => ancKeys && smap.clades.has(ancKeys.get(l))).length] : []);
+  add('SIMMAP', smapList.map(m => L.filter(l => ancKeys && m.clades.has(ancKeys.get(l))).length));
   add('Alignments', alnSets.map(a => [...tips].filter(k => a.seqs.has(k)).length));
   add('Pie charts', settings.pieData ? [[...tips].filter(k => settings.pieData.rows[k]).length] : []);
   add('MCMC log', mcmcLog ? [null] : []);
@@ -4355,7 +4376,7 @@ function attachSummary() {
 const attachKinds = A => A.kinds.map(k => `${k.label} (${k.count})`).join(', ');
 function clearAttachments() {
   settings.dataTables = []; settings.pieData = null; settings.pieOn = false;
-  smap = null; dropSmapLook(); persistSmap(); alnSets = []; alnSync(); try { localStorage.removeItem(ALN_KEY); } catch (e) { }
+  setSmaps([]); dropSmapLook(); persistSmap(); alnSets = []; alnSync(); try { localStorage.removeItem(ALN_KEY); } catch (e) { }
   settings.alnPick = ''; mcmcLog = null;
   buildSide(); render(); persist(); refreshAttach(); refreshTreeSetBox();
 }
@@ -4608,7 +4629,7 @@ let lastReach = null;
    After drawing, the panel follows what the drawing changed: the legend boxes, and the layers in use of Side plots. */
 let sideUseSig = '', sideLayersRefresh = null;
 function render() {
-  const keep = smap; if (smap && settings.ancShow === false) smap = null;
+  syncSmap(); const keep = smap; if (smap && settings.ancShow === false) smap = null;
   try { renderBody(); } finally { smap = keep; }
   try { syncLegendBoxes(); syncControl({ k: 'fossilDag', type: 'check' }); } catch (e) { }
   try { const sig = JSON.stringify(sideActive(settings)); if (sig !== sideUseSig) { sideUseSig = sig; if (sideLayersRefresh) sideLayersRefresh(); } } catch (e) { }
@@ -5252,11 +5273,12 @@ function renderOnce() {
     const slices = probs => {
       const out = []; let other = 0;
       probs.forEach((p, i) => { if (p <= 0) return; if (coll && p < coll) other += p; else out.push({ i, p, color: ancColor(S, i) }); });
-      if (other > 1e-9) { out.push({ i: -1, p: other, color: S.ancOtherColor }); res.usedOther = true; }
+      if (other > 1e-9) out.push({ i: -1, p: other, color: S.ancOtherColor });
       return out;
     };
     const bins = n => { const c = cl(n); if (!c) return null; const out = []; for (let i = 0; i < B; i++) out.push(c.bins.slice(i * nS, i * nS + nS)); return out; };
-    const res = { cl, slices, bins, nS, B, usedOther: false };
+    // the legend lists the group only when the figure shows it: a slice of at least 1% of a pie, or a stretch of branch in its color
+    const res = { cl, slices, bins, nS, B, usedOther: false, seen: (x, min = 0) => { if (x && x.i < 0 && x.p >= min) res.usedOther = true; } };
     return res;
   })();
   const pieAt = n => !!(anc && S.ancOn && anc.cl(n) && (n.children.length && !n._tri ? (stv(n, 'dot') ?? (S.nodeDotOn ? S.nodeDot : 0)) : (stv(n, 'dot') ?? (S.tipDotOn ? S.tipDot : 0))) > 0);
@@ -5477,8 +5499,8 @@ function renderOnce() {
   const ancBrL = [], ancDefs = [];
   if (anc && S.ancBranch !== 'none' && (L === 'rect' || circ)) {
     const thr = S.ancMinRun / 100 * anc.B;
-    const top = p => { const sl = anc.slices(p); let b = sl[0]; for (const x of sl) if (x.p > b.p) b = x; return b ? b.color : S.lineColor; };
-    const mix = p => { const sl = anc.slices(p), acc = [0, 0, 0]; let t = 0; for (const x of sl) { const c = hexRGB(x.color); for (let k = 0; k < 3; k++) acc[k] += c[k] * x.p; t += x.p; } return rgbHex(acc.map(v => v / (t || 1))); };
+    const top = p => { const sl = anc.slices(p); let b = sl[0]; for (const x of sl) if (x.p > b.p) b = x; anc.seen(b); return b ? b.color : S.lineColor; };
+    const mix = p => { const sl = anc.slices(p), acc = [0, 0, 0]; for (const x of sl) anc.seen(x, 0.01); let t = 0; for (const x of sl) { const c = hexRGB(x.color); for (let k = 0; k < 3; k++) acc[k] += c[k] * x.p; t += x.p; } return rgbHex(acc.map(v => v / (t || 1))); };
     const runsOf = bins => {
       let runs = [];
       // with thresholds: the states at or above the dominance threshold are drawn; if none reaches it,
@@ -5488,6 +5510,7 @@ function renderOnce() {
         const sl = anc.slices(p), dom = sl.filter(x => x.p >= S.ancDom / 100 - 1e-9);
         let pick = dom.length ? dom : sl.filter(x => x.p >= S.ancExcl / 100 - 1e-9);
         if (!pick.length) pick = [sl.reduce((a, b) => b.p > a.p ? b : a, sl[0])];
+        for (const x of pick) anc.seen(x);
         return pick.sort((a, b) => (a.i < 0 ? 1e9 : a.i) - (b.i < 0 ? 1e9 : b.i)).map(x => x.color).join(' ');   // fixed order, so one striped stretch is not split
       };
       for (const p of bins) { const c = colorsAt(p), last = runs[runs.length - 1]; if (last && last.c === c) last.len++; else runs.push({ c, len: 1 }); }
@@ -5615,6 +5638,7 @@ function renderOnce() {
     const pieBorder = S.ancPieBorder && S.ancPieBorder !== 'nodes' && stv(n, 'dbs') == null ? strokeAttr(S.ancPieBorderColor, S.ancPieBorder, S.ancPieBorderWidth, r, 12) : border;
     if (pieAt(n)) {   // pie of state probabilities, with the dot's size, border and opacity
       const sl = anc.slices(anc.cl(n).node), [cx, cy] = piePt(n, S.ancPos); let a = -90, body = '';   // on the node, or mid-branch
+      for (const x of sl) anc.seen(x, 0.01);
       pieHits.push(`<circle class="hitpt" cx="${f2(cx)}" cy="${f2(cy)}" r="${f2(Math.max(r, 4))}" data-id="${n.id}" data-kind="node" data-pie="anc"/>`);
       if (sl.length === 1) body = `<circle cx="${f2(cx)}" cy="${f2(cy)}" r="${r}" fill="${sl[0].color}"/>`;
       else for (const x of sl) {
@@ -6338,7 +6362,8 @@ function renderOnce() {
     const out = [], ff = ` font-family="${esc(fam)}" fill="${col}"`;
     let y = 0, w = 0;
     const title = lgText(b.key, 'title', b.title);
-    legendAuto[b.key] = { title: b.title, entries: (b.entries || []).map(e => e.text), gradient: !!b.gradient };
+    const cont = LEGEND_CONT.has(b.key), hid = cont ? new Set() : new Set(((S.legendEntHide || {})[b.key]) || []);   // entries hidden by hand: by their automatic text
+    legendAuto[b.key] = { title: b.title, entries: (b.entries || []).map(e => e.text), gradient: !!b.gradient, cont };
     if (title) { out.push(`<text x="0" y="0"${vAlign(title, 'hanging')} font-size="${f2(tfs)}"${tbold ? ' font-weight="bold"' : ''}${ff}>${nameSvg(title, false, false, tbold)}</text>`); w = Math.max(w, nameWidth(title, tfs, fam, false, tbold, false)); y += tfs * 1.25 + rg; }
     if (b.gradient) {
       const g = b.gradient, W = 140 * sc, H = 10 * sc, id = 'lgGrad_' + b.key;
@@ -6355,6 +6380,7 @@ function renderOnce() {
     } else {
       const symW = maxOf(b.entries.map(e => e.sym.t === 'circle' ? 2 * e.sym.r * sc : e.sym.t === 'line' ? 22 * sc : 10 * sc), 1);
       b.entries.forEach((e, i) => {
+        if (hid.has(String(e.text))) return;
         const symH = e.sym.t === 'circle' ? 2 * e.sym.r * sc : e.sym.t === 'line' ? e.sym.w : 8 * sc, rowH = Math.max(lfs * 1.25, symH), cy = y + rowH / 2, sx0 = symW / 2;
         if (e.sym.t === 'line') out.push(`<line x1="0" y1="${f2(cy)}" x2="${f2(symW)}" y2="${f2(cy)}" stroke="${e.sym.c}" stroke-width="${f2(e.sym.w)}" stroke-linecap="butt"/>`);
         else if (e.sym.t === 'circle') out.push(`<circle cx="${f2(sx0)}" cy="${f2(cy)}" r="${f2(e.sym.r * sc)}" fill="${e.sym.fill}"${symStroke(e.sym)}/>`);
@@ -8829,7 +8855,7 @@ svg.addEventListener('contextmenu', e => {
    rooting and order, collapsed clades and their names, clade names, fossils marked by hand. Attached files and the
    reading properties stay too, as when another tree is opened. */
 function defaultSettings(S) {
-  return freshSettings({ dataTables: S.dataTables, dataActive: S.dataActive, dataCols: S.dataCols, dataColors: S.dataColors, catTable: S.catTable, catCols: S.catCols,
+  return freshSettings({ dataTables: S.dataTables, dataActive: S.dataActive, dataCols: S.dataCols, dataColors: S.dataColors, catTable: S.catTable, catCols: S.catCols, ancMap: S.ancMap,
     catStyle: Object.fromEntries(Object.entries(S.catStyle || {}).filter(([, v]) => v.name).map(([k, v]) => [k, { name: v.name }])),
     pieData: S.pieData, pieColors: S.pieColors, readDigits: S.readDigits, readBinary: S.readBinary });
 }
@@ -10053,18 +10079,23 @@ function syncLegendBox() {
   refreshVisibility();   // the note on hidden legends follows the list
 }
 function legendListBox() { const d = document.createElement('div'); d.id = 'legendListBox'; d.className = 'treetools sidelayers'; setTimeout(syncLegendBox); return d; }   // framed as the layers of the side plots
+// Legends of values (sizes and widths), whose entries are steps of a scale: no eye to hide one of them.
+const LEGEND_CONT = new Set(['dots', 'bwd', 'nlabs', 'geosize']);
 // Right-click menu of a legend: texts, look and alignment.
 function openLegendMenu(key, cx, cy, keep) {
   const auto = legendAuto[key]; if (!auto) return;
   const T0 = settings.legendText || {}, keepScroll = keep ? pop.scrollTop : 0;
   const names = LEGEND_NAMES;
   const field = (i, ph, lab) => `<div class="grp"><span>${lab}</span><input type="text" class="lgtext" data-li="${i}" value="${esc(T0[key + ':' + i] ?? '')}" placeholder="${esc(ph || '(none)')}"></div>`;
+  // an entry of categories: its text, and an eye to leave it out of the legend (the tree keeps it)
+  const hidE = new Set(((settings.legendEntHide || {})[key]) || []);
+  const entry = (i, t) => { const h = hidE.has(String(t)); return `<div class="grp${h ? ' entoff' : ''}"><span>Entry ${i + 1}</span><div class="lgentrow"><input type="text" class="lgtext" data-li="${i}" value="${esc(T0[key + ':' + i] ?? '')}" placeholder="${esc(t || '(none)')}"><button type="button" class="btn small icon eye${h ? ' shut' : ''}" data-lent="${i}" title="${h ? 'Show this entry in the legend' : 'Hide this entry from the legend, not from the tree'}" aria-pressed="${!h}">${h ? EYE_OFF : EYE_ON}</button></div></div>`; };
   pop.innerHTML = `
     <button class="close" aria-label="Close">×</button>
     <div class="dragh" title="Drag to move"><h3>${names[key] || 'Legend'}</h3><div class="meta">Empty fields keep the automatic text, shown in grey.</div></div>
     <div class="part"><b>Texts</b>
       ${field('title', auto.title, 'Title')}
-      ${auto.gradient ? field('lo', auto.lo, 'Lowest value') + field('hi', auto.hi, 'Highest value') : auto.entries.map((t, i) => field(i, t, 'Entry ' + (i + 1))).join('')}
+      ${auto.gradient ? field('lo', auto.lo, 'Lowest value') + field('hi', auto.hi, 'Highest value') : auto.entries.map((t, i) => auto.cont ? field(i, t, 'Entry ' + (i + 1)) : entry(i, t)).join('')}
       <div class="btns"><button class="btn small" data-lreset>Use the automatic texts</button></div></div>
     <div class="part"><b>Look of this legend</b>${ctlRows(legendSpecOf(key), k => { const own = ((settings.legendStyle || {})[key] || {})[k]; return { v: own ?? settings[k], own: own != null }; })}</div>
     ${alignSection('this legend')}
@@ -10089,6 +10120,14 @@ function openLegendMenu(key, cx, cy, keep) {
     };
     inp.addEventListener('change', commit);
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+  });
+  pop.querySelectorAll('[data-lent]').forEach(b => b.onclick = () => {
+    const t = String(auto.entries[+b.dataset.lent]), cur = new Set(((settings.legendEntHide || {})[key]) || []);
+    if (tree) pushUndo(true);
+    if (cur.has(t)) cur.delete(t); else cur.add(t);
+    settings.legendEntHide = { ...(settings.legendEntHide || {}) };
+    if (cur.size) settings.legendEntHide[key] = [...cur]; else delete settings.legendEntHide[key];
+    render(); persist(); openLegendMenu(key, 0, 0, true);
   });
   pop.querySelector('[data-lreset]').onclick = () => {
     if (tree) pushUndo(true);
@@ -10622,8 +10661,8 @@ function selectMatches() {
 }
 
 /* ================= Style templates: the look of a figure, without its tree or data ================= */
-const STYLE_SKIP = new Set(['renderOpt', 'screenLines', 'tgTab', 'tgLines', 'lightMode', 'copyParts', 'gmMap', 'neRes', 'neLayers', 'gpAge', 'gpModel', 'gmTable', 'gmLon', 'gmLat', 'gmColorVar', 'gmSizeVar', 'gmPts', 'alnPick', 'pieData', 'arrows', 'dataTables', 'dataActive', 'dataCols', 'dataColors', 'catTable', 'catCols', 'catStyle', 'brcTable', 'brcCol', 'bwdSrc', 'bwdCol', 'heatTable', 'heatCols', 'labelSrcTable', 'labelSrcCol',
-  'pages', 'legendPos', 'legendGroups', 'legendText', 'legendHide', 'scaleX', 'scaleY', 'scaleFree', 'title', 'projectName', 'exportName', 'exportSizeMode', 'exportWidthVal', 'axisCustom', 'nbarSrc', 'nlabSrc', 'supportSource']);
+const STYLE_SKIP = new Set(['ancMap', 'ancColorsBy', 'renderOpt', 'screenLines', 'tgTab', 'tgLines', 'lightMode', 'copyParts', 'gmMap', 'neRes', 'neLayers', 'gpAge', 'gpModel', 'gmTable', 'gmLon', 'gmLat', 'gmColorVar', 'gmSizeVar', 'gmPts', 'alnPick', 'pieData', 'arrows', 'dataTables', 'dataActive', 'dataCols', 'dataColors', 'catTable', 'catCols', 'catStyle', 'brcTable', 'brcCol', 'bwdSrc', 'bwdCol', 'heatTable', 'heatCols', 'labelSrcTable', 'labelSrcCol',
+  'pages', 'legendPos', 'legendGroups', 'legendText', 'legendEntHide', 'legendHide', 'scaleX', 'scaleY', 'scaleFree', 'title', 'projectName', 'exportName', 'exportSizeMode', 'exportWidthVal', 'axisCustom', 'nbarSrc', 'nlabSrc', 'supportSource']);
 // Saves a style template: every setting except the tree and its data.
 // The menus Import and Save of the header.
 for (const [b, mn] of [['impMenuBtn', 'impMenu'], ['saveMenuBtn', 'saveMenu']]) {
@@ -10716,13 +10755,13 @@ let tabs = [], tabIdx = 0, tabUid = 0, treeSetRO = null;
 // Everything a tab holds: tree, settings, history, images, view and tree set.
 function captureTab() {
   return { tree: tree ? serialize(tree) : null, src: srcText, settings: JSON.parse(JSON.stringify(settings)), undo: undoStack.slice(), redo: redoStack.slice(),
-    images: figImages.map(m => ({ ...m })), view: { ...view }, treeSet, ro: treeSetRO, smapRec: smap ? smapRecord() : null };   // the SIMMAP of this tab
+    images: figImages.map(m => ({ ...m })), view: { ...view }, treeSet, ro: treeSetRO, smapRec: smapsRecord() };   // the SIMMAPs of this tab
 }
 // Makes a saved tab the active one.
 function applyTab(d) {
   tree = d.tree ? deserialize(d.tree) : null; srcText = d.src || ''; settings = freshSettings(d.settings);
   undoStack = d.undo || []; redoStack = d.redo || []; figImages = d.images || []; treeSet = d.treeSet || null; treeSetRO = d.ro || null;
-  if ('smapRec' in d) { try { smap = d.smapRec ? smapRevive(d.smapRec) : null; } catch (e) { smap = null; } persistSmap(); }   // (tabs saved before keep the one there is)
+  if ('smapRec' in d) { try { setSmaps(smapsRevive(d.smapRec)); } catch (e) { setSmaps([]); } persistSmap(); }   // (tabs saved before keep the one there is)
   if (tree) reindex();
   sel.clear(); selImg = null; focusFree = null; closePop(); lastContentStr = lastHitsStr = null;
   $('nwkIn').value = srcText;
@@ -10747,7 +10786,7 @@ function openInTab(t, name, inherit) {
   st.tgOn = false; st.tgTab = 0; st.tgLines = {};   // a new tab has no tanglegram of its own
   if (st.layout === 'rect' && !(st.rootStub > 0)) st.rootStub = 24;   // the clade's own branch, where its support and age are written
   const d = { tree: serialize(t), src: toNewick(t), settings: st, undo: [], redo: [], images: [], view: { ...view },
-    treeSet: inherit ? treeSet : null, ro: inherit && treeSet ? { from: tabs[tabIdx].name } : null, smapRec: inherit && smap ? smapRecord() : null };   // a clade keeps the SIMMAP of its tree, another tree starts without
+    treeSet: inherit ? treeSet : null, ro: inherit && treeSet ? { from: tabs[tabIdx].name } : null, smapRec: inherit ? smapsRecord() : null };   // a clade keeps the SIMMAP of its tree, another tree starts without
   tabs.push({ id: ++tabUid, name, doc: null }); tabIdx = tabs.length - 1;
   applyTab(d); fit();
 }
