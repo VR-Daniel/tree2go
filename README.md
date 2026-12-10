@@ -14,6 +14,9 @@
 [![Docs: CC BY-NC-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--NC--SA%204.0-6E7781)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 [![Last commit](https://img.shields.io/github/last-commit/VR-Daniel/tree2go)](https://github.com/VR-Daniel/tree2go/commits)
 [![Stars](https://img.shields.io/github/stars/VR-Daniel/tree2go?style=social)](https://github.com/VR-Daniel/tree2go/stargazers)
+<br>
+[![Users](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ftree2go.goatcounter.com%2Fcounter%2F%2Fnew-user.json&query=%24.count&label=users&color=2EA44F)](#privacy)
+[![Total visits](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ftree2go.goatcounter.com%2Fcounter%2FTOTAL.json&query=%24.count&label=total%20visits&color=6E7781)](#privacy)
 
 [**Open tree2go**](https://vr-daniel.github.io/tree2go/) · [Reference guide](https://vr-daniel.github.io/tree2go/#reference) · [Tutorial](https://vr-daniel.github.io/tree2go/#tutorial/en/01-basic-editing) · [How to cite](#how-to-cite)
 
@@ -92,6 +95,10 @@ Then open `index.html` from the `tree2go` folder. The `content` folder next to i
 If you use tree2go in a publication, please cite it as:
 
 > Vásquez-Restrepo, J. D. & Simões, T. R. (2026). tree2go: a new fast and interactive browser-based tool for visualizing and editing phylogenetic trees and networks. *EcoEvoRxiv*. https://doi.org/10.32942/X2TM55
+
+## Privacy
+
+Your data never leave your computer. The online version counts its openings anonymously with [GoatCounter](https://www.goatcounter.com), without cookies or personal data tracking, to know how many people use tree2go.
 
 ## Feedback
 

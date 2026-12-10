@@ -10988,6 +10988,25 @@ if (TUT_RE.test(location.hash)) {
   document.body.classList.add('refpage', 'tutpage');
   helpM.hidden = false; setTimeout(loadTutorial);
 }
+/* ================= Anonymous count of the online version (GoatCounter) =================
+   Only the copy at vr-daniel.github.io counts: downloaded copies and local files send nothing, and neither do browsers
+   that ask not to be tracked (Do Not Track, Global Privacy Control). Each opening sends the page opened (the app, the
+   reference or a tutorial), and the first opening in a browser also sends /new-user, once: the users counted in the
+   README. No cookies, and nothing of the trees or data. The mark has a name of its own, so Clear session keeps it. */
+const GC_HOST = 'vr-daniel.github.io', GC_URL = 'https://tree2go.goatcounter.com/count';
+function gcHit(path, title) {
+  if (location.hostname.toLowerCase() !== GC_HOST || navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  try {
+    const q = new URLSearchParams({ p: path, t: title || 'tree2go', r: document.referrer || '', s: [screen.width, screen.height, window.devicePixelRatio || 1].join(','), rnd: Math.random().toString(36).slice(2) });
+    new Image().src = GC_URL + '?' + q;
+  } catch (e) { }
+}
+function gcPage() { const t = tutorialOfHash(); return location.hash === '#reference' ? ['/reference', 'tree2go reference'] : t ? [`/tutorial/${t.lang}/${t.name}`, 'tree2go tutorial'] : ['/', 'tree2go']; }
+setTimeout(() => {
+  gcHit(...gcPage());
+  try { if (!localStorage.getItem('counted-tree2go')) { localStorage.setItem('counted-tree2go', '1'); gcHit('/new-user', 'New user'); } } catch (e) { }
+}, 1500);   // after the app is up: the count never delays it
+window.addEventListener('hashchange', () => { if (document.body.classList.contains('tutpage') && TUT_RE.test(location.hash)) gcHit(...gcPage()); });   // another tutorial or language on the same page
 // moving between languages (or to the reference) on the same page
 window.addEventListener('hashchange', () => {
   if (!document.body.classList.contains('tutpage')) return;
